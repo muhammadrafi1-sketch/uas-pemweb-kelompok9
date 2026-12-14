@@ -22,7 +22,7 @@ class RegisterRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:255'],
             'username' => ['required', 'string', 'max:50', 'alpha_dash', Rule::unique(User::class, 'username')],
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', Rule::unique(User::class, 'email')],
+            'email' => ['required', 'string', 'lowercase', 'email', 'max:191', Rule::unique(User::class, 'email')],
             'phone' => ['required', 'string', 'max:20'],
             'address' => ['required', 'string', 'max:500'],
             'role' => ['required', Rule::in([User::ROLE_BUYER, User::ROLE_SELLER])],
