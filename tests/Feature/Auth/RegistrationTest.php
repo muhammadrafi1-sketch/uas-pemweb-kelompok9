@@ -53,4 +53,66 @@ class RegistrationTest extends TestCase
         $response->assertSessionHasErrors('username');
         $this->assertGuest();
     }
+
+
+public function test_registration_accepts_email_with_191_characters(): void
+{
+    $email = str_repeat('a', 57)
+        . '@'
+        . str_repeat('b', 60)
+        . '.'
+        . str_repeat('c', 60)
+        . '.example.com';
+
+    $this->assertSame(191, strlen($email));
+
+    $response = $this->post('/register', [
+        'name' => 'Test User',
+        'username' => 'emailboundary',
+        'email' => $email,
+        'phone' => '081234567890',
+        'address' => 'Bandung',
+        'role' => 'buyer',
+        'password' => 'password',
+        'password_confirmation' => 'password',
+    ]);
+
+    $response->assertRedirect(route('dashboard', absolute: false));
+
+    $this->assertDatabaseHas('users', [
+        'email' => $email,
+    ]);
+}
+
+public function test_registration_rejects_email_longer_than_191_characters(): void
+{
+    $email = str_repeat('a', 58)
+        . '@'
+        . str_repeat('b', 60)
+        . '.'
+        . str_repeat('c', 60)
+        . '.example.com';
+
+    $this->assertSame(192, strlen($email));
+
+    $response = $this->from('/register')
+        ->post('/register', [
+            'name' => 'Test User',
+            'username' => 'emailtoolong',
+            'email' => $email,
+            'phone' => '081234567890',
+            'address' => 'Bandung',
+            'role' => 'buyer',
+            'password' => 'password',
+            'password_confirmation' => 'password',
+        ]);
+
+    $response->assertRedirect('/register');
+    $response->assertSessionHasErrors('email');
+
+    $this->assertDatabaseMissing('users', [
+        'email' => $email,
+    ]);
+}
+
 }
