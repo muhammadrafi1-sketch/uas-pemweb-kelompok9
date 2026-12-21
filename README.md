@@ -33,6 +33,11 @@ Semua akun menggunakan password `password`.
 | Admin | `admin`, `admin2` |
 | Pembeli | `buyer` |
 
+## Dokumentasi Database
+
+- [ERD (Entity Relationship Diagram)](docs/ERD.md)
+- [TRD (Tabel Relasi Database dan Kamus Data)](docs/TRD.md)
+
 ## Instalasi
 
 Pastikan PHP >= 8.3, Composer, Node.js, dan MySQL sudah terpasang.
