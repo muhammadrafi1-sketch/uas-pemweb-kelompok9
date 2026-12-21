@@ -19,7 +19,7 @@
                     </div>
 
                     <div class="mt-4">
-                        <x-input-label for="notes" value="Catatan untuk penjual (opsional)" />
+                        <x-input-label for="notes" value="Catatan untuk admin (opsional)" />
                         <textarea id="notes" name="notes" rows="3" class="mt-1 block w-full rounded-lg border-gray-300 bg-white text-sm dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100" placeholder="Contoh: mohon packing bubble wrap tambahan.">{{ old('notes') }}</textarea>
                         <x-input-error :messages="$errors->get('notes')" class="mt-2" />
                     </div>
@@ -70,7 +70,7 @@
 
                     <div class="mt-5 flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
                         <span class="flex h-8 w-8 items-center justify-center rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300">{{ strtoupper(substr($product->seller->name, 0, 1)) }}</span>
-                        Dijual oleh {{ $product->seller->name }}
+                        Dikelola oleh {{ $product->seller->name }}
                     </div>
                 </div>
             </aside>

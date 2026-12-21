@@ -48,13 +48,12 @@
                                     @php($roleClasses = match ($user->role) {
                                         'superadmin' => 'bg-violet-100 text-violet-800 dark:bg-violet-900/40 dark:text-violet-300',
                                         'admin' => 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-300',
-                                        'seller' => 'bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-300',
                                         default => 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300',
                                     })
                                     <span class="rounded-full px-2.5 py-1 text-xs font-medium {{ $roleClasses }}">{{ $user->roleLabel() }}</span>
                                 </td>
                                 <td class="px-4 py-3 text-xs text-gray-500 dark:text-gray-400">
-                                    {{ $user->purchases_count }} pembelian &middot; {{ $user->sales_count }} penjualan &middot; {{ $user->products_count }} produk
+                                    {{ $user->purchases_count }} pembelian &middot; {{ $user->sales_count }} pesanan dikelola &middot; {{ $user->products_count }} produk
                                 </td>
                                 <td class="px-4 py-3">
                                     <span class="rounded-full px-2.5 py-1 text-xs font-medium {{ $user->is_active ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300' : 'bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-300' }}">

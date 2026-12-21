@@ -27,7 +27,7 @@ class ProductFactory extends Factory
 
         return [
             'category_id' => Category::factory(),
-            'seller_id' => User::factory()->seller(),
+            'seller_id' => User::factory()->admin(),
             'name' => $name,
             'slug' => Str::slug($name).'-'.fake()->unique()->numerify('####'),
             'description' => fake()->paragraphs(2, true),

@@ -35,7 +35,7 @@ class HomeController extends Controller
 
         $stats = [
             'products' => Product::available()->count(),
-            'sellers' => User::where('role', User::ROLE_SELLER)->count(),
+            'admins' => User::whereIn('role', [User::ROLE_SUPERADMIN, User::ROLE_ADMIN])->count(),
             'reviews' => Review::where('is_visible', true)->count(),
         ];
 

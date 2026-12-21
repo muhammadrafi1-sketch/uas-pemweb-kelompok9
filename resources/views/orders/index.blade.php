@@ -42,7 +42,7 @@
                             <th class="px-4 py-3">Nomor</th>
                             <th class="px-4 py-3">Produk</th>
                             <th class="px-4 py-3">Pembeli</th>
-                            <th class="px-4 py-3">Penjual</th>
+                            <th class="px-4 py-3">Admin Pengelola</th>
                             <th class="px-4 py-3">Tanggal</th>
                             <th class="px-4 py-3">Status</th>
                             <th class="px-4 py-3">Total</th>

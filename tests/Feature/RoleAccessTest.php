@@ -34,22 +34,29 @@ class RoleAccessTest extends TestCase
         $this->actingAs($admin)->get(route('payments.index'))->assertOk();
     }
 
-    public function test_buyer_and_seller_can_not_manage_categories(): void
+    public function test_only_three_roles_are_defined(): void
+    {
+        $this->assertSame([
+            User::ROLE_SUPERADMIN,
+            User::ROLE_ADMIN,
+            User::ROLE_BUYER,
+        ], User::ROLES);
+    }
+
+    public function test_buyer_can_not_manage_categories(): void
     {
         $this->actingAs(User::factory()->buyer()->create())
             ->get(route('categories.index'))
             ->assertForbidden();
-
-        $this->actingAs(User::factory()->seller()->create())
-            ->get(route('categories.index'))
-            ->assertForbidden();
     }
 
-    public function test_seller_can_manage_products_and_buyer_can_not(): void
+    public function test_admin_and_superadmin_can_manage_products_and_buyer_can_not(): void
     {
-        $this->actingAs(User::factory()->seller()->create())
-            ->get(route('products.manage'))
-            ->assertOk();
+        foreach ([User::factory()->admin()->create(), User::factory()->superadmin()->create()] as $manager) {
+            $this->actingAs($manager)
+                ->get(route('products.manage'))
+                ->assertOk();
+        }
 
         $this->actingAs(User::factory()->buyer()->create())
             ->get(route('products.manage'))
@@ -63,14 +70,14 @@ class RoleAccessTest extends TestCase
 
         $this->actingAs($superadmin)
             ->patch(route('users.update', $user), [
-                'role' => User::ROLE_SELLER,
+                'role' => User::ROLE_ADMIN,
                 'is_active' => false,
             ])
             ->assertSessionHas('success');
 
         $user->refresh();
 
-        $this->assertSame(User::ROLE_SELLER, $user->role);
+        $this->assertSame(User::ROLE_ADMIN, $user->role);
         $this->assertFalse($user->is_active);
     }
 
@@ -98,11 +105,11 @@ class RoleAccessTest extends TestCase
         $this->assertSame(Order::STATUS_PENDING_PAYMENT, $order->fresh()->status);
     }
 
-    public function test_seller_can_not_change_order_status(): void
+    public function test_buyer_can_not_change_order_status(): void
     {
         $order = Order::factory()->create(['status' => Order::STATUS_PAID]);
 
-        $this->actingAs($order->seller)
+        $this->actingAs(User::factory()->buyer()->create())
             ->patch(route('orders.update-status', $order), ['status' => Order::STATUS_PROCESSING])
             ->assertForbidden();
     }

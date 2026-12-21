@@ -1,7 +1,7 @@
 <x-guest-layout title="Daftar">
     <div>
         <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Buat akun baru</h1>
-        <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">Daftar sebagai pembeli atau penjual iPhone bekas.</p>
+        <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">Daftar sebagai pembeli untuk mulai memesan iPhone bekas.</p>
     </div>
 
     <form method="POST" action="{{ route('register') }}" class="mt-6 space-y-4">
@@ -30,15 +30,6 @@
             <x-input-label for="email" value="Email" />
             <x-text-input id="email" class="mt-1 block w-full" type="email" name="email" :value="old('email')" required autocomplete="email" />
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
-
-        <div>
-            <x-input-label for="role" value="Daftar sebagai" />
-            <select id="role" name="role" class="mt-1 block w-full rounded-lg border-gray-300 bg-white text-sm dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100" required>
-                <option value="buyer" @selected(old('role', 'buyer') === 'buyer')>Pembeli</option>
-                <option value="seller" @selected(old('role') === 'seller')>Penjual</option>
-            </select>
-            <x-input-error :messages="$errors->get('role')" class="mt-2" />
         </div>
 
         <div>

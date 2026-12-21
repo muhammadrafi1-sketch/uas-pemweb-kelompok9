@@ -25,7 +25,6 @@ class RegisterRequest extends FormRequest
             'email' => ['required', 'string', 'lowercase', 'email', 'max:191', Rule::unique(User::class, 'email')],
             'phone' => ['required', 'string', 'max:20'],
             'address' => ['required', 'string', 'max:500'],
-            'role' => ['required', Rule::in([User::ROLE_BUYER, User::ROLE_SELLER])],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ];
     }

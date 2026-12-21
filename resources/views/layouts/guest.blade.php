@@ -30,7 +30,7 @@
                         <span class="text-lg font-bold tracking-tight text-gray-900 dark:text-white">iSecond</span>
                     </a>
 
-                    <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-1 sm:gap-2">
                         <button type="button"
                             x-data="{ dark: document.documentElement.classList.contains('dark') }"
                             @click="dark = !dark; document.documentElement.classList.toggle('dark', dark); localStorage.theme = dark ? 'dark' : 'light'"
@@ -44,7 +44,17 @@
                             </svg>
                         </button>
                         <a href="{{ route('products.index') }}" class="hidden rounded-lg px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-800 sm:block">Produk</a>
-                        <a href="{{ route('login') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-800">Masuk</a>
+
+                        @auth
+                            <a href="{{ route('dashboard') }}" class="rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-700">Dashboard</a>
+                        @else
+                            @unless (request()->routeIs('login'))
+                                <a href="{{ route('login') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-800">Masuk</a>
+                            @endunless
+                            @unless (request()->routeIs('register'))
+                                <a href="{{ route('register') }}" class="rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-700">Daftar</a>
+                            @endunless
+                        @endauth
                     </div>
                 </div>
             </header>

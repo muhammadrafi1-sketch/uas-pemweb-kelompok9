@@ -35,7 +35,7 @@
                 <p class="text-xs text-gray-500 dark:text-gray-400">Harga</p>
                 <p class="whitespace-nowrap text-lg font-bold text-gray-900 dark:text-white">Rp {{ number_format((float) $product->price, 0, ',', '.') }}</p>
             </div>
-            <span class="mb-0.5 hidden max-w-[55%] min-w-0 truncate rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-medium text-indigo-700 sm:inline-block dark:bg-indigo-900/40 dark:text-indigo-300" title="{{ $product->seller->name }}">
+            <span class="mb-0.5 hidden max-w-[55%] min-w-0 truncate rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-medium text-indigo-700 sm:inline-block dark:bg-indigo-900/40 dark:text-indigo-300" title="Dikelola oleh {{ $product->seller->name }}">
                 {{ $product->seller->name }}
             </span>
         </div>

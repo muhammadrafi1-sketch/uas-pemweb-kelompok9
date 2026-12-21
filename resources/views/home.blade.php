@@ -31,8 +31,8 @@
                             <p class="text-gray-400">Unit tersedia</p>
                         </div>
                         <div>
-                            <p class="text-2xl font-bold">{{ $stats['sellers'] }}</p>
-                            <p class="text-gray-400">Penjual aktif</p>
+                            <p class="text-2xl font-bold">{{ $stats['admins'] }}</p>
+                            <p class="text-gray-400">Admin pengelola</p>
                         </div>
                         <div>
                             <p class="text-2xl font-bold">{{ $stats['reviews'] }}</p>
@@ -126,7 +126,7 @@
             <div class="rounded-2xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
                 <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-100 text-lg font-bold text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300">1</span>
                 <h3 class="mt-4 font-semibold text-gray-900 dark:text-white">Pilih unit</h3>
-                <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">Cek kondisi, baterai, penyimpanan, dan penjual sebelum mengajukan pesanan.</p>
+                <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">Cek kondisi, baterai, penyimpanan, dan kelengkapan unit sebelum mengajukan pesanan.</p>
             </div>
             <div class="rounded-2xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
                 <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-100 text-lg font-bold text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300">2</span>
@@ -166,10 +166,10 @@
 
     <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div class="rounded-3xl bg-indigo-600 px-6 py-10 text-center text-white sm:px-12">
-            <h2 class="text-2xl font-bold sm:text-3xl">Siap menjual iPhone bekasmu?</h2>
-            <p class="mx-auto mt-3 max-w-2xl text-sm text-indigo-100">Daftar sebagai penjual, unggah foto unit, dan kelola produk langsung dari dashboard.</p>
+            <h2 class="text-2xl font-bold sm:text-3xl">Siap menemukan iPhone bekasmu?</h2>
+            <p class="mx-auto mt-3 max-w-2xl text-sm text-indigo-100">Daftar sebagai pembeli, ajukan pesanan, unggah bukti pembayaran, dan pantau verifikasi admin langsung dari dashboard.</p>
             <div class="mt-6 flex flex-wrap justify-center gap-3">
-                <a href="{{ route('register') }}" class="rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-50">Daftar Sekarang</a>
+                <a href="{{ route('register') }}" class="rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-50">Daftar sebagai Pembeli</a>
                 <a href="{{ route('products.index') }}" class="rounded-xl border border-white/30 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10">Jelajahi Produk</a>
             </div>
         </div>

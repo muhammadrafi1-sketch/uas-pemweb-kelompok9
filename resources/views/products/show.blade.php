@@ -83,12 +83,16 @@
                     @endauth
 
                     <div class="mt-6 border-t border-gray-200 pt-5 dark:border-gray-800">
-                        <p class="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">Penjual</p>
+                        <p class="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">Dikelola oleh</p>
                         <div class="mt-3 flex items-center gap-3">
-                            <span class="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-100 text-sm font-bold text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300">{{ strtoupper(substr($product->seller->name, 0, 1)) }}</span>
+                            @if ($product->seller->photo_path)
+                                <img src="{{ Storage::url($product->seller->photo_path) }}" alt="{{ $product->seller->name }}" class="h-10 w-10 rounded-full object-cover">
+                            @else
+                                <span class="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-100 text-sm font-bold text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300">{{ strtoupper(substr($product->seller->name, 0, 1)) }}</span>
+                            @endif
                             <div>
                                 <p class="text-sm font-semibold text-gray-900 dark:text-white">{{ $product->seller->name }}</p>
-                                <p class="text-xs text-gray-500 dark:text-gray-400">Penjual terverifikasi</p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">Admin iSecond</p>
                             </div>
                         </div>
                     </div>

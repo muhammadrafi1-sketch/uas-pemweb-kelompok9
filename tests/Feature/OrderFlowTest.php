@@ -74,12 +74,12 @@ class OrderFlowTest extends TestCase
         $this->assertSame(Product::STATUS_RESERVED, $product->fresh()->status);
     }
 
-    public function test_seller_can_not_create_an_order(): void
+    public function test_admin_can_not_create_an_order(): void
     {
-        $seller = User::factory()->seller()->create();
+        $admin = User::factory()->admin()->create();
         $product = Product::factory()->create();
 
-        $this->actingAs($seller)
+        $this->actingAs($admin)
             ->post(route('orders.store'), [
                 'product_id' => $product->id,
                 'shipping_address' => 'Jl. Merdeka No. 10, Bandung',

@@ -45,7 +45,6 @@
         <div class="mt-2 grid gap-1">
             <p>Superadmin: <span class="font-mono">superadmin</span> / <span class="font-mono">password</span></p>
             <p>Admin: <span class="font-mono">admin</span> / <span class="font-mono">password</span></p>
-            <p>Penjual: <span class="font-mono">seller</span> / <span class="font-mono">password</span></p>
             <p>Pembeli: <span class="font-mono">buyer</span> / <span class="font-mono">password</span></p>
         </div>
     </div>

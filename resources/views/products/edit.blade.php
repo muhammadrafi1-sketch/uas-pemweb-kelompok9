@@ -27,18 +27,6 @@
                     <x-input-error :messages="$errors->get('category_id')" class="mt-2" />
                 </div>
 
-                @if ($sellers->isNotEmpty())
-                    <div>
-                        <x-input-label for="seller_id" value="Penjual (khusus admin)" />
-                        <select id="seller_id" name="seller_id" class="mt-1 block w-full rounded-lg border-gray-300 bg-white text-sm dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100">
-                            @foreach ($sellers as $seller)
-                                <option value="{{ $seller->id }}" @selected((string) old('seller_id', $product->seller_id) === (string) $seller->id)>{{ $seller->name }}</option>
-                            @endforeach
-                        </select>
-                        <x-input-error :messages="$errors->get('seller_id')" class="mt-2" />
-                    </div>
-                @endif
-
                 <div>
                     <x-input-label for="price" value="Harga (Rp)" />
                     <x-text-input id="price" name="price" type="number" min="100000" step="1000" class="mt-1 block w-full" :value="old('price', (int) $product->price)" required />

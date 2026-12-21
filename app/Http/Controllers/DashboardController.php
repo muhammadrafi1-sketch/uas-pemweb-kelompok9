@@ -23,14 +23,6 @@ class DashboardController extends Controller
                 'Total Pesanan' => Order::count(),
                 'Pembayaran Menunggu' => Payment::where('status', Payment::STATUS_PENDING)->count(),
             ],
-            $user->isSeller() => [
-                'Produk Saya' => Product::where('seller_id', $user->id)->count(),
-                'Pesanan Masuk' => Order::where('seller_id', $user->id)->count(),
-                'Pesanan Selesai' => Order::where('seller_id', $user->id)->where('status', Order::STATUS_COMPLETED)->count(),
-                'Pendapatan' => Payment::whereHas('order', fn ($query) => $query->where('seller_id', $user->id))
-                    ->where('status', Payment::STATUS_VERIFIED)
-                    ->sum('amount'),
-            ],
             default => [
                 'Pesanan Saya' => Order::where('buyer_id', $user->id)->count(),
                 'Menunggu Pembayaran' => Order::where('buyer_id', $user->id)->where('status', Order::STATUS_PENDING_PAYMENT)->count(),
@@ -44,7 +36,6 @@ class DashboardController extends Controller
         $latestOrders = Order::query()
             ->with(['product', 'buyer', 'seller'])
             ->when($user->isBuyer(), fn ($query) => $query->where('buyer_id', $user->id))
-            ->when($user->isSeller(), fn ($query) => $query->where('seller_id', $user->id))
             ->latest('ordered_at')
             ->take(5)
             ->get();
@@ -52,7 +43,6 @@ class DashboardController extends Controller
         $latestReviews = Review::query()
             ->with(['reviewer', 'product', 'seller'])
             ->when(! $user->isAdmin(), fn ($query) => $query->where('is_visible', true))
-            ->when($user->isSeller(), fn ($query) => $query->where('seller_id', $user->id))
             ->latest()
             ->take(5)
             ->get();

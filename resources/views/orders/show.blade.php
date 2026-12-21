@@ -200,7 +200,7 @@
                             <p class="text-xs text-gray-500">@ {{ $order->buyer->username }}</p>
                         </div>
                         <div>
-                            <p class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">Penjual</p>
+                            <p class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">Admin Pengelola</p>
                             <p class="mt-1 font-medium text-gray-900 dark:text-white">{{ $order->seller->name }}</p>
                             <p class="text-xs text-gray-500">@ {{ $order->seller->username }}</p>
                         </div>

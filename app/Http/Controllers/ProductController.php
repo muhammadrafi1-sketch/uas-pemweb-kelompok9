@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreProductRequest;
 use App\Models\Category;
 use App\Models\Product;
-use App\Models\User;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -77,7 +76,6 @@ class ProductController extends Controller
 
         $products = Product::query()
             ->with(['category', 'seller'])
-            ->when($request->user()->isSeller(), fn ($query) => $query->where('seller_id', $request->user()->id))
             ->when($filters['q'] ?? null, fn ($query, $search) => $query->where('name', 'like', "%{$search}%"))
             ->when($filters['status'] ?? null, fn ($query, $status) => $query->where('status', $status))
             ->when($filters['category'] ?? null, fn ($query, $category) => $query->where('category_id', $category))
@@ -95,17 +93,14 @@ class ProductController extends Controller
         Gate::authorize('manage-products');
 
         $categories = Category::where('is_active', true)->orderBy('name')->get();
-        $sellers = request()->user()->isAdmin() ? User::where('role', User::ROLE_SELLER)->orderBy('name')->get() : collect();
 
-        return view('products.create', compact('categories', 'sellers'));
+        return view('products.create', compact('categories'));
     }
 
     public function store(StoreProductRequest $request): RedirectResponse
     {
-        $data = $request->safe()->except(['image', 'seller_id']);
-        $data['seller_id'] = $request->user()->isAdmin()
-            ? ($request->integer('seller_id') ?: $request->user()->id)
-            : $request->user()->id;
+        $data = $request->safe()->except('image');
+        $data['seller_id'] = $request->user()->id;
         $data['slug'] = $this->uniqueSlug($data['name']);
 
         $imagePath = null;
@@ -134,27 +129,20 @@ class ProductController extends Controller
     public function edit(Product $product): View
     {
         Gate::authorize('manage-products');
-        $this->ensureCanModify($product);
 
         $categories = Category::where('is_active', true)->orderBy('name')->get();
-        $sellers = request()->user()->isAdmin() ? User::where('role', User::ROLE_SELLER)->orderBy('name')->get() : collect();
 
-        return view('products.edit', compact('product', 'categories', 'sellers'));
+        return view('products.edit', compact('product', 'categories'));
     }
 
     public function update(StoreProductRequest $request, Product $product): RedirectResponse
     {
         Gate::authorize('manage-products');
-        $this->ensureCanModify($product);
 
-        $data = $request->safe()->except(['image', 'seller_id']);
+        $data = $request->safe()->except('image');
 
         if (! in_array($product->status, [Product::STATUS_AVAILABLE, Product::STATUS_ARCHIVED], true)) {
             unset($data['status']);
-        }
-
-        if ($request->user()->isAdmin()) {
-            $data['seller_id'] = $request->integer('seller_id') ?: $product->seller_id;
         }
 
         $newImage = null;
@@ -188,7 +176,6 @@ class ProductController extends Controller
     public function destroy(Product $product): RedirectResponse
     {
         Gate::authorize('manage-products');
-        $this->ensureCanModify($product);
 
         try {
             DB::transaction(function () use ($product): void {
@@ -207,13 +194,6 @@ class ProductController extends Controller
             report($exception);
 
             return back()->with('error', 'Produk gagal dihapus.');
-        }
-    }
-
-    private function ensureCanModify(Product $product): void
-    {
-        if (! request()->user()->isAdmin() && $product->seller_id !== request()->user()->id) {
-            abort(403, 'Anda tidak berhak mengubah produk ini.');
         }
     }
 

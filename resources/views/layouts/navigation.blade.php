@@ -68,8 +68,12 @@
                         <x-dropdown align="right" width="56">
                             <x-slot name="trigger">
                                 <button class="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white py-1.5 pl-2 pr-3 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700">
-                                    <span class="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-700 dark:bg-indigo-900 dark:text-indigo-300">
-                                        {{ strtoupper(substr($user->name, 0, 1)) }}
+                                    <span class="flex h-7 w-7 items-center justify-center overflow-hidden rounded-full bg-indigo-100 text-xs font-bold text-indigo-700 dark:bg-indigo-900 dark:text-indigo-300">
+                                        @if ($user->photo_path)
+                                            <img src="{{ Storage::url($user->photo_path) }}" alt="{{ $user->name }}" class="h-full w-full object-cover">
+                                        @else
+                                            {{ strtoupper(substr($user->name, 0, 1)) }}
+                                        @endif
                                     </span>
                                     <span class="max-w-28 truncate">{{ $user->name }}</span>
                                 </button>
@@ -110,6 +114,21 @@
         <form action="{{ route('search') }}" method="GET" class="mb-3">
             <input name="q" value="{{ request('q') }}" placeholder="Cari iPhone..." class="w-full rounded-lg border-gray-300 bg-gray-50 text-sm dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100">
         </form>
+        @auth
+            <div class="mb-3 flex items-center gap-3 rounded-xl border border-gray-200 bg-gray-50 p-3 dark:border-gray-800 dark:bg-gray-800/60">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-indigo-100 text-sm font-bold text-indigo-700 dark:bg-indigo-900 dark:text-indigo-300">
+                    @if ($user->photo_path)
+                        <img src="{{ Storage::url($user->photo_path) }}" alt="{{ $user->name }}" class="h-full w-full object-cover">
+                    @else
+                        {{ strtoupper(substr($user->name, 0, 1)) }}
+                    @endif
+                </span>
+                <div class="min-w-0">
+                    <p class="truncate text-sm font-semibold text-gray-900 dark:text-white">{{ $user->name }}</p>
+                    <p class="truncate text-xs text-gray-500 dark:text-gray-400">{{ '@'.$user->username }} &middot; {{ $user->roleLabel() }}</p>
+                </div>
+            </div>
+        @endauth
         <div class="grid gap-1">
             <a href="{{ route('home') }}" class="rounded-lg px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-800">Beranda</a>
             <a href="{{ route('products.index') }}" class="rounded-lg px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-800">Produk</a>

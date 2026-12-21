@@ -24,16 +24,14 @@ class DatabaseSeeder extends Seeder
         DB::transaction(function (): void {
             $superadmin = $this->createUser('Super Admin', 'superadmin', 'superadmin@isecond.test', User::ROLE_SUPERADMIN);
             $admin = $this->createUser('Admin iSecond', 'admin', 'admin@isecond.test', User::ROLE_ADMIN);
-            $seller = $this->createUser('Toko Gadget Bandung', 'seller', 'seller@isecond.test', User::ROLE_SELLER);
-            $sellerTwo = $this->createUser('iBox Pre-owned', 'seller2', 'seller2@isecond.test', User::ROLE_SELLER);
-            $sellerThree = $this->createUser('Rafi Phone Store', 'seller3', 'seller3@isecond.test', User::ROLE_SELLER);
+            $adminTwo = $this->createUser('Admin Gudang', 'admin2', 'admin2@isecond.test', User::ROLE_ADMIN);
             $buyer = $this->createUser('Budi Santoso', 'buyer', 'buyer@isecond.test', User::ROLE_BUYER);
 
-            $sellers = collect([$seller, $sellerTwo, $sellerThree]);
+            $admins = collect([$superadmin, $admin, $adminTwo]);
             $buyers = collect([$buyer])
                 ->concat(User::factory()->count(14)->buyer()->create());
             $categories = $this->createCategories();
-            $products = $this->createProducts($categories, $sellers);
+            $products = $this->createProducts($categories, $admins);
             $this->createOrdersAndPayments($products, $buyers, $admin);
 
             $superadmin->forceFill(['email_verified_at' => now()])->save();
@@ -82,10 +80,10 @@ class DatabaseSeeder extends Seeder
 
     /**
      * @param  Collection<int, Category>  $categories
-     * @param  Collection<int, User>  $sellers
+     * @param  Collection<int, User>  $admins
      * @return Collection<int, Product>
      */
-    private function createProducts(Collection $categories, Collection $sellers): Collection
+    private function createProducts(Collection $categories, Collection $admins): Collection
     {
         $models = [
             ['iPhone 11', '64GB'],
@@ -100,14 +98,14 @@ class DatabaseSeeder extends Seeder
         $colors = ['Midnight', 'Starlight', 'Blue', 'Purple', 'Red', 'Green'];
         $conditions = array_keys(Product::CONDITIONS);
 
-        return collect(range(1, 35))->map(function (int $index) use ($categories, $sellers, $models, $colors, $conditions): Product {
+        return collect(range(1, 35))->map(function (int $index) use ($categories, $admins, $models, $colors, $conditions): Product {
             [$model, $storage] = $models[($index - 1) % count($models)];
             $name = $model.' '.$storage;
             $condition = $conditions[$index % count($conditions)];
 
             return Product::create([
                 'category_id' => $categories[($index - 1) % $categories->count()]->id,
-                'seller_id' => $sellers[($index - 1) % $sellers->count()]->id,
+                'seller_id' => $admins[($index - 1) % $admins->count()]->id,
                 'name' => $name,
                 'slug' => Str::slug($name).'-'.fake()->unique()->numerify('####'),
                 'description' => 'Unit '.$name.' kondisi '.Product::CONDITIONS[$condition].'. Sudah melalui pengecekan fungsi dan baterai. Kelengkapan sesuai foto dan deskripsi.',
@@ -219,7 +217,7 @@ class DatabaseSeeder extends Seeder
                     'comment' => fake()->randomElement([
                         'Barang sesuai deskripsi, pengiriman cepat.',
                         'Kondisi iPhone masih sangat bagus dan baterai sehat.',
-                        'Penjual responsif, packing aman.',
+                        'Admin responsif, packing aman.',
                         'Transaksi lancar, puas dengan unit yang diterima.',
                     ]),
                     'is_visible' => true,

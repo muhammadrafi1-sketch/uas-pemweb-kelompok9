@@ -131,18 +131,16 @@ class PaymentVerificationTest extends TestCase
     {
         $payment = Payment::factory()->create();
 
-        foreach ([User::factory()->seller()->create(), User::factory()->buyer()->create()] as $user) {
-            $this->actingAs($user)
-                ->patch(route('payments.verify', $payment), ['action' => 'verify'])
-                ->assertForbidden();
-        }
+        $this->actingAs(User::factory()->buyer()->create())
+            ->patch(route('payments.verify', $payment), ['action' => 'verify'])
+            ->assertForbidden();
 
         $this->assertSame(Payment::STATUS_PENDING, $payment->fresh()->status);
     }
 
     public function test_non_admin_can_not_view_payment_queue(): void
     {
-        $this->actingAs(User::factory()->seller()->create())
+        $this->actingAs(User::factory()->buyer()->create())
             ->get(route('payments.index'))
             ->assertForbidden();
     }

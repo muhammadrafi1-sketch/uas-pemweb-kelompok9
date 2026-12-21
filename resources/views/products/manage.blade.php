@@ -4,9 +4,7 @@
             <div>
                 <p class="text-sm font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Katalog</p>
                 <h1 class="mt-2 text-3xl font-bold text-gray-900 dark:text-white">Kelola produk</h1>
-                <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                    {{ auth()->user()->isSeller() ? 'Produk milik toko Anda.' : 'Semua produk pada marketplace.' }}
-                </p>
+                <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">Semua produk yang dijual di marketplace.</p>
             </div>
             <a href="{{ route('products.create') }}" class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700">Tambah Produk</a>
         </div>
@@ -39,7 +37,7 @@
                         <tr>
                             <th class="px-4 py-3">Produk</th>
                             <th class="px-4 py-3">Kategori</th>
-                            <th class="px-4 py-3">Penjual</th>
+                            <th class="px-4 py-3">Dikelola oleh</th>
                             <th class="px-4 py-3">Harga</th>
                             <th class="px-4 py-3">Status</th>
                             <th class="px-4 py-3 text-right">Aksi</th>
