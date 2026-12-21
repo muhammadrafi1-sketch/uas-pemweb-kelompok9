@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Order;
+use App\Models\Payment;
 use App\Models\Product;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -52,6 +53,25 @@ class OrderFlowTest extends TestCase
 
         $response->assertRedirect(route('orders.create', ['product' => $product->id]));
         $response->assertSessionHas('error');
+        $this->assertDatabaseCount('orders', 0);
+        $this->assertSame(Product::STATUS_AVAILABLE, $product->fresh()->status);
+    }
+
+    public function test_order_requires_an_existing_product_and_valid_shipping_details(): void
+    {
+        $buyer = User::factory()->buyer()->create();
+        $product = Product::factory()->create();
+
+        $this->actingAs($buyer)
+            ->from(route('orders.create', ['product' => $product->id]))
+            ->post(route('orders.store'), [
+                'product_id' => $product->id + 1,
+                'shipping_address' => '',
+                'notes' => str_repeat('a', 1001),
+            ])
+            ->assertRedirect(route('orders.create', ['product' => $product->id]))
+            ->assertSessionHasErrors(['product_id', 'shipping_address', 'notes']);
+
         $this->assertDatabaseCount('orders', 0);
         $this->assertSame(Product::STATUS_AVAILABLE, $product->fresh()->status);
     }
@@ -117,6 +137,41 @@ class OrderFlowTest extends TestCase
         $this->assertSame(Order::STATUS_COMPLETED, $order->fresh()->status);
     }
 
+    public function test_cancelling_an_order_awaiting_verification_rejects_its_pending_payment(): void
+    {
+        $order = Order::factory()->waitingVerification()->create();
+        $order->product->update(['status' => Product::STATUS_RESERVED]);
+        $payment = Payment::factory()->for($order)->create();
+
+        $this->actingAs($order->buyer)
+            ->from(route('orders.show', $order))
+            ->patch(route('orders.cancel', $order))
+            ->assertRedirect(route('orders.show', $order))
+            ->assertSessionHas('success');
+
+        $this->assertSame(Payment::STATUS_REJECTED, $payment->fresh()->status);
+        $this->assertSame(Order::STATUS_CANCELLED, $order->fresh()->status);
+        $this->assertSame(Product::STATUS_AVAILABLE, $order->product->fresh()->status);
+        $this->assertDatabaseHas('order_status_histories', [
+            'order_id' => $order->id,
+            'changed_by' => $order->buyer_id,
+            'status' => Order::STATUS_CANCELLED,
+        ]);
+    }
+
+    public function test_buyer_can_not_cancel_another_buyers_order(): void
+    {
+        $order = Order::factory()->create();
+        $order->product->update(['status' => Product::STATUS_RESERVED]);
+
+        $this->actingAs(User::factory()->buyer()->create())
+            ->patch(route('orders.cancel', $order))
+            ->assertForbidden();
+
+        $this->assertSame(Order::STATUS_PENDING_PAYMENT, $order->fresh()->status);
+        $this->assertSame(Product::STATUS_RESERVED, $order->product->fresh()->status);
+    }
+
     public function test_buyer_only_sees_their_own_orders(): void
     {
         $buyer = User::factory()->buyer()->create();
@@ -172,5 +227,20 @@ class OrderFlowTest extends TestCase
         $this->actingAs(User::factory()->buyer()->create())
             ->get(route('orders.show', $order))
             ->assertForbidden();
+    }
+
+    public function test_seller_only_sees_orders_for_their_products(): void
+    {
+        $ownOrder = Order::factory()->create();
+        $otherOrder = Order::factory()->create();
+
+        $this->actingAs($ownOrder->seller)
+            ->get(route('orders.index'))
+            ->assertOk()
+            ->assertSee($ownOrder->order_number)
+            ->assertDontSee($otherOrder->order_number);
+
+        $this->get(route('orders.show', $ownOrder))->assertOk();
+        $this->get(route('orders.show', $otherOrder))->assertForbidden();
     }
 }
