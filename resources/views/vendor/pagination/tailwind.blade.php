@@ -1,65 +1,57 @@
 @if ($paginator->hasPages())
-    <nav role="navigation" aria-label="Navigasi halaman" class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p class="text-sm text-gray-600 dark:text-gray-400">
+    <nav role="navigation" aria-label="Navigasi halaman" class="flex flex-col gap-4 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
+        <p class="text-[13px] text-ink-faint">
             Menampilkan
             @if ($paginator->firstItem())
-                <span class="font-semibold text-gray-900 dark:text-gray-100">{{ $paginator->firstItem() }}</span>
+                <span class="font-medium text-ink">{{ $paginator->firstItem() }}</span>
                 &ndash;
-                <span class="font-semibold text-gray-900 dark:text-gray-100">{{ $paginator->lastItem() }}</span>
+                <span class="font-medium text-ink">{{ $paginator->lastItem() }}</span>
             @else
                 {{ $paginator->count() }}
             @endif
             dari
-            <span class="font-semibold text-gray-900 dark:text-gray-100">{{ $paginator->total() }}</span>
+            <span class="font-medium text-ink">{{ $paginator->total() }}</span>
             hasil
         </p>
 
-        <div class="flex flex-wrap items-center gap-1.5">
+        <div class="flex flex-wrap items-center gap-1">
             @if ($paginator->onFirstPage())
-                <span aria-disabled="true" aria-label="Halaman sebelumnya" class="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-gray-50 px-3 py-1.5 text-sm font-medium text-gray-400 cursor-not-allowed dark:border-gray-700 dark:bg-gray-800/60 dark:text-gray-500">
-                    <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                        <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
-                    </svg>
+                <span aria-disabled="true" aria-label="Halaman sebelumnya" class="inline-flex h-9 cursor-not-allowed items-center gap-1 rounded-md border border-line px-3 text-[13px] font-medium text-ink-faint/50">
+                    <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m15 6-6 6 6 6" /></svg>
                     <span class="hidden sm:inline">Sebelumnya</span>
                 </span>
             @else
-                <a href="{{ $paginator->previousPageUrl() }}" rel="prev" aria-label="Halaman sebelumnya" class="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:border-indigo-700 dark:hover:bg-indigo-950/40 dark:hover:text-indigo-300 dark:focus:ring-indigo-400">
-                    <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                        <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
-                    </svg>
+                <a href="{{ $paginator->previousPageUrl() }}" rel="prev" aria-label="Halaman sebelumnya" class="inline-flex h-9 items-center gap-1 rounded-md border border-line bg-surface px-3 text-[13px] font-medium text-ink-soft transition hover:border-ink hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                    <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m15 6-6 6 6 6" /></svg>
                     <span class="hidden sm:inline">Sebelumnya</span>
                 </a>
             @endif
 
             @foreach ($elements as $element)
                 @if (is_string($element))
-                    <span aria-disabled="true" class="inline-flex items-center px-2 py-1.5 text-sm font-medium text-gray-400 dark:text-gray-500">{{ $element }}</span>
+                    <span aria-disabled="true" class="inline-flex h-9 items-center px-1.5 text-[13px] text-ink-faint">{{ $element }}</span>
                 @endif
 
                 @if (is_array($element))
                     @foreach ($element as $page => $url)
                         @if ($page == $paginator->currentPage())
-                            <span aria-current="page" class="inline-flex min-w-[2.25rem] items-center justify-center rounded-lg border border-indigo-600 bg-indigo-600 px-3 py-1.5 text-sm font-semibold text-white dark:border-indigo-500 dark:bg-indigo-500">{{ $page }}</span>
+                            <span aria-current="page" class="inline-flex h-9 min-w-[2.25rem] items-center justify-center rounded-md bg-ink px-3 text-[13px] font-semibold text-paper">{{ $page }}</span>
                         @else
-                            <a href="{{ $url }}" aria-label="Ke halaman {{ $page }}" class="inline-flex min-w-[2.25rem] items-center justify-center rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:border-indigo-700 dark:hover:bg-indigo-950/40 dark:hover:text-indigo-300 dark:focus:ring-indigo-400">{{ $page }}</a>
+                            <a href="{{ $url }}" aria-label="Ke halaman {{ $page }}" class="inline-flex h-9 min-w-[2.25rem] items-center justify-center rounded-md border border-line bg-surface px-3 text-[13px] font-medium text-ink-soft transition hover:border-ink hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">{{ $page }}</a>
                         @endif
                     @endforeach
                 @endif
             @endforeach
 
             @if ($paginator->hasMorePages())
-                <a href="{{ $paginator->nextPageUrl() }}" rel="next" aria-label="Halaman berikutnya" class="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:border-indigo-700 dark:hover:bg-indigo-950/40 dark:hover:text-indigo-300 dark:focus:ring-indigo-400">
+                <a href="{{ $paginator->nextPageUrl() }}" rel="next" aria-label="Halaman berikutnya" class="inline-flex h-9 items-center gap-1 rounded-md border border-line bg-surface px-3 text-[13px] font-medium text-ink-soft transition hover:border-ink hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
                     <span class="hidden sm:inline">Berikutnya</span>
-                    <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                        <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
-                    </svg>
+                    <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6" /></svg>
                 </a>
             @else
-                <span aria-disabled="true" aria-label="Halaman berikutnya" class="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-gray-50 px-3 py-1.5 text-sm font-medium text-gray-400 cursor-not-allowed dark:border-gray-700 dark:bg-gray-800/60 dark:text-gray-500">
+                <span aria-disabled="true" aria-label="Halaman berikutnya" class="inline-flex h-9 cursor-not-allowed items-center gap-1 rounded-md border border-line px-3 text-[13px] font-medium text-ink-faint/50">
                     <span class="hidden sm:inline">Berikutnya</span>
-                    <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                        <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
-                    </svg>
+                    <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6" /></svg>
                 </span>
             @endif
         </div>

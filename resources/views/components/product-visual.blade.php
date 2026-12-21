@@ -1,4 +1,4 @@
-@props(['product'])
+@props(['product', 'compact' => false])
 
 @php
     $palette = [
@@ -20,9 +20,11 @@
         <div class="pointer-events-none absolute inset-3 rounded-[6px] border border-line/70"></div>
         <div class="pointer-events-none absolute inset-x-3 top-1/2 h-px bg-line/50"></div>
 
-        <span class="absolute left-5 top-5 text-[10px] font-medium uppercase tracking-[0.18em] text-ink-faint">
-            Unit {{ str_pad((string) $product->id, 2, '0', STR_PAD_LEFT) }}
-        </span>
+        @unless ($compact)
+            <span class="absolute left-5 top-5 text-[10px] font-medium uppercase tracking-[0.18em] text-ink-faint">
+                Unit {{ str_pad((string) $product->id, 2, '0', STR_PAD_LEFT) }}
+            </span>
+        @endunless
 
         <svg viewBox="0 0 120 180" class="relative h-[74%] max-h-[360px] w-auto drop-shadow-[0_20px_22px_rgba(28,24,18,0.18)]" role="img" aria-label="Ilustrasi {{ $product->name }}">
             <ellipse cx="60" cy="170" rx="34" ry="4.5" fill="#1c1812" fill-opacity="0.14" />
@@ -45,11 +47,13 @@
             <path d="M35 110c8 6 16 9 25 9s17-3 25-9" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1" stroke-linecap="round" />
         </svg>
 
-        <span class="absolute bottom-5 left-5 text-[10px] font-medium uppercase tracking-[0.18em] text-ink-faint">
-            {{ $product->color }}
-        </span>
-        <span class="absolute bottom-5 right-5 text-[10px] font-medium uppercase tracking-[0.18em] text-ink-faint">
-            {{ $product->storage }}
-        </span>
+        @unless ($compact)
+            <span class="absolute bottom-5 left-5 text-[10px] font-medium uppercase tracking-[0.18em] text-ink-faint">
+                {{ $product->color }}
+            </span>
+            <span class="absolute bottom-5 right-5 text-[10px] font-medium uppercase tracking-[0.18em] text-ink-faint">
+                {{ $product->storage }}
+            </span>
+        @endunless
     </div>
 @endif
