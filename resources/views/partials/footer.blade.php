@@ -1,39 +1,42 @@
-<footer class="border-t border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
-    <div class="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-3 lg:px-8">
-        <div>
-            <div class="flex items-center gap-2">
-                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white">iS</span>
-                <span class="text-lg font-bold text-gray-900 dark:text-white">iSecond</span>
+<footer class="border-t border-line bg-surface">
+    <div class="container-page py-14">
+        <div class="grid gap-10 md:grid-cols-12">
+            <div class="md:col-span-5">
+                <a href="{{ route('home') }}" class="inline-flex items-baseline gap-2">
+                    <span class="font-display text-[34px] leading-none tracking-[-0.02em] text-ink">iSecond<span class="text-accent">.</span></span>
+                    <span class="text-[9px] font-semibold uppercase tracking-[0.24em] text-ink-faint">Pre-owned</span>
+                </a>
+                <p class="mt-4 max-w-sm text-sm leading-6 text-ink-soft">
+                    Marketplace iPhone bekas dengan proses verifikasi pembayaran dan riwayat transaksi yang transparan.
+                </p>
             </div>
-            <p class="mt-3 max-w-sm text-sm text-gray-600 dark:text-gray-400">
-                Marketplace iPhone bekas dengan proses verifikasi pembayaran dan riwayat transaksi yang transparan.
-            </p>
-        </div>
 
-        <div>
-            <h3 class="text-sm font-semibold text-gray-900 dark:text-white">Navigasi</h3>
-            <div class="mt-3 grid gap-2 text-sm text-gray-600 dark:text-gray-400">
-                <a href="{{ route('home') }}" class="hover:text-indigo-600 dark:hover:text-indigo-400">Beranda</a>
-                <a href="{{ route('products.index') }}" class="hover:text-indigo-600 dark:hover:text-indigo-400">Katalog Produk</a>
-                @auth
-                    <a href="{{ route('orders.index') }}" class="hover:text-indigo-600 dark:hover:text-indigo-400">Riwayat Pesanan</a>
-                @else
-                    <a href="{{ route('login') }}" class="hover:text-indigo-600 dark:hover:text-indigo-400">Masuk</a>
-                @endauth
+            <div class="md:col-span-3 md:col-start-7">
+                <h3 class="eyebrow-plain">Jelajahi</h3>
+                <div class="mt-4 grid gap-2.5 text-sm text-ink-soft">
+                    <a href="{{ route('home') }}" class="w-fit transition hover:text-ink">Beranda</a>
+                    <a href="{{ route('products.index') }}" class="w-fit transition hover:text-ink">Katalog Produk</a>
+                    @auth
+                        <a href="{{ route('orders.index') }}" class="w-fit transition hover:text-ink">Riwayat Pesanan</a>
+                    @else
+                        <a href="{{ route('login') }}" class="w-fit transition hover:text-ink">Masuk</a>
+                    @endauth
+                </div>
+            </div>
+
+            <div class="md:col-span-3">
+                <h3 class="eyebrow-plain">Transaksi Aman</h3>
+                <ul class="mt-4 space-y-2.5 text-sm text-ink-soft">
+                    <li class="flex gap-2.5"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent"></span>Pembayaran diverifikasi admin.</li>
+                    <li class="flex gap-2.5"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent"></span>Status pesanan dapat dilacak.</li>
+                    <li class="flex gap-2.5"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent"></span>Ulasan hanya dari pembeli.</li>
+                </ul>
             </div>
         </div>
 
-        <div>
-            <h3 class="text-sm font-semibold text-gray-900 dark:text-white">Transaksi Aman</h3>
-            <ul class="mt-3 space-y-2 text-sm text-gray-600 dark:text-gray-400">
-                <li>Pembayaran diverifikasi admin.</li>
-                <li>Status pesanan dapat dilacak.</li>
-                <li>Ulasan hanya dari pembeli.</li>
-            </ul>
+        <div class="mt-12 flex flex-col justify-between gap-2 border-t border-line pt-6 text-xs text-ink-faint sm:flex-row">
+            <p>&copy; {{ now()->year }} iSecond &middot; Proyek UAS Pemrograman Web Kelompok 9.</p>
+            <p class="tracking-[0.02em]">Unit terkurasi, transaksi tercatat.</p>
         </div>
-    </div>
-
-    <div class="border-t border-gray-200 py-4 text-center text-xs text-gray-500 dark:border-gray-800 dark:text-gray-500">
-        &copy; {{ now()->year }} iSecond &middot; Proyek UAS Pemrograman Web Kelompok 9.
     </div>
 </footer>

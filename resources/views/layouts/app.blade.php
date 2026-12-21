@@ -16,27 +16,30 @@
             }
         </script>
 
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet" />
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans antialiased bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100">
+    <body class="min-h-screen bg-paper font-sans text-ink antialiased">
         <div class="flex min-h-screen flex-col">
             @include('layouts.navigation')
 
             @isset($header)
-                <header class="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
-                    <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+                <header class="border-b border-line bg-surface/60">
+                    <div class="container-page py-8">
                         {{ $header }}
                     </div>
                 </header>
             @endisset
 
             <main class="flex-1">
-                <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-                    @include('partials.flash')
-                </div>
+                @if (session('success') || session('error') || $errors->any())
+                    <div class="container-page pt-6">
+                        @include('partials.flash')
+                    </div>
+                @endif
 
                 {{ $slot }}
             </main>

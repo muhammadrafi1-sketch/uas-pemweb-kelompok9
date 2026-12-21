@@ -16,59 +16,62 @@
             }
         </script>
 
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet" />
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans antialiased bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100">
-        <div class="flex min-h-screen flex-col">
-            <header class="border-b border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
-                <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-                    <a href="{{ route('home') }}" class="flex items-center gap-2">
-                        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white">iS</span>
-                        <span class="text-lg font-bold tracking-tight text-gray-900 dark:text-white">iSecond</span>
-                    </a>
+    <body class="bg-paper font-sans text-ink antialiased">
+        <div class="min-h-screen lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+            {{-- Panel editorial (desktop) --}}
+            <aside class="relative hidden overflow-hidden bg-[#1D372D] text-[#F4EFE5] lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-16">
+                <div class="pointer-events-none absolute inset-y-0 right-12 w-px bg-white/10"></div>
+                <div class="pointer-events-none absolute -bottom-24 -right-24 h-96 w-96 rounded-full border border-white/10"></div>
+                <div class="pointer-events-none absolute -bottom-10 -right-10 h-64 w-64 rounded-full border border-white/10"></div>
 
-                    <div class="flex items-center gap-1 sm:gap-2">
-                        <button type="button"
-                            x-data="{ dark: document.documentElement.classList.contains('dark') }"
-                            @click="dark = !dark; document.documentElement.classList.toggle('dark', dark); localStorage.theme = dark ? 'dark' : 'light'"
-                            class="rounded-full p-2 text-gray-500 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
-                            aria-label="Ganti mode gelap">
-                            <svg x-show="!dark" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
-                            </svg>
-                            <svg x-show="dark" x-cloak class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.36-6.36-1.42 1.42M7.06 16.94l-1.42 1.42m12.72 0-1.42-1.42M7.06 7.06 5.64 5.64M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" />
-                            </svg>
-                        </button>
-                        <a href="{{ route('products.index') }}" class="hidden rounded-lg px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-800 sm:block">Produk</a>
+                <a href="{{ route('home') }}" class="relative flex items-baseline gap-2.5">
+                    <span class="font-display text-[34px] leading-none tracking-[-0.02em]">iSecond<span class="text-[#D8B37A]">.</span></span>
+                    <span class="text-[9px] font-semibold uppercase tracking-[0.24em] text-white/45">Pre-owned</span>
+                </a>
 
-                        @auth
-                            <a href="{{ route('dashboard') }}" class="rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-700">Dashboard</a>
-                        @else
-                            @unless (request()->routeIs('login'))
-                                <a href="{{ route('login') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-800">Masuk</a>
-                            @endunless
-                            @unless (request()->routeIs('register'))
-                                <a href="{{ route('register') }}" class="rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-700">Daftar</a>
-                            @endunless
-                        @endauth
-                    </div>
+                <div class="relative max-w-lg">
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#D8B37A]">Unit terkurasi, harga wajar</p>
+                    <p class="mt-5 font-display text-[52px] leading-[0.98] tracking-[-0.02em] xl:text-[64px]">
+                        iPhone bekas yang <em class="italic text-[#E7D3AF]">jelas</em> kondisinya.
+                    </p>
+                    <p class="mt-6 max-w-md text-[15px] leading-7 text-white/65">
+                        Setiap unit dicek fungsi dan baterainya. Pembayaran diverifikasi admin, status pesanan bisa dipantau sampai selesai.
+                    </p>
                 </div>
-            </header>
 
-            <main class="flex flex-1 items-center justify-center px-4 py-10 sm:px-6 lg:px-8">
-                <div class="w-full max-w-md">
-                    @include('partials.flash')
-                    <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900 sm:p-8">
+                <div class="relative grid max-w-lg grid-cols-3 gap-6 border-t border-white/10 pt-6 text-[10.5px] font-medium uppercase tracking-[0.16em] text-white/45">
+                    <span>Kondisi terukur</span>
+                    <span>Bayar terverifikasi</span>
+                    <span>Riwayat jelas</span>
+                </div>
+            </aside>
+
+            {{-- Kolom formulir --}}
+            <div class="flex min-h-screen flex-col bg-paper">
+                <div class="flex items-center justify-between px-5 py-5 sm:px-8 lg:justify-end lg:px-12">
+                    <a href="{{ route('home') }}" class="flex items-baseline gap-2 lg:hidden">
+                        <span class="font-display text-[30px] leading-none tracking-[-0.02em] text-ink">iSecond<span class="text-accent">.</span></span>
+                    </a>
+                    <x-theme-toggle />
+                </div>
+
+                <main class="flex flex-1 items-center justify-center px-5 pb-12 pt-2 sm:px-8 lg:px-12">
+                    <div class="w-full max-w-[420px]">
+                        @include('partials.flash')
                         {{ $slot }}
                     </div>
-                </div>
-            </main>
+                </main>
 
-            @include('partials.footer')
+                <div class="px-5 pb-6 text-center text-[10.5px] uppercase tracking-[0.18em] text-ink-faint sm:px-8 lg:px-12">
+                    &copy; {{ now()->year }} iSecond &middot; Kelompok 9
+                </div>
+            </div>
         </div>
 
         @stack('scripts')
