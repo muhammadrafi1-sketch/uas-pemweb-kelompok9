@@ -39,7 +39,8 @@ Semua dokumen database dikumpulkan di folder [`docs/database/`](docs/database/).
 
 - [ERD (Entity Relationship Diagram)](docs/database/ERD.md)
 - [TRD (Tabel Relasi Database dan Kamus Data)](docs/database/TRD.md)
-- [Gambar ERD (PNG)](docs/database/erd.png) / [SVG](docs/database/erd.svg)
+- Gambar ERD: [PNG](docs/database/erd.png) / [SVG](docs/database/erd.svg)
+- Gambar TRD: [Tabel Relasi (PNG)](docs/database/trd.png), [Kamus Data 1 (PNG)](docs/database/trd-kamus-data-1.png), [Kamus Data 2 (PNG)](docs/database/trd-kamus-data-2.png)
 
 ## Instalasi
 

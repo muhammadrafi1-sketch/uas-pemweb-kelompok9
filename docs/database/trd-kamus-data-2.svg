@@ -1,0 +1,304 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1742" viewBox="0 0 2000 1742">
+<rect x="0" y="0" width="2000" height="1742" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="70" y="52" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#0f172a">TRD - Kamus Data (Bagian 2)</text>
+<text x="70" y="82" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#64748b">Database iphonestore_kelompok9  ·  Tabel: payments, order_status_histories, reviews</text>
+<rect x="70" y="114" width="1860" height="432" rx="0" fill="#0f172a" fill-opacity="0.06" stroke="none" stroke-width="1"/>
+<rect x="70" y="110" width="1860" height="432" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<path d="M 80 110 H 1920 Q 1930 110 1930 120 V 150 H 70 V 120 Q 70 110 80 110 Z" fill="#b45309"/>
+<text x="86" y="131" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#ffffff">payments</text>
+<text x="1914" y="131" text-anchor="end" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#ffffff">12 kolom</text>
+<rect x="71" y="150" width="1858" height="28" rx="0" fill="#f1f5f9" stroke="none" stroke-width="1"/>
+<text x="82" y="165.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="700" fill="#475569">Kolom</text>
+<text x="312" y="165.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="700" fill="#475569">Tipe Data</text>
+<text x="502" y="165.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="700" fill="#475569">Null</text>
+<text x="572" y="165.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="700" fill="#475569">Key / Constraint</text>
+<text x="902" y="165.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="700" fill="#475569">Default</text>
+<text x="1052" y="165.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="700" fill="#475569">Keterangan</text>
+<line x1="71" y1="208" x2="1929" y2="208" stroke="#eef2f7" stroke-width="1"/>
+<text x="82" y="194.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.6" font-weight="600" fill="#0f172a">id</text>
+<text x="312" y="194.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.3" font-weight="400" fill="#334155">BIGINT UNSIGNED</text>
+<text x="525.0" y="194.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#475569">Tidak</text>
+<text x="572" y="194.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#92400e">PK, AUTO_INCREMENT</text>
+<text x="902" y="194.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#334155">-</text>
+<text x="1052" y="194.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#334155">ID pembayaran</text>
+<rect x="71" y="208" width="1858" height="30" rx="0" fill="#f8fafc" stroke="none" stroke-width="1"/>
+<line x1="71" y1="238" x2="1929" y2="238" stroke="#eef2f7" stroke-width="1"/>
+<text x="82" y="224.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.6" font-weight="600" fill="#0f172a">order_id</text>
+<text x="312" y="224.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.3" font-weight="400" fill="#334155">BIGINT UNSIGNED</text>
+<text x="525.0" y="224.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#475569">Tidak</text>
+<text x="572" y="224.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#1d4ed8">FK ke orders.id (CASCADE)</text>
+<text x="902" y="224.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#334155">-</text>
+<text x="1052" y="224.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#334155">Pesanan yang dibayar</text>
+<line x1="71" y1="268" x2="1929" y2="268" stroke="#eef2f7" stroke-width="1"/>
+<text x="82" y="254.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.6" font-weight="600" fill="#0f172a">payment_method</text>
+<text x="312" y="254.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.3" font-weight="400" fill="#334155">VARCHAR(30)</text>
+<text x="525.0" y="254.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#475569">Tidak</text>
+<text x="572" y="254.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#475569">-</text>
+<text x="902" y="254.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#334155">-</text>
+<text x="1052" y="254.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#334155">Metode: bank_transfer, ewallet, cod</text>
+<rect x="71" y="268" width="1858" height="30" rx="0" fill="#f8fafc" stroke="none" stroke-width="1"/>
+<line x1="71" y1="298" x2="1929" y2="298" stroke="#eef2f7" stroke-width="1"/>
+<text x="82" y="284.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.6" font-weight="600" fill="#0f172a">amount</text>
+<text x="312" y="284.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.3" font-weight="400" fill="#334155">DECIMAL(12,2)</text>
+<text x="525.0" y="284.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#475569">Tidak</text>
+<text x="572" y="284.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#475569">-</text>
+<text x="902" y="284.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#334155">-</text>
+<text x="1052" y="284.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#334155">Nominal pembayaran</text>
+<line x1="71" y1="328" x2="1929" y2="328" stroke="#eef2f7" stroke-width="1"/>
+<text x="82" y="314.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.6" font-weight="600" fill="#0f172a">proof_path</text>
+<text x="312" y="314.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.3" font-weight="400" fill="#334155">VARCHAR(255)</text>
+<text x="525.0" y="314.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#b45309">Ya</text>
+<text x="572" y="314.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#475569">-</text>
+<text x="902" y="314.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#334155">NULL</text>
+<text x="1052" y="314.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#334155">Path bukti pembayaran</text>
+<rect x="71" y="328" width="1858" height="30" rx="0" fill="#f8fafc" stroke="none" stroke-width="1"/>
+<line x1="71" y1="358" x2="1929" y2="358" stroke="#eef2f7" stroke-width="1"/>
+<text x="82" y="344.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.6" font-weight="600" fill="#0f172a">status</text>
+<text x="312" y="344.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.3" font-weight="400" fill="#334155">VARCHAR(20)</text>
+<text x="525.0" y="344.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#475569">Tidak</text>
+<text x="572" y="344.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#475569">-</text>
+<text x="902" y="344.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.3" font-weight="400" fill="#334155">pending</text>
+<text x="1052" y="344.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#334155">Status: pending, verified, rejected</text>
+<line x1="71" y1="388" x2="1929" y2="388" stroke="#eef2f7" stroke-width="1"/>
+<text x="82" y="374.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.6" font-weight="600" fill="#0f172a">paid_at</text>
+<text x="312" y="374.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.3" font-weight="400" fill="#334155">TIMESTAMP</text>
+<text x="525.0" y="374.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#b45309">Ya</text>
+<text x="572" y="374.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#475569">-</text>
+<text x="902" y="374.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#334155">NULL</text>
+<text x="1052" y="374.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#334155">Waktu pembayaran</text>
+<rect x="71" y="388" width="1858" height="30" rx="0" fill="#f8fafc" stroke="none" stroke-width="1"/>
+<line x1="71" y1="418" x2="1929" y2="418" stroke="#eef2f7" stroke-width="1"/>
+<text x="82" y="404.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.6" font-weight="600" fill="#0f172a">verified_by</text>
+<text x="312" y="404.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.3" font-weight="400" fill="#334155">BIGINT UNSIGNED</text>
+<text x="525.0" y="404.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#b45309">Ya</text>
+<text x="572" y="404.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#1d4ed8">FK ke users.id (SET NULL)</text>
+<text x="902" y="404.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#334155">NULL</text>
+<text x="1052" y="404.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#334155">Admin yang memverifikasi</text>
+<line x1="71" y1="448" x2="1929" y2="448" stroke="#eef2f7" stroke-width="1"/>
+<text x="82" y="434.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.6" font-weight="600" fill="#0f172a">verified_at</text>
+<text x="312" y="434.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.3" font-weight="400" fill="#334155">TIMESTAMP</text>
+<text x="525.0" y="434.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#b45309">Ya</text>
+<text x="572" y="434.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#475569">-</text>
+<text x="902" y="434.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#334155">NULL</text>
+<text x="1052" y="434.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#334155">Waktu verifikasi</text>
+<rect x="71" y="448" width="1858" height="30" rx="0" fill="#f8fafc" stroke="none" stroke-width="1"/>
+<line x1="71" y1="478" x2="1929" y2="478" stroke="#eef2f7" stroke-width="1"/>
+<text x="82" y="464.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.6" font-weight="600" fill="#0f172a">rejection_reason</text>
+<text x="312" y="464.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.3" font-weight="400" fill="#334155">TEXT</text>
+<text x="525.0" y="464.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#b45309">Ya</text>
+<text x="572" y="464.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#475569">-</text>
+<text x="902" y="464.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#334155">NULL</text>
+<text x="1052" y="464.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#334155">Alasan penolakan</text>
+<line x1="71" y1="508" x2="1929" y2="508" stroke="#eef2f7" stroke-width="1"/>
+<text x="82" y="494.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.6" font-weight="600" fill="#0f172a">created_at</text>
+<text x="312" y="494.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.3" font-weight="400" fill="#334155">TIMESTAMP</text>
+<text x="525.0" y="494.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#b45309">Ya</text>
+<text x="572" y="494.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#475569">-</text>
+<text x="902" y="494.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#334155">NULL</text>
+<text x="1052" y="494.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#334155">Waktu dibuat</text>
+<rect x="71" y="508" width="1858" height="30" rx="0" fill="#f8fafc" stroke="none" stroke-width="1"/>
+<line x1="71" y1="538" x2="1929" y2="538" stroke="#eef2f7" stroke-width="1"/>
+<text x="82" y="524.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.6" font-weight="600" fill="#0f172a">updated_at</text>
+<text x="312" y="524.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.3" font-weight="400" fill="#334155">TIMESTAMP</text>
+<text x="525.0" y="524.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#b45309">Ya</text>
+<text x="572" y="524.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#475569">-</text>
+<text x="902" y="524.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#334155">NULL</text>
+<text x="1052" y="524.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#334155">Waktu diperbarui</text>
+<rect x="70" y="564" width="1860" height="282" rx="0" fill="#0f172a" fill-opacity="0.06" stroke="none" stroke-width="1"/>
+<rect x="70" y="560" width="1860" height="282" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<path d="M 80 560 H 1920 Q 1930 560 1930 570 V 600 H 70 V 570 Q 70 560 80 560 Z" fill="#475569"/>
+<text x="86" y="581" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#ffffff">order_status_histories</text>
+<text x="1914" y="581" text-anchor="end" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#ffffff">7 kolom</text>
+<rect x="71" y="600" width="1858" height="28" rx="0" fill="#f1f5f9" stroke="none" stroke-width="1"/>
+<text x="82" y="615.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="700" fill="#475569">Kolom</text>
+<text x="312" y="615.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="700" fill="#475569">Tipe Data</text>
+<text x="502" y="615.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="700" fill="#475569">Null</text>
+<text x="572" y="615.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="700" fill="#475569">Key / Constraint</text>
+<text x="902" y="615.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="700" fill="#475569">Default</text>
+<text x="1052" y="615.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="700" fill="#475569">Keterangan</text>
+<line x1="71" y1="658" x2="1929" y2="658" stroke="#eef2f7" stroke-width="1"/>
+<text x="82" y="644.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.6" font-weight="600" fill="#0f172a">id</text>
+<text x="312" y="644.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.3" font-weight="400" fill="#334155">BIGINT UNSIGNED</text>
+<text x="525.0" y="644.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#475569">Tidak</text>
+<text x="572" y="644.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#92400e">PK, AUTO_INCREMENT</text>
+<text x="902" y="644.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#334155">-</text>
+<text x="1052" y="644.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#334155">ID riwayat status</text>
+<rect x="71" y="658" width="1858" height="30" rx="0" fill="#f8fafc" stroke="none" stroke-width="1"/>
+<line x1="71" y1="688" x2="1929" y2="688" stroke="#eef2f7" stroke-width="1"/>
+<text x="82" y="674.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.6" font-weight="600" fill="#0f172a">order_id</text>
+<text x="312" y="674.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.3" font-weight="400" fill="#334155">BIGINT UNSIGNED</text>
+<text x="525.0" y="674.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#475569">Tidak</text>
+<text x="572" y="674.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#1d4ed8">FK ke orders.id (CASCADE)</text>
+<text x="902" y="674.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#334155">-</text>
+<text x="1052" y="674.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#334155">Pesanan terkait</text>
+<line x1="71" y1="718" x2="1929" y2="718" stroke="#eef2f7" stroke-width="1"/>
+<text x="82" y="704.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.6" font-weight="600" fill="#0f172a">changed_by</text>
+<text x="312" y="704.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.3" font-weight="400" fill="#334155">BIGINT UNSIGNED</text>
+<text x="525.0" y="704.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#b45309">Ya</text>
+<text x="572" y="704.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#1d4ed8">FK ke users.id (SET NULL)</text>
+<text x="902" y="704.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#334155">NULL</text>
+<text x="1052" y="704.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#334155">Pengguna yang mengubah status</text>
+<rect x="71" y="718" width="1858" height="30" rx="0" fill="#f8fafc" stroke="none" stroke-width="1"/>
+<line x1="71" y1="748" x2="1929" y2="748" stroke="#eef2f7" stroke-width="1"/>
+<text x="82" y="734.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.6" font-weight="600" fill="#0f172a">status</text>
+<text x="312" y="734.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.3" font-weight="400" fill="#334155">VARCHAR(30)</text>
+<text x="525.0" y="734.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#475569">Tidak</text>
+<text x="572" y="734.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#475569">-</text>
+<text x="902" y="734.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#334155">-</text>
+<text x="1052" y="734.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#334155">Status pesanan setelah perubahan</text>
+<line x1="71" y1="778" x2="1929" y2="778" stroke="#eef2f7" stroke-width="1"/>
+<text x="82" y="764.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.6" font-weight="600" fill="#0f172a">notes</text>
+<text x="312" y="764.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.3" font-weight="400" fill="#334155">TEXT</text>
+<text x="525.0" y="764.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#b45309">Ya</text>
+<text x="572" y="764.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#475569">-</text>
+<text x="902" y="764.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#334155">NULL</text>
+<text x="1052" y="764.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#334155">Catatan perubahan status</text>
+<rect x="71" y="778" width="1858" height="30" rx="0" fill="#f8fafc" stroke="none" stroke-width="1"/>
+<line x1="71" y1="808" x2="1929" y2="808" stroke="#eef2f7" stroke-width="1"/>
+<text x="82" y="794.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.6" font-weight="600" fill="#0f172a">created_at</text>
+<text x="312" y="794.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.3" font-weight="400" fill="#334155">TIMESTAMP</text>
+<text x="525.0" y="794.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#b45309">Ya</text>
+<text x="572" y="794.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#475569">-</text>
+<text x="902" y="794.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#334155">NULL</text>
+<text x="1052" y="794.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#334155">Waktu dibuat</text>
+<line x1="71" y1="838" x2="1929" y2="838" stroke="#eef2f7" stroke-width="1"/>
+<text x="82" y="824.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.6" font-weight="600" fill="#0f172a">updated_at</text>
+<text x="312" y="824.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.3" font-weight="400" fill="#334155">TIMESTAMP</text>
+<text x="525.0" y="824.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#b45309">Ya</text>
+<text x="572" y="824.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#475569">-</text>
+<text x="902" y="824.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#334155">NULL</text>
+<text x="1052" y="824.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#334155">Waktu diperbarui</text>
+<rect x="70" y="864" width="1860" height="372" rx="0" fill="#0f172a" fill-opacity="0.06" stroke="none" stroke-width="1"/>
+<rect x="70" y="860" width="1860" height="372" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<path d="M 80 860 H 1920 Q 1930 860 1930 870 V 900 H 70 V 870 Q 70 860 80 860 Z" fill="#be123c"/>
+<text x="86" y="881" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#ffffff">reviews</text>
+<text x="1914" y="881" text-anchor="end" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#ffffff">10 kolom</text>
+<rect x="71" y="900" width="1858" height="28" rx="0" fill="#f1f5f9" stroke="none" stroke-width="1"/>
+<text x="82" y="915.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="700" fill="#475569">Kolom</text>
+<text x="312" y="915.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="700" fill="#475569">Tipe Data</text>
+<text x="502" y="915.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="700" fill="#475569">Null</text>
+<text x="572" y="915.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="700" fill="#475569">Key / Constraint</text>
+<text x="902" y="915.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="700" fill="#475569">Default</text>
+<text x="1052" y="915.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="700" fill="#475569">Keterangan</text>
+<line x1="71" y1="958" x2="1929" y2="958" stroke="#eef2f7" stroke-width="1"/>
+<text x="82" y="944.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.6" font-weight="600" fill="#0f172a">id</text>
+<text x="312" y="944.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.3" font-weight="400" fill="#334155">BIGINT UNSIGNED</text>
+<text x="525.0" y="944.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#475569">Tidak</text>
+<text x="572" y="944.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#92400e">PK, AUTO_INCREMENT</text>
+<text x="902" y="944.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#334155">-</text>
+<text x="1052" y="944.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#334155">ID ulasan</text>
+<rect x="71" y="958" width="1858" height="30" rx="0" fill="#f8fafc" stroke="none" stroke-width="1"/>
+<line x1="71" y1="988" x2="1929" y2="988" stroke="#eef2f7" stroke-width="1"/>
+<text x="82" y="974.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.6" font-weight="600" fill="#0f172a">order_id</text>
+<text x="312" y="974.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.3" font-weight="400" fill="#334155">BIGINT UNSIGNED</text>
+<text x="525.0" y="974.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#475569">Tidak</text>
+<text x="572" y="974.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#1d4ed8">FK ke orders.id (CASCADE), UNIQUE</text>
+<text x="902" y="974.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#334155">-</text>
+<text x="1052" y="974.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#334155">Pesanan yang diulas (1 pesanan = 1 ulasan)</text>
+<line x1="71" y1="1018" x2="1929" y2="1018" stroke="#eef2f7" stroke-width="1"/>
+<text x="82" y="1004.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.6" font-weight="600" fill="#0f172a">reviewer_id</text>
+<text x="312" y="1004.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.3" font-weight="400" fill="#334155">BIGINT UNSIGNED</text>
+<text x="525.0" y="1004.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#475569">Tidak</text>
+<text x="572" y="1004.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#1d4ed8">FK ke users.id (RESTRICT)</text>
+<text x="902" y="1004.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#334155">-</text>
+<text x="1052" y="1004.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#334155">Pembeli yang menulis ulasan</text>
+<rect x="71" y="1018" width="1858" height="30" rx="0" fill="#f8fafc" stroke="none" stroke-width="1"/>
+<line x1="71" y1="1048" x2="1929" y2="1048" stroke="#eef2f7" stroke-width="1"/>
+<text x="82" y="1034.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.6" font-weight="600" fill="#0f172a">seller_id</text>
+<text x="312" y="1034.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.3" font-weight="400" fill="#334155">BIGINT UNSIGNED</text>
+<text x="525.0" y="1034.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#475569">Tidak</text>
+<text x="572" y="1034.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#1d4ed8">FK ke users.id (RESTRICT)</text>
+<text x="902" y="1034.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#334155">-</text>
+<text x="1052" y="1034.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#334155">Admin pengelola yang menerima ulasan</text>
+<line x1="71" y1="1078" x2="1929" y2="1078" stroke="#eef2f7" stroke-width="1"/>
+<text x="82" y="1064.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.6" font-weight="600" fill="#0f172a">product_id</text>
+<text x="312" y="1064.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.3" font-weight="400" fill="#334155">BIGINT UNSIGNED</text>
+<text x="525.0" y="1064.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#475569">Tidak</text>
+<text x="572" y="1064.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#1d4ed8">FK ke products.id (CASCADE)</text>
+<text x="902" y="1064.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#334155">-</text>
+<text x="1052" y="1064.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#334155">Produk yang diulas</text>
+<rect x="71" y="1078" width="1858" height="30" rx="0" fill="#f8fafc" stroke="none" stroke-width="1"/>
+<line x1="71" y1="1108" x2="1929" y2="1108" stroke="#eef2f7" stroke-width="1"/>
+<text x="82" y="1094.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.6" font-weight="600" fill="#0f172a">rating</text>
+<text x="312" y="1094.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.3" font-weight="400" fill="#334155">TINYINT UNSIGNED</text>
+<text x="525.0" y="1094.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#475569">Tidak</text>
+<text x="572" y="1094.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#475569">-</text>
+<text x="902" y="1094.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#334155">-</text>
+<text x="1052" y="1094.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#334155">Rating 1-5</text>
+<line x1="71" y1="1138" x2="1929" y2="1138" stroke="#eef2f7" stroke-width="1"/>
+<text x="82" y="1124.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.6" font-weight="600" fill="#0f172a">comment</text>
+<text x="312" y="1124.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.3" font-weight="400" fill="#334155">TEXT</text>
+<text x="525.0" y="1124.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#b45309">Ya</text>
+<text x="572" y="1124.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#475569">-</text>
+<text x="902" y="1124.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#334155">NULL</text>
+<text x="1052" y="1124.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#334155">Komentar ulasan</text>
+<rect x="71" y="1138" width="1858" height="30" rx="0" fill="#f8fafc" stroke="none" stroke-width="1"/>
+<line x1="71" y1="1168" x2="1929" y2="1168" stroke="#eef2f7" stroke-width="1"/>
+<text x="82" y="1154.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.6" font-weight="600" fill="#0f172a">is_visible</text>
+<text x="312" y="1154.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.3" font-weight="400" fill="#334155">BOOLEAN</text>
+<text x="525.0" y="1154.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#475569">Tidak</text>
+<text x="572" y="1154.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#475569">-</text>
+<text x="902" y="1154.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.3" font-weight="400" fill="#334155">true</text>
+<text x="1052" y="1154.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#334155">Status tampil di katalog</text>
+<line x1="71" y1="1198" x2="1929" y2="1198" stroke="#eef2f7" stroke-width="1"/>
+<text x="82" y="1184.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.6" font-weight="600" fill="#0f172a">created_at</text>
+<text x="312" y="1184.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.3" font-weight="400" fill="#334155">TIMESTAMP</text>
+<text x="525.0" y="1184.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#b45309">Ya</text>
+<text x="572" y="1184.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#475569">-</text>
+<text x="902" y="1184.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#334155">NULL</text>
+<text x="1052" y="1184.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#334155">Waktu dibuat</text>
+<rect x="71" y="1198" width="1858" height="30" rx="0" fill="#f8fafc" stroke="none" stroke-width="1"/>
+<line x1="71" y1="1228" x2="1929" y2="1228" stroke="#eef2f7" stroke-width="1"/>
+<text x="82" y="1214.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.6" font-weight="600" fill="#0f172a">updated_at</text>
+<text x="312" y="1214.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.3" font-weight="400" fill="#334155">TIMESTAMP</text>
+<text x="525.0" y="1214.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#b45309">Ya</text>
+<text x="572" y="1214.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#475569">-</text>
+<text x="902" y="1214.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#334155">NULL</text>
+<text x="1052" y="1214.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#334155">Waktu diperbarui</text>
+<text x="70" y="1278" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#0f172a">Nilai Domain (Enum)</text>
+<rect x="70" y="1296" width="1860" height="34" rx="6" fill="#1e293b" stroke="none" stroke-width="1"/>
+<text x="84" y="1314.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Tabel</text>
+<text x="384" y="1314.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Kolom</text>
+<text x="664" y="1314.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Nilai yang Diizinkan</text>
+<rect x="70" y="1330" width="1860" height="30" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<line x1="70" y1="1360" x2="1930" y2="1360" stroke="#e2e8f0" stroke-width="1"/>
+<text x="84" y="1346.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.5" font-weight="600" fill="#334155">users</text>
+<text x="384" y="1346.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.5" font-weight="400" fill="#1d4ed8">role</text>
+<text x="664" y="1346.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#334155">superadmin, admin, buyer</text>
+<rect x="70" y="1360" width="1860" height="30" rx="0" fill="#f8fafc" stroke="none" stroke-width="1"/>
+<line x1="70" y1="1390" x2="1930" y2="1390" stroke="#e2e8f0" stroke-width="1"/>
+<text x="84" y="1376.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.5" font-weight="600" fill="#334155">products</text>
+<text x="384" y="1376.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.5" font-weight="400" fill="#1d4ed8">condition_grade</text>
+<text x="664" y="1376.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#334155">like_new, good, fair</text>
+<rect x="70" y="1390" width="1860" height="30" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<line x1="70" y1="1420" x2="1930" y2="1420" stroke="#e2e8f0" stroke-width="1"/>
+<text x="84" y="1406.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.5" font-weight="600" fill="#334155">products</text>
+<text x="384" y="1406.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.5" font-weight="400" fill="#1d4ed8">status</text>
+<text x="664" y="1406.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#334155">available, reserved, sold, archived</text>
+<rect x="70" y="1420" width="1860" height="30" rx="0" fill="#f8fafc" stroke="none" stroke-width="1"/>
+<line x1="70" y1="1450" x2="1930" y2="1450" stroke="#e2e8f0" stroke-width="1"/>
+<text x="84" y="1436.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.5" font-weight="600" fill="#334155">orders</text>
+<text x="384" y="1436.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.5" font-weight="400" fill="#1d4ed8">status</text>
+<text x="664" y="1436.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#334155">pending_payment, waiting_verification, paid, processing, shipped, completed, cancelled</text>
+<rect x="70" y="1450" width="1860" height="30" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<line x1="70" y1="1480" x2="1930" y2="1480" stroke="#e2e8f0" stroke-width="1"/>
+<text x="84" y="1466.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.5" font-weight="600" fill="#334155">payments</text>
+<text x="384" y="1466.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.5" font-weight="400" fill="#1d4ed8">payment_method</text>
+<text x="664" y="1466.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#334155">bank_transfer, ewallet, cod</text>
+<rect x="70" y="1480" width="1860" height="30" rx="0" fill="#f8fafc" stroke="none" stroke-width="1"/>
+<line x1="70" y1="1510" x2="1930" y2="1510" stroke="#e2e8f0" stroke-width="1"/>
+<text x="84" y="1496.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.5" font-weight="600" fill="#334155">payments</text>
+<text x="384" y="1496.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.5" font-weight="400" fill="#1d4ed8">status</text>
+<text x="664" y="1496.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#334155">pending, verified, rejected</text>
+<rect x="70" y="1510" width="1860" height="30" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<line x1="70" y1="1540" x2="1930" y2="1540" stroke="#e2e8f0" stroke-width="1"/>
+<text x="84" y="1526.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.5" font-weight="600" fill="#334155">reviews</text>
+<text x="384" y="1526.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.5" font-weight="400" fill="#1d4ed8">rating</text>
+<text x="664" y="1526.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#334155">1 sampai 5</text>
+<text x="70" y="1580" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Tabel Sistem Laravel</text>
+<rect x="70" y="1596" width="1860" height="78" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="86" y="1622" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.8" font-weight="700" fill="#64748b">Tabel pendukung framework (tidak termasuk relasi bisnis):</text>
+<text x="86" y="1648" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="12" font-weight="400" fill="#334155">password_reset_tokens, sessions, cache, cache_locks, jobs, job_batches, failed_jobs</text>
+<text x="70" y="1710" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#64748b">Kamus data tabel utama iSecond.</text>
+<text x="1930" y="1710" text-anchor="end" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#64748b">Halaman 3 dari 3</text>
+</svg>

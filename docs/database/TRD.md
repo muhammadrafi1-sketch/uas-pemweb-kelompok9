@@ -2,6 +2,14 @@
 
 Dokumen ini berisi daftar relasi antar tabel dan kamus data database `iphonestore_kelompok9` (MySQL) yang digunakan aplikasi iSecond.
 
+## Versi Gambar (PNG)
+
+TRD tersedia dalam bentuk gambar agar mudah dimasukkan ke laporan:
+
+- [Halaman 1 - Tabel Relasi Database, Primary Key, Unique, dan Index](trd.png) ([SVG](trd.svg))
+- [Halaman 2 - Kamus Data: users, categories, products, orders](trd-kamus-data-1.png) ([SVG](trd-kamus-data-1.svg))
+- [Halaman 3 - Kamus Data: payments, order_status_histories, reviews](trd-kamus-data-2.png) ([SVG](trd-kamus-data-2.svg))
+
 ## 1. Ringkasan Database
 
 - DBMS: MySQL / MariaDB
