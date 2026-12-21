@@ -35,8 +35,11 @@ Semua akun menggunakan password `password`.
 
 ## Dokumentasi Database
 
-- [ERD (Entity Relationship Diagram)](docs/ERD.md)
-- [TRD (Tabel Relasi Database dan Kamus Data)](docs/TRD.md)
+Semua dokumen database dikumpulkan di folder [`docs/database/`](docs/database/).
+
+- [ERD (Entity Relationship Diagram)](docs/database/ERD.md)
+- [TRD (Tabel Relasi Database dan Kamus Data)](docs/database/TRD.md)
+- [Gambar ERD (PNG)](docs/database/erd.png) / [SVG](docs/database/erd.svg)
 
 ## Instalasi
 
