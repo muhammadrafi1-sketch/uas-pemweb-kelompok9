@@ -219,8 +219,11 @@ class ProductController extends Controller
 
     private function uniqueSlug(string $name): string
     {
+        $base = Str::slug($name);
+
         do {
-            $slug = Str::slug($name).'-'.Str::lower(Str::random(6));
+            $suffix = '-'.Str::lower(Str::random(6));
+            $slug = Str::substr($base, 0, 191 - strlen($suffix)).$suffix;
         } while (Product::where('slug', $slug)->exists());
 
         return $slug;

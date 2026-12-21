@@ -19,7 +19,7 @@ class StoreProductRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string', 'max:255'],
+            'name' => ['required', 'string', 'max:191'],
             'category_id' => ['required', 'integer', 'exists:categories,id'],
             'description' => ['required', 'string', 'max:5000'],
             'price' => ['required', 'numeric', 'min:100000', 'max:100000000'],
@@ -39,6 +39,7 @@ class StoreProductRequest extends FormRequest
     public function messages(): array
     {
         return [
+            'name.max' => 'Nama produk maksimal 191 karakter.',
             'category_id.exists' => 'Kategori yang dipilih tidak tersedia.',
             'image.image' => 'File gambar produk tidak valid.',
             'image.max' => 'Ukuran gambar produk maksimal 2 MB.',
