@@ -37,9 +37,13 @@
                 <div class="rounded-2xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
                     <h2 class="font-semibold text-gray-900 dark:text-white">Produk</h2>
                     <div class="mt-4 flex flex-col gap-4 sm:flex-row">
-                        <div class="flex h-24 w-24 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-sm font-bold text-gray-500 dark:bg-gray-800 dark:text-gray-400">
-                            {{ $order->product->storage }}
-                        </div>
+                        @if ($order->product->image_path)
+                            <img src="{{ Storage::url($order->product->image_path) }}" alt="{{ $order->product->name }}" class="h-24 w-24 shrink-0 rounded-xl object-cover">
+                        @else
+                            <div class="flex h-24 w-24 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-sm font-bold text-gray-500 dark:bg-gray-800 dark:text-gray-400">
+                                {{ $order->product->storage }}
+                            </div>
+                        @endif
                         <div class="flex-1">
                             <a href="{{ route('products.show', $order->product) }}" class="font-semibold text-gray-900 hover:text-indigo-600 dark:text-white dark:hover:text-indigo-400">{{ $order->product->name }}</a>
                             <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ $order->product->conditionLabel() }} &middot; {{ $order->product->color }} &middot; Baterai {{ $order->product->battery_health }}%</p>

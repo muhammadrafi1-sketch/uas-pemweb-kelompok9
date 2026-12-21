@@ -39,9 +39,13 @@
                 <div class="rounded-2xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
                     <h2 class="font-semibold text-gray-900 dark:text-white">Ringkasan</h2>
                     <div class="mt-4 flex gap-3">
-                        <div class="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-xs font-bold text-gray-500 dark:bg-gray-800 dark:text-gray-400">
-                            {{ $product->storage }}
-                        </div>
+                        @if ($product->image_path)
+                            <img src="{{ Storage::url($product->image_path) }}" alt="{{ $product->name }}" class="h-20 w-20 shrink-0 rounded-xl object-cover">
+                        @else
+                            <div class="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-xs font-bold text-gray-500 dark:bg-gray-800 dark:text-gray-400">
+                                {{ $product->storage }}
+                            </div>
+                        @endif
                         <div>
                             <p class="font-semibold text-gray-900 dark:text-white">{{ $product->name }}</p>
                             <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ $product->conditionLabel() }} &middot; {{ $product->color }} &middot; Baterai {{ $product->battery_health }}%</p>

@@ -56,6 +56,24 @@ class OrderFlowTest extends TestCase
         $this->assertSame(Product::STATUS_AVAILABLE, $product->fresh()->status);
     }
 
+    public function test_buyer_can_not_order_an_unavailable_product(): void
+    {
+        $buyer = User::factory()->buyer()->create();
+        $product = Product::factory()->create(['status' => Product::STATUS_RESERVED]);
+
+        $response = $this->actingAs($buyer)
+            ->from(route('orders.create', ['product' => $product->id]))
+            ->post(route('orders.store'), [
+                'product_id' => $product->id,
+                'shipping_address' => 'Jl. Merdeka No. 10, Bandung',
+            ]);
+
+        $response->assertRedirect(route('orders.create', ['product' => $product->id]));
+        $response->assertSessionHas('error');
+        $this->assertDatabaseCount('orders', 0);
+        $this->assertSame(Product::STATUS_RESERVED, $product->fresh()->status);
+    }
+
     public function test_seller_can_not_create_an_order(): void
     {
         $seller = User::factory()->seller()->create();

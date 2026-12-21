@@ -44,6 +44,32 @@ class ProfileTest extends TestCase
         $this->assertNull($user->email_verified_at);
     }
 
+    public function test_email_longer_than_191_characters_is_rejected(): void
+    {
+        $user = User::factory()->create();
+        $email = str_repeat('a', 58)
+            .'@'
+            .str_repeat('b', 60)
+            .'.'
+            .str_repeat('c', 60)
+            .'.example.com';
+
+        $this->assertSame(192, strlen($email));
+
+        $response = $this
+            ->actingAs($user)
+            ->from('/profile')
+            ->patch('/profile', [
+                'name' => $user->name,
+                'username' => $user->username,
+                'email' => $email,
+            ]);
+
+        $response->assertSessionHasErrors('email');
+        $response->assertRedirect('/profile');
+        $this->assertNotSame($email, $user->fresh()->email);
+    }
+
     public function test_email_verification_status_is_unchanged_when_the_email_address_is_unchanged(): void
     {
         $user = User::factory()->create();

@@ -20,6 +20,7 @@
 /public/storage
 /storage/*.key
 /storage/pail
+/uas-pemweb-kelompok9
 /vendor
 _ide_helper.php
 Homestead.json

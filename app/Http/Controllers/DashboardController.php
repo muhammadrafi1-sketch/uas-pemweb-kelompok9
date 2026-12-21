@@ -51,6 +51,7 @@ class DashboardController extends Controller
 
         $latestReviews = Review::query()
             ->with(['reviewer', 'product', 'seller'])
+            ->when(! $user->isAdmin(), fn ($query) => $query->where('is_visible', true))
             ->when($user->isSeller(), fn ($query) => $query->where('seller_id', $user->id))
             ->latest()
             ->take(5)

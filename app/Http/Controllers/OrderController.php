@@ -80,15 +80,21 @@ class OrderController extends Controller
         }
 
         try {
-            $order = DB::transaction(function () use ($request, $product): Order {
+            $order = DB::transaction(function () use ($request, $product): ?Order {
+                $lockedProduct = Product::query()->whereKey($product->id)->lockForUpdate()->first();
+
+                if (! $lockedProduct || ! $lockedProduct->isAvailable()) {
+                    return null;
+                }
+
                 $shippingCost = self::SHIPPING_COST;
-                $totalPrice = (float) $product->price + $shippingCost;
+                $totalPrice = (float) $lockedProduct->price + $shippingCost;
 
                 $order = Order::create([
                     'order_number' => $this->generateOrderNumber(),
                     'buyer_id' => $request->user()->id,
-                    'seller_id' => $product->seller_id,
-                    'product_id' => $product->id,
+                    'seller_id' => $lockedProduct->seller_id,
+                    'product_id' => $lockedProduct->id,
                     'shipping_address' => $request->string('shipping_address')->toString(),
                     'shipping_cost' => $shippingCost,
                     'total_price' => $totalPrice,
@@ -97,7 +103,7 @@ class OrderController extends Controller
                     'ordered_at' => now(),
                 ]);
 
-                $product->update(['status' => Product::STATUS_RESERVED]);
+                $lockedProduct->update(['status' => Product::STATUS_RESERVED]);
 
                 OrderStatusHistory::create([
                     'order_id' => $order->id,
@@ -108,6 +114,10 @@ class OrderController extends Controller
 
                 return $order;
             });
+
+            if (! $order) {
+                return back()->withInput()->with('error', 'Produk tidak tersedia atau sudah dipesan orang lain.');
+            }
 
             return redirect()->route('orders.show', $order)
                 ->with('success', 'Pesanan berhasil dibuat. Silakan lanjutkan pembayaran.');
