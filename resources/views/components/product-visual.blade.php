@@ -11,22 +11,24 @@
     ];
 
     $tone = $palette[strtolower((string) $product->color)] ?? ['body' => '#6D675D', 'edge' => '#938C80', 'camera' => '#4F4A42'];
+
+    $hasExplicitSize = preg_match('/(?:^|\s)(?:size|[wh])-[^\s]+/', (string) $attributes->get('class', '')) === 1;
+    $fillClass = $hasExplicitSize ? '' : 'h-full w-full';
 @endphp
 
 @if ($product->image_path)
-    <img src="{{ Storage::url($product->image_path) }}" alt="{{ $product->name }}" {{ $attributes->merge(['class' => 'h-full w-full object-cover']) }}>
+    <img src="{{ Storage::url($product->image_path) }}" alt="{{ $product->name }}" {{ $attributes->merge(['class' => trim($fillClass . ' object-cover')]) }}>
 @else
-    <div {{ $attributes->merge(['class' => 'relative flex h-full w-full items-center justify-center overflow-hidden bg-surface-alt']) }}>
-        <div class="pointer-events-none absolute inset-3 rounded-[6px] border border-line/70"></div>
-        <div class="pointer-events-none absolute inset-x-3 top-1/2 h-px bg-line/50"></div>
-
+    <div {{ $attributes->merge(['class' => trim('relative flex items-center justify-center overflow-hidden bg-surface-alt ' . $fillClass)]) }}>
         @unless ($compact)
+            <div class="pointer-events-none absolute inset-3 rounded-[6px] border border-line/70"></div>
+            <div class="pointer-events-none absolute inset-x-3 top-1/2 h-px bg-line/50"></div>
             <span class="absolute left-5 top-5 text-[10px] font-medium uppercase tracking-[0.18em] text-ink-faint">
                 Unit {{ str_pad((string) $product->id, 2, '0', STR_PAD_LEFT) }}
             </span>
         @endunless
 
-        <svg viewBox="0 0 120 180" class="relative h-[74%] max-h-[360px] w-auto drop-shadow-[0_20px_22px_rgba(28,24,18,0.18)]" role="img" aria-label="Ilustrasi {{ $product->name }}">
+        <svg viewBox="0 0 120 180" class="relative w-auto {{ $compact ? 'h-[82%]' : 'h-[74%] max-h-[360px] drop-shadow-[0_20px_22px_rgba(28,24,18,0.18)]' }}" role="img" aria-label="Ilustrasi {{ $product->name }}">
             <ellipse cx="60" cy="170" rx="34" ry="4.5" fill="#1c1812" fill-opacity="0.14" />
             <rect x="27" y="10" width="66" height="150" rx="14" fill="{{ $tone['body'] }}" stroke="{{ $tone['edge'] }}" stroke-width="1.5" />
             <rect x="31" y="14" width="58" height="142" rx="11" fill="none" stroke="#ffffff" stroke-opacity="0.16" />

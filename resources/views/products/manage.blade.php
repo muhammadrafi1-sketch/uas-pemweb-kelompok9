@@ -59,7 +59,7 @@
                                     <div class="flex items-center gap-3.5">
                                         <x-product-visual :product="$product" compact class="h-12 w-12 shrink-0 overflow-hidden rounded-md border border-line" />
                                         <div class="min-w-0">
-                                            <p class="font-medium text-ink">{{ $product->name }}</p>
+                                            <p class="whitespace-nowrap font-medium text-ink">{{ $product->name }}</p>
                                             <p class="mt-0.5 text-xs text-ink-faint">{{ $product->conditionLabel() }} &middot; {{ $product->color }}</p>
                                         </div>
                                     </div>
