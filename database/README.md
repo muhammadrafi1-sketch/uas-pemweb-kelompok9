@@ -1,4 +1,4 @@
-# Struktur Database ISecond
+# Struktur Database DigiCell
 
 Skema aplikasi didefinisikan di [database/migrations](migrations/). Tabel utama memakai `id` sebagai primary key serta kolom `created_at` dan `updated_at`.
 
@@ -6,7 +6,7 @@ Skema aplikasi didefinisikan di [database/migrations](migrations/). Tabel utama 
 
 | Tabel | Data yang disimpan | Relasi dan batasan |
 | --- | --- | --- |
-| `users` | Identitas akun, hash kata sandi, `role`, kontak, foto profil, dan `is_active`. | `username` dan `email` unik dengan panjang kolom 191 karakter. Role yang dipakai aplikasi adalah `buyer`, `seller`, `admin`, dan `superadmin`. |
+| `users` | Identitas akun, hash kata sandi, `role`, kontak, foto profil, dan `is_active`. | `username` dan `email` unik dengan panjang kolom 191 karakter. Role yang dipakai aplikasi adalah `buyer`, `admin`, dan `superadmin`. |
 | `categories` | Nama, slug, deskripsi, ikon, dan status aktif kategori. | `slug` unik. Satu kategori dapat memiliki banyak produk. |
 | `products` | Nama, slug, deskripsi, harga, kondisi, kapasitas, warna, kesehatan baterai, foto, dan status produk. | `category_id` → `categories.id`, `seller_id` → `users.id`. `name` dan `slug` berkapasitas 191 karakter. `slug` unik. |
 | `orders` | Nomor pesanan, alamat pengiriman, ongkir, total, status, catatan, dan waktu pemesanan. | `order_number` unik. `buyer_id` dan `seller_id` → `users.id`, `product_id` → `products.id`. |

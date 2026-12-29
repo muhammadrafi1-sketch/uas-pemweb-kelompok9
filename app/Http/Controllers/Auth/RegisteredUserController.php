@@ -26,6 +26,7 @@ class RegisteredUserController extends Controller
     public function store(RegisterRequest $request): RedirectResponse
     {
         $data = $request->safe()->except('password_confirmation');
+        $data['role'] = User::ROLE_BUYER;
         $data['email_verified_at'] = now();
 
         $user = User::create($data);

@@ -94,12 +94,12 @@ class OrderFlowTest extends TestCase
         $this->assertSame(Product::STATUS_RESERVED, $product->fresh()->status);
     }
 
-    public function test_seller_can_not_create_an_order(): void
+    public function test_admin_can_not_create_an_order(): void
     {
-        $seller = User::factory()->seller()->create();
+        $admin = User::factory()->admin()->create();
         $product = Product::factory()->create();
 
-        $this->actingAs($seller)
+        $this->actingAs($admin)
             ->post(route('orders.store'), [
                 'product_id' => $product->id,
                 'shipping_address' => 'Jl. Merdeka No. 10, Bandung',
@@ -229,18 +229,19 @@ class OrderFlowTest extends TestCase
             ->assertForbidden();
     }
 
-    public function test_seller_only_sees_orders_for_their_products(): void
+    public function test_admin_can_view_all_orders(): void
     {
         $ownOrder = Order::factory()->create();
         $otherOrder = Order::factory()->create();
+        $admin = User::factory()->admin()->create();
 
-        $this->actingAs($ownOrder->seller)
+        $this->actingAs($admin)
             ->get(route('orders.index'))
             ->assertOk()
             ->assertSee($ownOrder->order_number)
-            ->assertDontSee($otherOrder->order_number);
+            ->assertSee($otherOrder->order_number);
 
         $this->get(route('orders.show', $ownOrder))->assertOk();
-        $this->get(route('orders.show', $otherOrder))->assertForbidden();
+        $this->get(route('orders.show', $otherOrder))->assertOk();
     }
 }

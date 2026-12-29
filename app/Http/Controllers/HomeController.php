@@ -15,9 +15,11 @@ class HomeController extends Controller
         $featuredProducts = Product::query()
             ->with(['category', 'seller'])
             ->available()
-            ->latest()
+            ->orderByDesc('id')
+            ->get()
+            ->unique('category_id')
             ->take(8)
-            ->get();
+            ->values();
 
         $categories = Category::query()
             ->where('is_active', true)
@@ -35,7 +37,7 @@ class HomeController extends Controller
 
         $stats = [
             'products' => Product::available()->count(),
-            'sellers' => User::where('role', User::ROLE_SELLER)->count(),
+            'admins' => User::whereIn('role', [User::ROLE_SUPERADMIN, User::ROLE_ADMIN])->count(),
             'reviews' => Review::where('is_visible', true)->count(),
         ];
 

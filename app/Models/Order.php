@@ -133,13 +133,11 @@ class Order extends Model
     public function statusBadgeClasses(): string
     {
         return match ($this->status) {
-            self::STATUS_PENDING_PAYMENT => 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300',
-            self::STATUS_WAITING_VERIFICATION => 'bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-300',
-            self::STATUS_PAID, self::STATUS_PROCESSING => 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-300',
-            self::STATUS_SHIPPED => 'bg-violet-100 text-violet-800 dark:bg-violet-900/40 dark:text-violet-300',
-            self::STATUS_COMPLETED => 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300',
-            self::STATUS_CANCELLED => 'bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-300',
-            default => 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300',
+            self::STATUS_PENDING_PAYMENT => 'badge-warn',
+            self::STATUS_WAITING_VERIFICATION, self::STATUS_PROCESSING, self::STATUS_SHIPPED => 'badge-info',
+            self::STATUS_PAID, self::STATUS_COMPLETED => 'badge-success',
+            self::STATUS_CANCELLED => 'badge-danger',
+            default => 'badge-neutral',
         };
     }
 }

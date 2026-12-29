@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.12.1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Ringkasan Asistensi Minggu 3 - Kelompok 9</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="print.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Ringkasan Asistensi Minggu 3 - Kelompok 9</h1>
+<p class="subtitle">Marketplace iPhone Bekas | UAS Pemrograman Web
+Kelompok 9 | Tanggal: ………………..</p>
+</header>
+<p><strong>Stack:</strong> Laravel 13 · MySQL · Blade · Tailwind CSS ·
+Alpine.js · Vite — branch <code>frontend-dev</code> <strong>Anggota
+&amp; tugas:</strong> 1. ……………….. 2. ……………….. 3. ………………..</p>
+<h2 id="status-pengerjaan">Status Pengerjaan</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Fitur</th>
+<th>Status</th>
+<th>Bukti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Autentikasi + 3 role (superadmin/admin/buyer)</td>
+<td>Selesai</td>
+<td><code>routes/auth.php</code>, middleware role</td>
+</tr>
+<tr>
+<td>Katalog: pencarian, filter, pagination</td>
+<td>Selesai</td>
+<td><code>HomeController</code>, <code>ProductController</code></td>
+</tr>
+<tr>
+<td>CRUD produk &amp; kategori + upload foto</td>
+<td>Selesai</td>
+<td><code>ProductController</code>, <code>CategoryController</code></td>
+</tr>
+<tr>
+<td>Alur pesanan + riwayat status</td>
+<td>Selesai</td>
+<td><code>OrderController</code></td>
+</tr>
+<tr>
+<td>Upload bukti bayar + verifikasi admin</td>
+<td>Selesai</td>
+<td><code>PaymentController</code></td>
+</tr>
+<tr>
+<td>Ulasan pembeli + manajemen pengguna</td>
+<td>Selesai</td>
+<td><code>ReviewController</code>, <code>UserController</code></td>
+</tr>
+<tr>
+<td>Pencarian global (produk/pesanan/pengguna)</td>
+<td>Selesai</td>
+<td><code>SearchController</code></td>
+</tr>
+<tr>
+<td>Dokumentasi database (ERD, TRD, kamus data)</td>
+<td>Selesai</td>
+<td><code>docs/database/</code></td>
+</tr>
+<tr>
+<td>Pengujian otomatis</td>
+<td>72 test lulus</td>
+<td><code>tests/Feature/</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="database">Database</h2>
+<p>7 tabel bisnis: <code>users</code>, <code>categories</code>,
+<code>products</code>, <code>orders</code>, <code>payments</code>,
+<code>order_status_histories</code>, <code>reviews</code> (+ tabel
+bawaan Laravel).</p>
+<p>Relasi: <code>categories</code>→<code>products</code> (1:N) ·
+<code>products</code>→<code>orders</code> (1:N) ·
+<code>orders</code>→<code>payments</code> (1:N) ·
+<code>orders</code>→<code>order_status_histories</code> (1:N) ·
+<code>orders</code>→<code>reviews</code> (1:1) ·
+<code>users</code>→<code>products</code>/<code>orders</code>/<code>reviews</code>
+(1:N).</p>
+<p><strong>Akun demo</strong> (password <code>password</code>):
+<code>superadmin</code> · <code>admin</code>, <code>admin2</code> ·
+<code>buyer</code>. <strong>Data awal:</strong> 8 kategori, 35 produk,
+20 pesanan, 19 pembayaran, 15 ulasan. <strong>Pengujian:</strong>
+<code>php artisan test</code> → 72 lulus, 228 assertion (8,33
+detik).</p>
+<h2 id="hal-yang-dimintakan-arahan">Hal yang Dimintakan Arahan</h2>
+<ol type="1">
+<li>Apakah 7 tabel + relasi di atas sudah memenuhi syarat minimal
+UAS?</li>
+<li>Kolom <code>seller_id</code> di
+<code>products</code>/<code>orders</code>/<code>reviews</code> merujuk
+ke akun admin pengelola, bukan penjual terpisah — penamaan ini dapat
+diterima atau perlu diganti?</li>
+<li><code>reviews.order_id</code> UNIQUE (1 pesanan = 1 ulasan) — sesuai
+kebutuhan?</li>
+<li><code>storage</code>, <code>color</code>,
+<code>condition_grade</code> masih varchar, bukan tabel master — perlu
+dinormalisasi?</li>
+<li>Role sederhana (3 role) atau diharapkan memakai sistem permission
+(mis. Spatie)?</li>
+<li>Dokumentasi ERD + TRD + kamus data sudah cukup, atau perlu use case
+/ DFD?</li>
+<li>Bobot penilaian lebih ke fitur, kualitas kode, UI, atau
+pengujian?</li>
+</ol>
+<h2 id="rencana-berikutnya">Rencana Berikutnya</h2>
+<ul>
+<li>……………………………………</li>
+<li>……………………………………</li>
+</ul>
+<h2 id="catatan-arahan-dosen">Catatan Arahan Dosen</h2>
+<blockquote>
+<p>…………………………………………………………………………</p>
+<p>…………………………………………………………………………</p>
+<p>…………………………………………………………………………</p>
+</blockquote>
+</body>
+</html>

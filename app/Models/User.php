@@ -31,21 +31,17 @@ class User extends Authenticatable
 
     public const ROLE_ADMIN = 'admin';
 
-    public const ROLE_SELLER = 'seller';
-
     public const ROLE_BUYER = 'buyer';
 
     public const ROLES = [
         self::ROLE_SUPERADMIN,
         self::ROLE_ADMIN,
-        self::ROLE_SELLER,
         self::ROLE_BUYER,
     ];
 
     public const ROLE_LABELS = [
         self::ROLE_SUPERADMIN => 'Superadmin',
         self::ROLE_ADMIN => 'Admin',
-        self::ROLE_SELLER => 'Penjual',
         self::ROLE_BUYER => 'Pembeli',
     ];
 
@@ -73,11 +69,6 @@ class User extends Authenticatable
         return in_array($this->role, [self::ROLE_SUPERADMIN, self::ROLE_ADMIN], true);
     }
 
-    public function isSeller(): bool
-    {
-        return $this->role === self::ROLE_SELLER;
-    }
-
     public function isBuyer(): bool
     {
         return $this->role === self::ROLE_BUYER;
@@ -85,7 +76,7 @@ class User extends Authenticatable
 
     public function canManageProducts(): bool
     {
-        return in_array($this->role, [self::ROLE_SUPERADMIN, self::ROLE_ADMIN, self::ROLE_SELLER], true);
+        return $this->isAdmin();
     }
 
     public function roleLabel(): string

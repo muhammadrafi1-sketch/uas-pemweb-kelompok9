@@ -1,73 +1,83 @@
 <x-app-layout title="Dashboard">
-    <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <div>
-                <p class="text-sm font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Dashboard</p>
-                <h1 class="mt-2 text-3xl font-bold text-gray-900 dark:text-white">Halo, {{ auth()->user()->name }}</h1>
-                <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                    Anda masuk sebagai
-                    <span class="font-semibold text-gray-900 dark:text-white">{{ auth()->user()->roleLabel() }}</span>.
-                </p>
+    @php($currentUser = auth()->user())
+
+    <div class="container-page py-8 sm:py-10">
+        <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+            <div class="flex items-center gap-4">
+                <span class="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-accent-soft text-lg font-bold text-accent">
+                    @if ($currentUser->photo_path)
+                        <img src="{{ Storage::url($currentUser->photo_path) }}" alt="{{ $currentUser->name }}" class="h-full w-full object-cover">
+                    @else
+                        {{ strtoupper(substr($currentUser->name, 0, 1)) }}
+                    @endif
+                </span>
+                <div>
+                    <h1 class="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">Halo, {{ $currentUser->name }}</h1>
+                    <p class="mt-1 text-sm text-ink-soft">
+                        Anda masuk sebagai <span class="font-semibold text-ink">{{ $currentUser->roleLabel() }}</span>.
+                    </p>
+                </div>
             </div>
-            <div class="flex flex-wrap gap-2">
-                @if (auth()->user()->isBuyer())
-                    <a href="{{ route('products.index') }}" class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700">Cari Produk</a>
+
+            <div class="flex flex-wrap gap-2.5">
+                @if ($currentUser->isBuyer())
+                    <a href="{{ route('products.index') }}" class="btn-primary">Cari Produk</a>
                 @endif
-                @if (auth()->user()->canManageProducts())
-                    <a href="{{ route('products.create') }}" class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700">Tambah Produk</a>
+                @if ($currentUser->canManageProducts())
+                    <a href="{{ route('products.create') }}" class="btn-primary">Tambah Produk</a>
                 @endif
-                @if (auth()->user()->isAdmin())
-                    <a href="{{ route('payments.index') }}" class="rounded-lg border border-gray-300 px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800">Verifikasi Pembayaran</a>
+                @if ($currentUser->isAdmin())
+                    <a href="{{ route('payments.index') }}" class="btn-secondary">Verifikasi Pembayaran</a>
                 @endif
             </div>
         </div>
 
-        <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <dl class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             @foreach ($stats as $label => $value)
-                <div class="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900">
-                    <p class="text-sm text-gray-500 dark:text-gray-400">{{ $label }}</p>
-                    <p class="mt-2 text-2xl font-bold text-gray-900 dark:text-white">
+                <div class="card p-5">
+                    <dt class="text-xs font-medium text-ink-faint">{{ $label }}</dt>
+                    <dd class="mt-2 text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
                         @if (in_array($label, ['Pendapatan', 'Total Belanja'], true))
                             Rp {{ number_format((float) $value, 0, ',', '.') }}
                         @else
                             {{ number_format((float) $value, 0, ',', '.') }}
                         @endif
-                    </p>
+                    </dd>
                 </div>
             @endforeach
-        </div>
+        </dl>
 
-        <div class="mt-8 grid gap-6 lg:grid-cols-3">
+        <div class="mt-8 grid items-start gap-6 lg:grid-cols-3">
             <section class="lg:col-span-2">
-                <div class="rounded-2xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
-                    <div class="flex items-center justify-between border-b border-gray-200 px-5 py-4 dark:border-gray-800">
-                        <h2 class="font-semibold text-gray-900 dark:text-white">Pesanan terbaru</h2>
-                        <a href="{{ route('orders.index') }}" class="text-sm font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400">Lihat semua</a>
-                    </div>
+                <div class="mb-4 flex items-baseline justify-between gap-4">
+                    <h2 class="text-lg font-bold text-ink">Pesanan Terbaru</h2>
+                    <a href="{{ route('orders.index') }}" class="link-quiet text-[13px]">Lihat semua &rarr;</a>
+                </div>
 
+                <div class="table-shell">
                     @if ($latestOrders->isEmpty())
-                        <div class="p-8 text-center text-sm text-gray-500 dark:text-gray-400">Belum ada pesanan.</div>
+                        <div class="px-6 py-12 text-center text-sm text-ink-faint">Belum ada pesanan.</div>
                     @else
                         <div class="overflow-x-auto">
-                            <table class="min-w-full divide-y divide-gray-200 text-sm dark:divide-gray-800">
-                                <thead class="bg-gray-50 text-left text-xs uppercase tracking-wide text-gray-500 dark:bg-gray-800/60 dark:text-gray-400">
+                            <table class="table-base">
+                                <thead class="table-head">
                                     <tr>
-                                        <th class="px-5 py-3">Produk</th>
-                                        <th class="px-5 py-3">Status</th>
-                                        <th class="px-5 py-3">Total</th>
-                                        <th class="px-5 py-3"></th>
+                                        <th class="th">Produk</th>
+                                        <th class="th">Status</th>
+                                        <th class="th">Total</th>
+                                        <th class="th"><span class="sr-only">Aksi</span></th>
                                     </tr>
                                 </thead>
-                                <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
+                                <tbody class="divide-y divide-line">
                                     @foreach ($latestOrders as $order)
-                                        <tr>
-                                            <td class="px-5 py-3">
-                                                <p class="font-medium text-gray-900 dark:text-white">{{ $order->product->name }}</p>
-                                                <p class="text-xs text-gray-500">{{ $order->order_number }}</p>
+                                        <tr class="transition hover:bg-surface-alt/60">
+                                            <td class="td">
+                                                <p class="font-semibold text-ink">{{ $order->product->name }}</p>
+                                                <p class="mt-0.5 text-xs text-ink-faint">{{ $order->order_number }}</p>
                                             </td>
-                                            <td class="px-5 py-3"><span class="rounded-full px-2.5 py-1 text-xs font-medium {{ $order->statusBadgeClasses() }}">{{ $order->statusLabel() }}</span></td>
-                                            <td class="px-5 py-3 text-gray-600 dark:text-gray-300">Rp {{ number_format((float) $order->total_price, 0, ',', '.') }}</td>
-                                            <td class="px-5 py-3 text-right"><a href="{{ route('orders.show', $order) }}" class="font-semibold text-indigo-600 dark:text-indigo-400">Detail</a></td>
+                                            <td class="td"><span class="badge {{ $order->statusBadgeClasses() }}">{{ $order->statusLabel() }}</span></td>
+                                            <td class="td whitespace-nowrap text-ink-soft">Rp {{ number_format((float) $order->total_price, 0, ',', '.') }}</td>
+                                            <td class="td text-right"><a href="{{ route('orders.show', $order) }}" class="link text-[13px]">Detail</a></td>
                                         </tr>
                                     @endforeach
                                 </tbody>
@@ -78,24 +88,26 @@
             </section>
 
             <section>
-                <div class="rounded-2xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
-                    <div class="border-b border-gray-200 px-5 py-4 dark:border-gray-800">
-                        <h2 class="font-semibold text-gray-900 dark:text-white">Ulasan terbaru</h2>
-                    </div>
-                    <div class="divide-y divide-gray-100 dark:divide-gray-800">
-                        @forelse ($latestReviews as $review)
-                            <div class="p-5">
-                                <div class="flex items-center justify-between gap-3">
-                                    <p class="text-sm font-semibold text-gray-900 dark:text-white">{{ $review->reviewer->name }}</p>
-                                    <span class="text-xs text-amber-500">{{ $review->rating }}/5 ★</span>
-                                </div>
-                                <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ $review->product->name }}</p>
-                                <p class="mt-2 line-clamp-2 text-sm text-gray-600 dark:text-gray-300">{{ $review->comment }}</p>
+                <div class="mb-4 flex items-baseline justify-between gap-4">
+                    <h2 class="text-lg font-bold text-ink">Ulasan Terbaru</h2>
+                    @if ($currentUser->isAdmin())
+                        <a href="{{ route('reviews.index') }}" class="link-quiet text-[13px]">Kelola &rarr;</a>
+                    @endif
+                </div>
+
+                <div class="card divide-y divide-line overflow-hidden">
+                    @forelse ($latestReviews as $review)
+                        <div class="p-4 sm:p-5">
+                            <div class="flex items-center justify-between gap-3">
+                                <p class="truncate text-sm font-semibold text-ink">{{ $review->reviewer->name }}</p>
+                                <span class="shrink-0 text-xs font-medium text-gold" aria-label="Rating {{ $review->rating }} dari 5">{{ $review->rating }}/5 ★</span>
                             </div>
-                        @empty
-                            <div class="p-8 text-center text-sm text-gray-500 dark:text-gray-400">Belum ada ulasan.</div>
-                        @endforelse
-                    </div>
+                            <p class="mt-0.5 text-xs text-ink-faint">{{ $review->product->name }}</p>
+                            <p class="mt-2 line-clamp-2 text-sm leading-6 text-ink-soft">{{ $review->comment }}</p>
+                        </div>
+                    @empty
+                        <div class="px-6 py-12 text-center text-sm text-ink-faint">Belum ada ulasan.</div>
+                    @endforelse
                 </div>
             </section>
         </div>

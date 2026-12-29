@@ -1,118 +1,112 @@
-<x-app-layout title="Marketplace iPhone Bekas">
-    <section class="relative overflow-hidden bg-gray-950 text-white">
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(99,102,241,0.35),transparent_45%),radial-gradient(circle_at_bottom_left,rgba(14,165,233,0.25),transparent_40%)]"></div>
-        <div class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-            <div class="grid items-center gap-10 lg:grid-cols-2">
-                <div>
-                    <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-indigo-100">
-                        <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
-                        Marketplace iPhone bekas terverifikasi
-                    </span>
-                    <h1 class="mt-5 text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-                        iPhone bekas berkualitas, transaksi lebih tenang.
-                    </h1>
-                    <p class="mt-5 max-w-xl text-base leading-7 text-gray-300">
-                        Temukan unit dengan kondisi jelas, ajukan pesanan, unggah bukti pembayaran, dan pantau verifikasi admin dalam satu riwayat transaksi.
+<x-app-layout title="iPhone Bekas Berkualitas">
+    @php($heroProduct = $featuredProducts->first())
+
+    <section class="border-b border-line">
+        <div class="container-page">
+            <div class="grid items-center gap-10 py-10 lg:grid-cols-12 lg:gap-14 lg:py-16">
+                <div class="lg:col-span-6">
+                    <p class="text-[11.5px] font-medium uppercase tracking-[0.16em] text-ink-faint">
+                        Toko iPhone bekas
                     </p>
 
-                    <form action="{{ route('products.index') }}" method="GET" class="mt-8 flex max-w-xl flex-col gap-3 sm:flex-row">
-                        <div class="relative flex-1">
-                            <svg class="pointer-events-none absolute left-4 top-3.5 h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21 21-4.35-4.35m0 0A7.5 7.5 0 1 0 6.15 6.15a7.5 7.5 0 0 0 10.5 10.5Z" />
-                            </svg>
-                            <input name="q" placeholder="Cari iPhone 13, 128GB, Midnight..." class="w-full rounded-xl border-white/10 bg-white/10 py-3 pl-12 pr-4 text-sm text-white placeholder:text-gray-400 focus:border-indigo-400 focus:ring-indigo-400">
-                        </div>
-                        <button type="submit" class="rounded-xl bg-indigo-500 px-6 py-3 text-sm font-semibold text-white transition hover:bg-indigo-400">Cari Produk</button>
+                    <h1 class="mt-4 text-[34px] font-semibold leading-[1.1] tracking-tightest text-ink sm:text-[44px]">
+                        iPhone bekas siap pakai, kondisi apa adanya.
+                    </h1>
+
+                    <p class="mt-4 max-w-md text-[14.5px] leading-7 text-ink-soft">
+                        Setiap unit dicek fungsi dan baterainya sebelum dijual. Pilih model yang cocok, ajukan pesanan, lalu pantau verifikasi pembayaran sampai unit diterima.
+                    </p>
+
+                    <form action="{{ route('products.index') }}" method="GET" class="mt-7 flex max-w-md items-center gap-1.5 rounded-full border border-line-strong bg-surface p-1.5">
+                        <label for="hero-search" class="sr-only">Cari iPhone</label>
+                        <svg class="ml-2.5 h-4 w-4 shrink-0 text-ink-faint" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35m0 0A7.5 7.5 0 1 0 6.15 6.15a7.5 7.5 0 0 0 10.5 10.5Z" />
+                        </svg>
+                        <input id="hero-search" name="q" placeholder="Cari iPhone 13, 128GB, Midnight" class="w-full min-w-0 border-0 bg-transparent px-1 py-1.5 text-[13.5px] text-ink placeholder:text-ink-faint focus:outline-none focus:ring-0">
+                        <button type="submit" class="btn-primary shrink-0 rounded-full px-5">Cari</button>
                     </form>
 
-                    <div class="mt-8 flex flex-wrap gap-6 text-sm">
+                    <dl class="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-line pt-6">
                         <div>
-                            <p class="text-2xl font-bold">{{ $stats['products'] }}</p>
-                            <p class="text-gray-400">Unit tersedia</p>
+                            <dd class="text-[19px] font-semibold tracking-tight text-ink">{{ $stats['products'] }}</dd>
+                            <dt class="mt-0.5 text-[11.5px] text-ink-faint">Unit tersedia</dt>
                         </div>
+                        <div class="h-8 w-px bg-line" aria-hidden="true"></div>
                         <div>
-                            <p class="text-2xl font-bold">{{ $stats['sellers'] }}</p>
-                            <p class="text-gray-400">Penjual aktif</p>
+                            <dd class="text-[19px] font-semibold tracking-tight text-ink">{{ $categories->count() }}</dd>
+                            <dt class="mt-0.5 text-[11.5px] text-ink-faint">Seri iPhone</dt>
                         </div>
+                        <div class="h-8 w-px bg-line" aria-hidden="true"></div>
                         <div>
-                            <p class="text-2xl font-bold">{{ $stats['reviews'] }}</p>
-                            <p class="text-gray-400">Ulasan pembeli</p>
+                            <dd class="text-[19px] font-semibold tracking-tight text-ink">{{ $stats['reviews'] }}</dd>
+                            <dt class="mt-0.5 text-[11.5px] text-ink-faint">Ulasan pembeli</dt>
                         </div>
-                    </div>
+                    </dl>
                 </div>
 
-                <div class="relative hidden lg:block">
-                    <div class="absolute -right-8 -top-8 h-40 w-40 rounded-full bg-indigo-500/30 blur-3xl"></div>
-                    <div class="relative mx-auto w-full max-w-md rotate-2 rounded-[2rem] border border-white/15 bg-white/10 p-4 shadow-2xl backdrop-blur">
-                        <div class="rounded-[1.5rem] bg-gray-900 p-6">
-                            <div class="mx-auto h-1.5 w-20 rounded-full bg-gray-700"></div>
-                            <div class="mt-8 rounded-2xl bg-gradient-to-br from-indigo-500/30 to-sky-400/10 p-6 text-center">
-                                <p class="text-3xl font-black tracking-tight">iPhone</p>
-                                <p class="mt-1 text-sm text-indigo-200">Pre-owned, verified.</p>
-                                <div class="mt-6 grid grid-cols-2 gap-3 text-left text-xs">
-                                    <div class="rounded-xl bg-white/10 p-3">
-                                        <p class="text-gray-400">Kondisi</p>
-                                        <p class="mt-1 font-semibold">Like New</p>
-                                    </div>
-                                    <div class="rounded-xl bg-white/10 p-3">
-                                        <p class="text-gray-400">Baterai</p>
-                                        <p class="mt-1 font-semibold">95%</p>
-                                    </div>
-                                    <div class="rounded-xl bg-white/10 p-3">
-                                        <p class="text-gray-400">Penyimpanan</p>
-                                        <p class="mt-1 font-semibold">256GB</p>
-                                    </div>
-                                    <div class="rounded-xl bg-white/10 p-3">
-                                        <p class="text-gray-400">Pembayaran</p>
-                                        <p class="mt-1 font-semibold text-emerald-300">Terverifikasi</p>
-                                    </div>
+                <div class="lg:col-span-6">
+                    @if ($heroProduct)
+                        <div class="overflow-hidden rounded-2xl border border-line tile-image">
+                            <div class="aspect-[4/3] w-full p-7 sm:p-10">
+                                <x-product-visual :product="$heroProduct" />
+                            </div>
+
+                            <div class="flex items-center justify-between gap-4 border-t border-line bg-surface px-5 py-4">
+                                <div class="min-w-0">
+                                    <p class="truncate text-[13.5px] font-medium text-ink">{{ $heroProduct->name }}</p>
+                                    <p class="mt-0.5 truncate text-[11.5px] text-ink-faint">
+                                        {{ $heroProduct->color }} &middot; Baterai {{ $heroProduct->battery_health }}% &middot; {{ $heroProduct->conditionLabel() }}
+                                    </p>
+                                </div>
+                                <div class="shrink-0 text-right">
+                                    <p class="text-[15px] font-semibold tracking-tight text-ink">Rp {{ number_format((float) $heroProduct->price, 0, ',', '.') }}</p>
+                                    <a href="{{ route('products.show', $heroProduct) }}" class="mt-0.5 inline-block text-[11.5px] font-medium text-accent hover:underline">Lihat unit</a>
                                 </div>
                             </div>
-                            <div class="mt-6 flex items-center justify-between rounded-xl border border-white/10 bg-white/5 p-3 text-xs">
-                                <span class="text-gray-400">Pesanan #ORD-2026-0001</span>
-                                <span class="rounded-full bg-emerald-500/20 px-2 py-1 font-medium text-emerald-300">Selesai</span>
-                            </div>
                         </div>
-                    </div>
+                    @else
+                        <div class="flex aspect-[4/3] items-center justify-center rounded-2xl border border-dashed border-line-strong bg-surface-alt text-[13px] text-ink-faint">
+                            Katalog sedang disiapkan.
+                        </div>
+                    @endif
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-                <p class="text-sm font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Kategori</p>
-                <h2 class="mt-2 text-2xl font-bold text-gray-900 dark:text-white">Pilih seri iPhone favoritmu</h2>
-            </div>
-            <a href="{{ route('products.index') }}" class="text-sm font-semibold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400">Lihat semua produk &rarr;</a>
+    <section class="container-page py-10 sm:py-14">
+        <div class="flex items-end justify-between gap-4">
+            <h2 class="section-title">Pilih seri iPhone</h2>
+            <a href="{{ route('products.index') }}" class="link-quiet shrink-0">Semua unit &rarr;</a>
         </div>
 
-        <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div class="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
             @foreach ($categories as $category)
-                <a href="{{ route('products.index', ['category' => $category->id]) }}" class="rounded-2xl border border-gray-200 bg-white p-4 transition hover:border-indigo-300 hover:shadow-sm dark:border-gray-800 dark:bg-gray-900 dark:hover:border-indigo-700">
-                    <p class="text-sm font-semibold text-gray-900 dark:text-white">{{ $category->name }}</p>
-                    <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ $category->products_count }} unit tersedia</p>
+                <a href="{{ route('products.index', ['category' => $category->id]) }}" class="group flex items-baseline justify-between gap-3 rounded-lg border border-line px-4 py-3 transition-colors hover:border-ink/20 hover:bg-surface-alt">
+                    <span class="text-[13.5px] font-medium text-ink">{{ $category->name }}</span>
+                    <span class="shrink-0 text-[11.5px] text-ink-faint">{{ $category->products_count > 0 ? $category->products_count.' unit' : 'Habis' }}</span>
                 </a>
             @endforeach
         </div>
     </section>
 
-    <section class="border-y border-gray-200 bg-white py-14 dark:border-gray-800 dark:bg-gray-900/50">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+    <section class="border-y border-line bg-surface-alt/60 py-10 sm:py-14">
+        <div class="container-page">
+            <div class="flex items-end justify-between gap-4">
                 <div>
-                    <p class="text-sm font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Katalog</p>
-                    <h2 class="mt-2 text-2xl font-bold text-gray-900 dark:text-white">Unit terbaru</h2>
-                    <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">Produk yang sedang tersedia untuk dipesan.</p>
+                    <h2 class="section-title">Unit terbaru</h2>
+                    <p class="mt-1.5 text-[13px] text-ink-soft">Stok paling baru yang bisa dipesan hari ini.</p>
                 </div>
-                <a href="{{ route('products.index') }}" class="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800">Lihat katalog</a>
+                <a href="{{ route('products.index') }}" class="link-quiet shrink-0">Lihat katalog &rarr;</a>
             </div>
 
             @if ($featuredProducts->isEmpty())
-                <div class="mt-8 rounded-2xl border border-dashed border-gray-300 p-10 text-center text-sm text-gray-500 dark:border-gray-700">Belum ada produk tersedia.</div>
+                <div class="empty-state mt-7">
+                    <p class="text-[15px] font-medium text-ink">Belum ada unit tersedia.</p>
+                    <p class="mt-1.5 text-[13px] text-ink-faint">Silakan cek kembali beberapa saat lagi.</p>
+                </div>
             @else
-                <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                <div class="mt-7 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-5 lg:grid-cols-4">
                     @foreach ($featuredProducts as $product)
                         <x-product-card :product="$product" />
                     @endforeach
@@ -121,41 +115,49 @@
         </div>
     </section>
 
-    <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div class="grid gap-8 lg:grid-cols-3">
-            <div class="rounded-2xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
-                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-100 text-lg font-bold text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300">1</span>
-                <h3 class="mt-4 font-semibold text-gray-900 dark:text-white">Pilih unit</h3>
-                <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">Cek kondisi, baterai, penyimpanan, dan penjual sebelum mengajukan pesanan.</p>
+    <section class="container-page py-10 sm:py-14">
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
+            <div class="lg:border-r lg:border-line lg:pr-6">
+                <h3 class="text-[13.5px] font-semibold text-ink">Kondisi terukur</h3>
+                <p class="mt-2 text-[12.5px] leading-6 text-ink-soft">Grade unit dan kesehatan baterai dicantumkan di setiap produk.</p>
             </div>
-            <div class="rounded-2xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
-                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-100 text-lg font-bold text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300">2</span>
-                <h3 class="mt-4 font-semibold text-gray-900 dark:text-white">Bayar & unggah bukti</h3>
-                <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">Pembayaran diverifikasi admin sebelum pesanan diproses.</p>
+            <div class="lg:border-r lg:border-line lg:px-6">
+                <h3 class="text-[13.5px] font-semibold text-ink">Fungsi dicek</h3>
+                <p class="mt-2 text-[12.5px] leading-6 text-ink-soft">Kamera, speaker, tombol, dan sinyal diperiksa sebelum dikirim.</p>
             </div>
-            <div class="rounded-2xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
-                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-100 text-lg font-bold text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300">3</span>
-                <h3 class="mt-4 font-semibold text-gray-900 dark:text-white">Pantau pesanan</h3>
-                <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">Lihat riwayat status, QR transaksi, dan beri ulasan setelah selesai.</p>
+            <div class="lg:border-r lg:border-line lg:px-6">
+                <h3 class="text-[13.5px] font-semibold text-ink">Bayar aman</h3>
+                <p class="mt-2 text-[12.5px] leading-6 text-ink-soft">Transfer bank, e-wallet, atau COD. Pembayaran diverifikasi admin.</p>
+            </div>
+            <div class="lg:pl-6">
+                <h3 class="text-[13.5px] font-semibold text-ink">Pesanan terlacak</h3>
+                <p class="mt-2 text-[12.5px] leading-6 text-ink-soft">Setiap perubahan status tercatat pada riwayat pesanan.</p>
             </div>
         </div>
     </section>
 
     @if ($reviews->isNotEmpty())
-        <section class="border-t border-gray-200 bg-white py-14 dark:border-gray-800 dark:bg-gray-900/50">
-            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Kata pembeli</h2>
-                <div class="mt-6 grid gap-5 md:grid-cols-3">
+        <section class="border-y border-line bg-surface-alt/60 py-10 sm:py-14">
+            <div class="container-page">
+                <div class="flex items-end justify-between gap-4">
+                    <h2 class="section-title">Ulasan pembeli</h2>
+                    <p class="text-[12.5px] text-ink-faint">{{ $stats['reviews'] }} ulasan dari transaksi selesai</p>
+                </div>
+
+                <div class="mt-7 grid gap-x-8 gap-y-8 md:grid-cols-3">
                     @foreach ($reviews as $review)
-                        <figure class="rounded-2xl border border-gray-200 bg-gray-50 p-6 dark:border-gray-800 dark:bg-gray-900">
-                            <div class="flex gap-0.5 text-amber-400">
+                        <figure class="border-t border-line-strong pt-4">
+                            <div class="flex items-center gap-1 text-[12px] text-ink" aria-label="Rating {{ $review->rating }} dari 5">
                                 @for ($i = 1; $i <= 5; $i++)
-                                    <span>{{ $i <= $review->rating ? '★' : '☆' }}</span>
+                                    <span aria-hidden="true" class="{{ $i <= $review->rating ? '' : 'text-line-strong' }}">&#9733;</span>
                                 @endfor
                             </div>
-                            <blockquote class="mt-4 text-sm leading-6 text-gray-700 dark:text-gray-300">"{{ $review->comment }}"</blockquote>
-                            <figcaption class="mt-4 text-xs text-gray-500 dark:text-gray-400">
-                                {{ $review->reviewer->name }} &middot; {{ $review->product->name }}
+                            <blockquote class="mt-3 text-[13.5px] leading-7 text-ink-soft">
+                                &ldquo;{{ $review->comment }}&rdquo;
+                            </blockquote>
+                            <figcaption class="mt-4 text-[12px] text-ink-faint">
+                                <span class="font-medium text-ink">{{ $review->reviewer->name }}</span>
+                                &middot; {{ $review->product->name }}
                             </figcaption>
                         </figure>
                     @endforeach
@@ -164,13 +166,24 @@
         </section>
     @endif
 
-    <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div class="rounded-3xl bg-indigo-600 px-6 py-10 text-center text-white sm:px-12">
-            <h2 class="text-2xl font-bold sm:text-3xl">Siap menjual iPhone bekasmu?</h2>
-            <p class="mx-auto mt-3 max-w-2xl text-sm text-indigo-100">Daftar sebagai penjual, unggah foto unit, dan kelola produk langsung dari dashboard.</p>
-            <div class="mt-6 flex flex-wrap justify-center gap-3">
-                <a href="{{ route('register') }}" class="rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-50">Daftar Sekarang</a>
-                <a href="{{ route('products.index') }}" class="rounded-xl border border-white/30 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10">Jelajahi Produk</a>
+    <section class="container-page py-10 sm:py-14">
+        <div class="rounded-2xl bg-ink px-6 py-10 text-paper sm:px-10 sm:py-12">
+            <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+                <div class="max-w-xl">
+                    <h2 class="text-[24px] font-semibold leading-tight tracking-tight text-paper sm:text-[28px]">
+                        Belum yakin pilih model yang mana?
+                    </h2>
+                    <p class="mt-2.5 text-[13.5px] leading-6 text-paper/70">
+                        Bandingkan seluruh unit yang tersedia, lengkap dengan kapasitas, warna, dan kondisi baterainya.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap gap-2.5">
+                    <a href="{{ route('products.index') }}" class="btn bg-paper text-ink hover:bg-paper/90">Lihat semua unit</a>
+                    @guest
+                        <a href="{{ route('register') }}" class="btn border border-paper/25 text-paper hover:bg-paper/10">Daftar pembeli</a>
+                    @endguest
+                </div>
             </div>
         </div>
     </section>

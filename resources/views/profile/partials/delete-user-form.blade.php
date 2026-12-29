@@ -1,55 +1,37 @@
-<section class="space-y-6">
+<section x-data="{ open: @js($errors->userDeletion->isNotEmpty()) }" class="space-y-5">
     <header>
-        <h2 class="text-lg font-medium text-gray-900 dark:text-gray-100">
-            {{ __('Delete Account') }}
-        </h2>
-
-        <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-            {{ __('Once your account is deleted, all of its resources and data will be permanently deleted. Before deleting your account, please download any data or information that you wish to retain.') }}
+        <h2 class="text-lg font-bold text-danger">Hapus akun</h2>
+        <p class="mt-1 max-w-xl text-sm leading-6 text-ink-soft">
+            Setelah akun dihapus, seluruh data dan sumber daya terkait akan dihapus permanen. Akun yang masih memiliki riwayat transaksi tidak dapat dihapus.
         </p>
     </header>
 
-    <x-danger-button
-        x-data=""
-        x-on:click.prevent="$dispatch('open-modal', 'confirm-user-deletion')"
-    >{{ __('Delete Account') }}</x-danger-button>
+    <button type="button" @click="open = true" class="btn-outline-danger">
+        Hapus Akun
+    </button>
 
-    <x-modal name="confirm-user-deletion" :show="$errors->userDeletion->isNotEmpty()" focusable>
-        <form method="post" action="{{ route('profile.destroy') }}" class="p-6">
-            @csrf
-            @method('delete')
-
-            <h2 class="text-lg font-medium text-gray-900 dark:text-gray-100">
-                {{ __('Are you sure you want to delete your account?') }}
-            </h2>
-
-            <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                {{ __('Once your account is deleted, all of its resources and data will be permanently deleted. Please enter your password to confirm you would like to permanently delete your account.') }}
+    <div x-show="open" x-cloak class="dialog-overlay" @keydown.escape.window="open = false">
+        <div @click.outside="open = false" class="dialog-panel">
+            <h2 class="text-lg font-bold text-ink">Yakin ingin menghapus akun?</h2>
+            <p class="mt-2 text-sm leading-6 text-ink-soft">
+                Masukkan password Anda untuk mengonfirmasi. Tindakan ini tidak dapat dibatalkan.
             </p>
 
-            <div class="mt-6">
-                <x-input-label for="password" value="{{ __('Password') }}" class="sr-only" />
+            <form method="POST" action="{{ route('profile.destroy') }}" class="mt-5 space-y-5">
+                @csrf
+                @method('delete')
 
-                <x-text-input
-                    id="password"
-                    name="password"
-                    type="password"
-                    class="mt-1 block w-3/4"
-                    placeholder="{{ __('Password') }}"
-                />
+                <div>
+                    <x-input-label for="delete_password" value="Password" />
+                    <x-text-input id="delete_password" name="password" type="password" class="mt-1" placeholder="Masukkan password Anda" autocomplete="current-password" />
+                    <x-input-error :messages="$errors->userDeletion->get('password')" class="mt-2" />
+                </div>
 
-                <x-input-error :messages="$errors->userDeletion->get('password')" class="mt-2" />
-            </div>
-
-            <div class="mt-6 flex justify-end">
-                <x-secondary-button x-on:click="$dispatch('close')">
-                    {{ __('Cancel') }}
-                </x-secondary-button>
-
-                <x-danger-button class="ms-3">
-                    {{ __('Delete Account') }}
-                </x-danger-button>
-            </div>
-        </form>
-    </x-modal>
+                <div class="flex justify-end gap-3 border-t border-line pt-5">
+                    <button type="button" @click="open = false" class="btn-secondary btn-sm">Batal</button>
+                    <button type="submit" class="btn-danger btn-sm">Ya, hapus akun</button>
+                </div>
+            </form>
+        </div>
+    </div>
 </section>

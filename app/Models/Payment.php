@@ -74,9 +74,9 @@ class Payment extends Model
     public function statusBadgeClasses(): string
     {
         return match ($this->status) {
-            self::STATUS_VERIFIED => 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300',
-            self::STATUS_REJECTED => 'bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-300',
-            default => 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300',
+            self::STATUS_VERIFIED => 'badge-success',
+            self::STATUS_REJECTED => 'badge-danger',
+            default => 'badge-warn',
         };
     }
 }

@@ -1,81 +1,83 @@
 <x-app-layout title="Hasil Pencarian">
-    <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div>
-            <p class="text-sm font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Pencarian global</p>
-            <h1 class="mt-2 text-3xl font-bold text-gray-900 dark:text-white">
-                @if ($search !== '')
-                    Hasil untuk "{{ $search }}"
-                @else
-                    Cari produk atau pesanan
-                @endif
-            </h1>
-        </div>
+    <div class="container-page py-8 sm:py-10">
+        <h1 class="page-title">
+            @if ($search !== '')
+                Hasil untuk &ldquo;{{ $search }}&rdquo;
+            @else
+                Cari produk atau pesanan
+            @endif
+        </h1>
 
-        <form action="{{ route('search') }}" method="GET" class="mt-6 flex flex-col gap-3 sm:flex-row">
-            <input name="q" value="{{ $search }}" placeholder="Masukkan kata kunci..." class="w-full rounded-xl border-gray-300 bg-white text-sm dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100">
-            <button type="submit" class="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700">Cari</button>
+        <form action="{{ route('search') }}" method="GET" class="mt-5 flex max-w-2xl flex-col gap-2 sm:flex-row">
+            <label for="search-q" class="sr-only">Kata kunci</label>
+            <input id="search-q" name="q" value="{{ $search }}" placeholder="Masukkan kata kunci..." class="input">
+            <button type="submit" class="btn-primary shrink-0">Cari</button>
         </form>
 
         @if ($search === '')
-            <div class="mt-8 rounded-2xl border border-dashed border-gray-300 p-10 text-center text-sm text-gray-500 dark:border-gray-700 dark:text-gray-400">
-                Masukkan minimal satu kata kunci untuk mulai mencari.
+            <div class="empty-state mt-8">
+                <p class="text-sm text-ink-soft">Masukkan minimal satu kata kunci untuk mulai mencari.</p>
             </div>
         @else
-            <section class="mt-8">
-                <div class="flex items-center justify-between">
-                    <h2 class="text-xl font-bold text-gray-900 dark:text-white">Produk</h2>
-                    <span class="text-sm text-gray-500 dark:text-gray-400">{{ $products->total() }} hasil</span>
+            <section class="mt-10">
+                <div class="flex items-baseline justify-between gap-4 border-b border-line pb-3">
+                    <h2 class="text-lg font-bold text-ink">Produk</h2>
+                    <span class="text-sm text-ink-faint">{{ $products->total() }} hasil</span>
                 </div>
 
                 @if ($products->isEmpty())
-                    <div class="mt-4 rounded-2xl border border-dashed border-gray-300 p-8 text-center text-sm text-gray-500 dark:border-gray-700 dark:text-gray-400">Tidak ada produk yang cocok.</div>
+                    <div class="empty-state mt-6">
+                        <p class="text-sm text-ink-soft">Tidak ada produk yang cocok.</p>
+                    </div>
                 @else
-                    <div class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                    <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                         @foreach ($products as $product)
                             <x-product-card :product="$product" />
                         @endforeach
                     </div>
-                    <div class="mt-6">{{ $products->links() }}</div>
+                    <div class="mt-10">{{ $products->links() }}</div>
                 @endif
             </section>
 
             @auth
-                <section class="mt-10">
-                    <div class="flex items-center justify-between">
-                        <h2 class="text-xl font-bold text-gray-900 dark:text-white">Pesanan</h2>
-                        <span class="text-sm text-gray-500 dark:text-gray-400">{{ $orders->total() }} hasil</span>
+                <section class="mt-12">
+                    <div class="flex items-baseline justify-between gap-4 border-b border-line pb-3">
+                        <h2 class="text-lg font-bold text-ink">Pesanan</h2>
+                        <span class="text-sm text-ink-faint">{{ $orders->total() }} hasil</span>
                     </div>
 
                     @if ($orders->isEmpty())
-                        <div class="mt-4 rounded-2xl border border-dashed border-gray-300 p-8 text-center text-sm text-gray-500 dark:border-gray-700 dark:text-gray-400">Tidak ada pesanan yang cocok.</div>
+                        <div class="empty-state mt-6">
+                            <p class="text-sm text-ink-soft">Tidak ada pesanan yang cocok.</p>
+                        </div>
                     @else
-                        <div class="mt-5 overflow-hidden rounded-2xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
+                        <div class="table-shell mt-6">
                             <div class="overflow-x-auto">
-                                <table class="min-w-full divide-y divide-gray-200 text-sm dark:divide-gray-800">
-                                    <thead class="bg-gray-50 text-left text-xs uppercase tracking-wide text-gray-500 dark:bg-gray-800/60 dark:text-gray-400">
+                                <table class="table-base">
+                                    <thead class="table-head">
                                         <tr>
-                                            <th class="px-4 py-3">Nomor</th>
-                                            <th class="px-4 py-3">Produk</th>
-                                            <th class="px-4 py-3">Status</th>
-                                            <th class="px-4 py-3">Total</th>
-                                            <th class="px-4 py-3"></th>
+                                            <th class="th">Nomor</th>
+                                            <th class="th">Produk</th>
+                                            <th class="th">Status</th>
+                                            <th class="th">Total</th>
+                                            <th class="th"><span class="sr-only">Aksi</span></th>
                                         </tr>
                                     </thead>
-                                    <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
+                                    <tbody class="divide-y divide-line">
                                         @foreach ($orders as $order)
-                                            <tr>
-                                                <td class="px-4 py-3 font-medium text-gray-900 dark:text-white">{{ $order->order_number }}</td>
-                                                <td class="px-4 py-3 text-gray-600 dark:text-gray-300">{{ $order->product->name }}</td>
-                                                <td class="px-4 py-3"><span class="rounded-full px-2.5 py-1 text-xs font-medium {{ $order->statusBadgeClasses() }}">{{ $order->statusLabel() }}</span></td>
-                                                <td class="px-4 py-3 text-gray-600 dark:text-gray-300">Rp {{ number_format((float) $order->total_price, 0, ',', '.') }}</td>
-                                                <td class="px-4 py-3 text-right"><a href="{{ route('orders.show', $order) }}" class="text-sm font-semibold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400">Detail</a></td>
+                                            <tr class="transition hover:bg-surface-alt/60">
+                                                <td class="td whitespace-nowrap text-[13px] font-semibold text-ink">{{ $order->order_number }}</td>
+                                                <td class="td text-ink-soft">{{ $order->product->name }}</td>
+                                                <td class="td"><span class="badge {{ $order->statusBadgeClasses() }}">{{ $order->statusLabel() }}</span></td>
+                                                <td class="td whitespace-nowrap text-ink-soft">Rp {{ number_format((float) $order->total_price, 0, ',', '.') }}</td>
+                                                <td class="td text-right"><a href="{{ route('orders.show', $order) }}" class="link text-[13px]">Detail</a></td>
                                             </tr>
                                         @endforeach
                                     </tbody>
                                 </table>
                             </div>
                         </div>
-                        <div class="mt-6">{{ $orders->links() }}</div>
+                        <div class="mt-10">{{ $orders->links() }}</div>
                     @endif
                 </section>
             @endauth

@@ -22,18 +22,16 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         DB::transaction(function (): void {
-            $superadmin = $this->createUser('Super Admin', 'superadmin', 'superadmin@isecond.test', User::ROLE_SUPERADMIN);
-            $admin = $this->createUser('Admin iSecond', 'admin', 'admin@isecond.test', User::ROLE_ADMIN);
-            $seller = $this->createUser('Toko Gadget Bandung', 'seller', 'seller@isecond.test', User::ROLE_SELLER);
-            $sellerTwo = $this->createUser('iBox Pre-owned', 'seller2', 'seller2@isecond.test', User::ROLE_SELLER);
-            $sellerThree = $this->createUser('Rafi Phone Store', 'seller3', 'seller3@isecond.test', User::ROLE_SELLER);
-            $buyer = $this->createUser('Budi Santoso', 'buyer', 'buyer@isecond.test', User::ROLE_BUYER);
+            $superadmin = $this->createUser('Super Admin', 'superadmin', 'superadmin@digicell.test', User::ROLE_SUPERADMIN);
+            $admin = $this->createUser('Admin DigiCell', 'admin', 'admin@digicell.test', User::ROLE_ADMIN);
+            $adminTwo = $this->createUser('Admin Gudang', 'admin2', 'admin2@digicell.test', User::ROLE_ADMIN);
+            $buyer = $this->createUser('Budi Santoso', 'buyer', 'buyer@digicell.test', User::ROLE_BUYER);
 
-            $sellers = collect([$seller, $sellerTwo, $sellerThree]);
+            $admins = collect([$superadmin, $admin, $adminTwo]);
             $buyers = collect([$buyer])
                 ->concat(User::factory()->count(14)->buyer()->create());
             $categories = $this->createCategories();
-            $products = $this->createProducts($categories, $sellers);
+            $products = $this->createProducts($categories, $admins);
             $this->createOrdersAndPayments($products, $buyers, $admin);
 
             $superadmin->forceFill(['email_verified_at' => now()])->save();
@@ -82,44 +80,75 @@ class DatabaseSeeder extends Seeder
 
     /**
      * @param  Collection<int, Category>  $categories
-     * @param  Collection<int, User>  $sellers
+     * @param  Collection<int, User>  $admins
      * @return Collection<int, Product>
      */
-    private function createProducts(Collection $categories, Collection $sellers): Collection
+    private function createProducts(Collection $categories, Collection $admins): Collection
     {
-        $models = [
-            ['iPhone 11', '64GB'],
-            ['iPhone 12', '128GB'],
-            ['iPhone 13', '128GB'],
-            ['iPhone 14', '256GB'],
-            ['iPhone 15', '256GB'],
-            ['iPhone 16', '256GB'],
-            ['iPhone SE', '128GB'],
-            ['iPhone XR', '64GB'],
+        $catalog = [
+            ['model' => 'iPhone SE (2020)', 'category' => 'iPhone SE Series', 'image' => 'iphone-se-2020.jpg', 'color' => 'Red', 'units' => 2, 'storages' => ['64GB' => 2400000, '128GB' => 2900000]],
+            ['model' => 'iPhone 11', 'category' => 'iPhone 11 Series', 'image' => 'iphone-11.jpg', 'color' => 'Purple', 'units' => 4, 'storages' => ['64GB' => 3200000, '128GB' => 3800000, '256GB' => 4400000]],
+            ['model' => 'iPhone XR', 'category' => 'iPhone XR Series', 'image' => 'iphone-xr.jpg', 'color' => 'Blue', 'units' => 2, 'storages' => ['64GB' => 3100000, '128GB' => 3600000]],
+            ['model' => 'iPhone SE (2022)', 'category' => 'iPhone SE Series', 'image' => 'iphone-se-2022.jpg', 'color' => 'Starlight', 'units' => 1, 'storages' => ['128GB' => 3900000]],
+            ['model' => 'iPhone 12', 'category' => 'iPhone 12 Series', 'image' => 'iphone-12.jpg', 'color' => 'Black', 'units' => 4, 'storages' => ['64GB' => 4300000, '128GB' => 5000000, '256GB' => 5700000]],
+            ['model' => 'iPhone 12 mini', 'category' => 'iPhone 12 Series', 'image' => 'iphone-12-mini.jpg', 'color' => 'Blue', 'units' => 2, 'storages' => ['64GB' => 3900000, '128GB' => 4500000]],
+            ['model' => 'iPhone 12 Pro', 'category' => 'iPhone 12 Series', 'image' => 'iphone-12-pro.jpg', 'color' => 'Graphite', 'units' => 2, 'storages' => ['128GB' => 5900000, '256GB' => 6600000]],
+            ['model' => 'iPhone 13', 'category' => 'iPhone 13 Series', 'image' => 'iphone-13.jpg', 'color' => 'Blue', 'units' => 4, 'storages' => ['128GB' => 6400000, '256GB' => 7100000, '512GB' => 8000000]],
+            ['model' => 'iPhone 13 mini', 'category' => 'iPhone 13 Series', 'image' => 'iphone-13-mini.jpg', 'color' => 'Blue', 'units' => 2, 'storages' => ['128GB' => 5700000, '256GB' => 6400000]],
+            ['model' => 'iPhone 13 Pro', 'category' => 'iPhone 13 Series', 'image' => 'iphone-13-pro.jpg', 'color' => 'Sierra Blue', 'units' => 2, 'storages' => ['128GB' => 8200000, '256GB' => 9000000]],
+            ['model' => 'iPhone 14', 'category' => 'iPhone 14 Series', 'image' => 'iphone-14.jpg', 'color' => 'Midnight', 'units' => 4, 'storages' => ['128GB' => 8300000, '256GB' => 9200000, '512GB' => 10400000]],
+            ['model' => 'iPhone 14 Plus', 'category' => 'iPhone 14 Series', 'image' => 'iphone-14-plus.jpg', 'color' => 'Starlight', 'units' => 2, 'storages' => ['128GB' => 8700000, '256GB' => 9600000]],
+            ['model' => 'iPhone 14 Pro', 'category' => 'iPhone 14 Series', 'image' => 'iphone-14-pro.jpg', 'color' => 'Silver', 'units' => 2, 'storages' => ['128GB' => 10800000, '256GB' => 11800000]],
+            ['model' => 'iPhone 15', 'category' => 'iPhone 15 Series', 'image' => 'iphone-15.jpg', 'color' => 'Pink', 'units' => 3, 'storages' => ['128GB' => 10200000, '256GB' => 11300000, '512GB' => 12800000]],
+            ['model' => 'iPhone 15 Plus', 'category' => 'iPhone 15 Series', 'image' => 'iphone-15-plus.jpg', 'color' => 'Green', 'units' => 2, 'storages' => ['128GB' => 10600000, '256GB' => 11700000]],
+            ['model' => 'iPhone 15 Pro', 'category' => 'iPhone 15 Series', 'image' => 'iphone-15-pro.jpg', 'color' => 'Blue Titanium', 'units' => 2, 'storages' => ['256GB' => 14500000, '512GB' => 16000000]],
+            ['model' => 'iPhone 16', 'category' => 'iPhone 16 Series', 'image' => 'iphone-16.jpg', 'color' => 'Ultramarine', 'units' => 3, 'storages' => ['128GB' => 12800000, '256GB' => 13900000, '512GB' => 15500000]],
+            ['model' => 'iPhone 16 Plus', 'category' => 'iPhone 16 Series', 'image' => 'iphone-16-plus.jpg', 'color' => 'Pink', 'units' => 2, 'storages' => ['128GB' => 13200000, '256GB' => 14300000]],
+            ['model' => 'iPhone 16 Pro', 'category' => 'iPhone 16 Series', 'image' => 'iphone-16-pro.jpg', 'color' => 'White Titanium', 'units' => 2, 'storages' => ['256GB' => 17600000, '512GB' => 19500000]],
         ];
-        $colors = ['Midnight', 'Starlight', 'Blue', 'Purple', 'Red', 'Green'];
+
         $conditions = array_keys(Product::CONDITIONS);
+        $products = collect();
+        $index = 0;
 
-        return collect(range(1, 35))->map(function (int $index) use ($categories, $sellers, $models, $colors, $conditions): Product {
-            [$model, $storage] = $models[($index - 1) % count($models)];
-            $name = $model.' '.$storage;
-            $condition = $conditions[$index % count($conditions)];
+        foreach ($catalog as $entry) {
+            $category = $categories->firstWhere('name', $entry['category']);
+            $storages = array_keys($entry['storages']);
 
-            return Product::create([
-                'category_id' => $categories[($index - 1) % $categories->count()]->id,
-                'seller_id' => $sellers[($index - 1) % $sellers->count()]->id,
-                'name' => $name,
-                'slug' => Str::slug($name).'-'.fake()->unique()->numerify('####'),
-                'description' => 'Unit '.$name.' kondisi '.Product::CONDITIONS[$condition].'. Sudah melalui pengecekan fungsi dan baterai. Kelengkapan sesuai foto dan deskripsi.',
-                'price' => fake()->numberBetween(35, 150) * 100000,
-                'condition_grade' => $condition,
-                'storage' => $storage,
-                'color' => $colors[$index % count($colors)],
-                'battery_health' => fake()->numberBetween(82, 100),
-                'image_path' => null,
-                'status' => Product::STATUS_AVAILABLE,
-            ]);
-        });
+            for ($unit = 0; $unit < $entry['units']; $unit++, $index++) {
+                $storage = $storages[$unit % count($storages)];
+                $condition = $conditions[$unit % count($conditions)];
+                $price = (int) round($entry['storages'][$storage] * match ($condition) {
+                    'like_new' => 1.06,
+                    'fair' => 0.92,
+                    default => 1.0,
+                } / 50000) * 50000;
+                $battery = match ($condition) {
+                    'like_new' => 99 - $unit % 3,
+                    'good' => 92 - $unit % 4,
+                    default => 85 - $unit % 3,
+                };
+                $name = $entry['model'].' '.$storage;
+
+                $products->push(Product::create([
+                    'category_id' => $category->id,
+                    'seller_id' => $admins[$index % $admins->count()]->id,
+                    'name' => $name,
+                    'slug' => Str::slug($entry['model']).'-'.strtolower($storage).'-'.str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT),
+                    'description' => 'Unit '.$name.' warna '.$entry['color'].' kondisi '.Product::CONDITIONS[$condition]
+                        .'. Baterai '.$battery.'%, semua fungsi normal dan sudah dicek sebelum dijual. Kelengkapan: unit dan dus.',
+                    'price' => $price,
+                    'condition_grade' => $condition,
+                    'storage' => $storage,
+                    'color' => $entry['color'],
+                    'battery_health' => $battery,
+                    'image_path' => 'demo-products/'.$entry['image'],
+                    'status' => Product::STATUS_AVAILABLE,
+                ]));
+            }
+        }
+
+        return $products;
     }
 
     /**
@@ -128,6 +157,13 @@ class DatabaseSeeder extends Seeder
      */
     private function createOrdersAndPayments(Collection $products, Collection $buyers, User $admin): void
     {
+        // Sisakan minimal satu unit per model agar semua model tetap tampil di katalog.
+        $keepIds = $products
+            ->groupBy(fn (Product $product) => preg_replace('/\s+\d+GB$/', '', $product->name))
+            ->map(fn (Collection $group) => $group->sortByDesc('price')->first()->id)
+            ->values();
+        $products = $products->whereNotIn('id', $keepIds)->shuffle()->values();
+
         $statuses = array_merge(
             array_fill(0, 15, Order::STATUS_COMPLETED),
             [
@@ -140,8 +176,7 @@ class DatabaseSeeder extends Seeder
         );
 
         foreach ($statuses as $index => $status) {
-            $product = $products[$index];
-            $buyer = $buyers[$index % $buyers->count()];
+            $product = $products[$index];            $buyer = $buyers[$index % $buyers->count()];
             $orderedAt = now()->subDays(75 - $index * 3);
             $shippingCost = $index % 3 === 0 ? 0 : 20000;
             $totalPrice = (float) $product->price + $shippingCost;
@@ -219,7 +254,7 @@ class DatabaseSeeder extends Seeder
                     'comment' => fake()->randomElement([
                         'Barang sesuai deskripsi, pengiriman cepat.',
                         'Kondisi iPhone masih sangat bagus dan baterai sehat.',
-                        'Penjual responsif, packing aman.',
+                        'Admin responsif, packing aman.',
                         'Transaksi lancar, puas dengan unit yang diterima.',
                     ]),
                     'is_visible' => true,

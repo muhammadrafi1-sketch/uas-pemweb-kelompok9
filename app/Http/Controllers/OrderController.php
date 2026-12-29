@@ -32,7 +32,6 @@ class OrderController extends Controller
         $orders = Order::query()
             ->with(['product', 'buyer', 'seller', 'latestPayment'])
             ->when($request->user()->isBuyer(), fn ($query) => $query->where('buyer_id', $request->user()->id))
-            ->when($request->user()->isSeller(), fn ($query) => $query->where('seller_id', $request->user()->id))
             ->when($filters['q'] ?? null, fn ($query, $search) => $query->where(function ($query) use ($search): void {
                 $query->where('order_number', 'like', "%{$search}%")
                     ->orWhereHas('product', fn ($productQuery) => $productQuery->where('name', 'like', "%{$search}%"));
@@ -234,10 +233,6 @@ class OrderController extends Controller
         }
 
         if ($user->isBuyer() && $order->buyer_id === $user->id) {
-            return;
-        }
-
-        if ($user->isSeller() && $order->seller_id === $user->id) {
             return;
         }
 

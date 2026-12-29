@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1260" viewBox="0 0 2000 1260">
+<rect x="0" y="0" width="2000" height="1260" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="70" y="52" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#0f172a">TRD - Tabel Relasi Database iSecond</text>
+<text x="70" y="82" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#64748b">Database iphonestore_kelompok9  ·  MySQL/MariaDB  ·  7 tabel utama  ·  13 relasi</text>
+<rect x="70" y="110" width="453" height="82" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="88" y="138" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#64748b">DBMS</text>
+<text x="88" y="166" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#0f172a">MySQL / MariaDB</text>
+<rect x="539" y="110" width="453" height="82" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="557" y="138" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#64748b">Nama Database</text>
+<text x="557" y="166" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#0f172a">iphonestore_kelompok9</text>
+<rect x="1008" y="110" width="453" height="82" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="1026" y="138" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#64748b">Tabel Utama</text>
+<text x="1026" y="166" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#0f172a">7 tabel</text>
+<rect x="1477" y="110" width="453" height="82" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="1495" y="138" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#64748b">Total Relasi</text>
+<text x="1495" y="166" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#0f172a">13 relasi</text>
+<text x="70" y="242" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#0f172a">1. Tabel Relasi Database</text>
+<rect x="70" y="262" width="1860" height="44" rx="6" fill="#1e293b" stroke="none" stroke-width="1"/>
+<text x="84" y="285.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">No</text>
+<text x="134" y="285.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Tabel Induk (PK)</text>
+<text x="354" y="285.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Tabel Anak (FK)</text>
+<text x="624" y="285.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Nama Foreign Key</text>
+<text x="784" y="285.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Kardinalitas</text>
+<text x="934" y="285.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">ON DELETE</text>
+<text x="1049" y="285.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Keterangan</text>
+<rect x="70" y="306" width="1860" height="40" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<line x1="70" y1="346" x2="1930" y2="346" stroke="#e2e8f0" stroke-width="1"/>
+<text x="95" y="327.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#64748b">1</text>
+<text x="134" y="327.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="600" fill="#334155">categories.id</text>
+<text x="354" y="327.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="600" fill="#0f172a">products.category_id</text>
+<text x="624" y="327.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="400" fill="#1d4ed8">category_id</text>
+<rect x="819.5" y="315.0" width="51.0" height="22" rx="11" fill="#dbeafe" stroke="none" stroke-width="1"/><text x="845.0" y="327.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#1d4ed8">1 : N</text>
+<rect x="942.1" y="315.0" width="70.8" height="22" rx="11" fill="#f1f5f9" stroke="none" stroke-width="1"/><text x="977.5" y="327.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#334155">RESTRICT</text>
+<text x="1049" y="327.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#334155">Satu kategori memiliki banyak produk.</text>
+<rect x="70" y="346" width="1860" height="40" rx="0" fill="#f8fafc" stroke="none" stroke-width="1"/>
+<line x1="70" y1="386" x2="1930" y2="386" stroke="#e2e8f0" stroke-width="1"/>
+<text x="95" y="367.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#64748b">2</text>
+<text x="134" y="367.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="600" fill="#334155">users.id</text>
+<text x="354" y="367.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="600" fill="#0f172a">products.seller_id</text>
+<text x="624" y="367.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="400" fill="#1d4ed8">seller_id</text>
+<rect x="819.5" y="355.0" width="51.0" height="22" rx="11" fill="#dbeafe" stroke="none" stroke-width="1"/><text x="845.0" y="367.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#1d4ed8">1 : N</text>
+<rect x="942.1" y="355.0" width="70.8" height="22" rx="11" fill="#f1f5f9" stroke="none" stroke-width="1"/><text x="977.5" y="367.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#334155">RESTRICT</text>
+<text x="1049" y="367.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#334155">Satu admin/superadmin mengelola banyak produk.</text>
+<rect x="70" y="386" width="1860" height="40" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<line x1="70" y1="426" x2="1930" y2="426" stroke="#e2e8f0" stroke-width="1"/>
+<text x="95" y="407.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#64748b">3</text>
+<text x="134" y="407.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="600" fill="#334155">users.id</text>
+<text x="354" y="407.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="600" fill="#0f172a">orders.buyer_id</text>
+<text x="624" y="407.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="400" fill="#1d4ed8">buyer_id</text>
+<rect x="819.5" y="395.0" width="51.0" height="22" rx="11" fill="#dbeafe" stroke="none" stroke-width="1"/><text x="845.0" y="407.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#1d4ed8">1 : N</text>
+<rect x="942.1" y="395.0" width="70.8" height="22" rx="11" fill="#f1f5f9" stroke="none" stroke-width="1"/><text x="977.5" y="407.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#334155">RESTRICT</text>
+<text x="1049" y="407.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#334155">Satu pembeli dapat membuat banyak pesanan.</text>
+<rect x="70" y="426" width="1860" height="40" rx="0" fill="#f8fafc" stroke="none" stroke-width="1"/>
+<line x1="70" y1="466" x2="1930" y2="466" stroke="#e2e8f0" stroke-width="1"/>
+<text x="95" y="447.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#64748b">4</text>
+<text x="134" y="447.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="600" fill="#334155">users.id</text>
+<text x="354" y="447.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="600" fill="#0f172a">orders.seller_id</text>
+<text x="624" y="447.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="400" fill="#1d4ed8">seller_id</text>
+<rect x="819.5" y="435.0" width="51.0" height="22" rx="11" fill="#dbeafe" stroke="none" stroke-width="1"/><text x="845.0" y="447.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#1d4ed8">1 : N</text>
+<rect x="942.1" y="435.0" width="70.8" height="22" rx="11" fill="#f1f5f9" stroke="none" stroke-width="1"/><text x="977.5" y="447.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#334155">RESTRICT</text>
+<text x="1049" y="447.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#334155">Satu admin pengelola dapat menerima banyak pesanan.</text>
+<rect x="70" y="466" width="1860" height="40" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<line x1="70" y1="506" x2="1930" y2="506" stroke="#e2e8f0" stroke-width="1"/>
+<text x="95" y="487.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#64748b">5</text>
+<text x="134" y="487.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="600" fill="#334155">products.id</text>
+<text x="354" y="487.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="600" fill="#0f172a">orders.product_id</text>
+<text x="624" y="487.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="400" fill="#1d4ed8">product_id</text>
+<rect x="819.5" y="475.0" width="51.0" height="22" rx="11" fill="#dbeafe" stroke="none" stroke-width="1"/><text x="845.0" y="487.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#1d4ed8">1 : N</text>
+<rect x="942.1" y="475.0" width="70.8" height="22" rx="11" fill="#f1f5f9" stroke="none" stroke-width="1"/><text x="977.5" y="487.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#334155">RESTRICT</text>
+<text x="1049" y="487.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#334155">Satu produk dapat memiliki riwayat pesanan.</text>
+<rect x="70" y="506" width="1860" height="40" rx="0" fill="#f8fafc" stroke="none" stroke-width="1"/>
+<line x1="70" y1="546" x2="1930" y2="546" stroke="#e2e8f0" stroke-width="1"/>
+<text x="95" y="527.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#64748b">6</text>
+<text x="134" y="527.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="600" fill="#334155">orders.id</text>
+<text x="354" y="527.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="600" fill="#0f172a">payments.order_id</text>
+<text x="624" y="527.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="400" fill="#1d4ed8">order_id</text>
+<rect x="819.5" y="515.0" width="51.0" height="22" rx="11" fill="#dbeafe" stroke="none" stroke-width="1"/><text x="845.0" y="527.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#1d4ed8">1 : N</text>
+<rect x="945.4" y="515.0" width="64.19999999999999" height="22" rx="11" fill="#fee2e2" stroke="none" stroke-width="1"/><text x="977.5" y="527.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c">CASCADE</text>
+<text x="1049" y="527.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#334155">Satu pesanan dapat memiliki beberapa data pembayaran (upload ulang).</text>
+<rect x="70" y="546" width="1860" height="40" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<line x1="70" y1="586" x2="1930" y2="586" stroke="#e2e8f0" stroke-width="1"/>
+<text x="95" y="567.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#64748b">7</text>
+<text x="134" y="567.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="600" fill="#334155">users.id</text>
+<text x="354" y="567.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="600" fill="#0f172a">payments.verified_by</text>
+<text x="624" y="567.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="400" fill="#1d4ed8">verified_by</text>
+<rect x="783.2" y="555.0" width="123.6" height="22" rx="11" fill="#fef3c7" stroke="none" stroke-width="1"/><text x="845.0" y="567.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#92400e">1 : N (opsional)</text>
+<rect x="942.1" y="555.0" width="70.8" height="22" rx="11" fill="#fef3c7" stroke="none" stroke-width="1"/><text x="977.5" y="567.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#92400e">SET NULL</text>
+<text x="1049" y="567.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#334155">Admin yang memverifikasi pembayaran; boleh kosong.</text>
+<rect x="70" y="586" width="1860" height="40" rx="0" fill="#f8fafc" stroke="none" stroke-width="1"/>
+<line x1="70" y1="626" x2="1930" y2="626" stroke="#e2e8f0" stroke-width="1"/>
+<text x="95" y="607.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#64748b">8</text>
+<text x="134" y="607.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="600" fill="#334155">orders.id</text>
+<text x="354" y="607.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="600" fill="#0f172a">order_status_histories.order_id</text>
+<text x="624" y="607.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="400" fill="#1d4ed8">order_id</text>
+<rect x="819.5" y="595.0" width="51.0" height="22" rx="11" fill="#dbeafe" stroke="none" stroke-width="1"/><text x="845.0" y="607.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#1d4ed8">1 : N</text>
+<rect x="945.4" y="595.0" width="64.19999999999999" height="22" rx="11" fill="#fee2e2" stroke="none" stroke-width="1"/><text x="977.5" y="607.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c">CASCADE</text>
+<text x="1049" y="607.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#334155">Satu pesanan memiliki banyak riwayat status.</text>
+<rect x="70" y="626" width="1860" height="40" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<line x1="70" y1="666" x2="1930" y2="666" stroke="#e2e8f0" stroke-width="1"/>
+<text x="95" y="647.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#64748b">9</text>
+<text x="134" y="647.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="600" fill="#334155">users.id</text>
+<text x="354" y="647.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="600" fill="#0f172a">order_status_histories.changed_by</text>
+<text x="624" y="647.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="400" fill="#1d4ed8">changed_by</text>
+<rect x="783.2" y="635.0" width="123.6" height="22" rx="11" fill="#fef3c7" stroke="none" stroke-width="1"/><text x="845.0" y="647.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#92400e">1 : N (opsional)</text>
+<rect x="942.1" y="635.0" width="70.8" height="22" rx="11" fill="#fef3c7" stroke="none" stroke-width="1"/><text x="977.5" y="647.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#92400e">SET NULL</text>
+<text x="1049" y="647.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#334155">Pengguna yang mengubah status; boleh kosong.</text>
+<rect x="70" y="666" width="1860" height="40" rx="0" fill="#f8fafc" stroke="none" stroke-width="1"/>
+<line x1="70" y1="706" x2="1930" y2="706" stroke="#e2e8f0" stroke-width="1"/>
+<text x="95" y="687.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#64748b">10</text>
+<text x="134" y="687.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="600" fill="#334155">orders.id</text>
+<text x="354" y="687.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="600" fill="#0f172a">reviews.order_id</text>
+<text x="624" y="687.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="400" fill="#1d4ed8">order_id</text>
+<rect x="819.5" y="675.0" width="51.0" height="22" rx="11" fill="#ede9fe" stroke="none" stroke-width="1"/><text x="845.0" y="687.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#6d28d9">1 : 1</text>
+<rect x="945.4" y="675.0" width="64.19999999999999" height="22" rx="11" fill="#fee2e2" stroke="none" stroke-width="1"/><text x="977.5" y="687.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c">CASCADE</text>
+<text x="1049" y="687.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#334155">Satu pesanan hanya boleh memiliki satu ulasan (UNIQUE).</text>
+<rect x="70" y="706" width="1860" height="40" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<line x1="70" y1="746" x2="1930" y2="746" stroke="#e2e8f0" stroke-width="1"/>
+<text x="95" y="727.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#64748b">11</text>
+<text x="134" y="727.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="600" fill="#334155">users.id</text>
+<text x="354" y="727.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="600" fill="#0f172a">reviews.reviewer_id</text>
+<text x="624" y="727.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="400" fill="#1d4ed8">reviewer_id</text>
+<rect x="819.5" y="715.0" width="51.0" height="22" rx="11" fill="#dbeafe" stroke="none" stroke-width="1"/><text x="845.0" y="727.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#1d4ed8">1 : N</text>
+<rect x="942.1" y="715.0" width="70.8" height="22" rx="11" fill="#f1f5f9" stroke="none" stroke-width="1"/><text x="977.5" y="727.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#334155">RESTRICT</text>
+<text x="1049" y="727.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#334155">Satu pembeli dapat menulis banyak ulasan.</text>
+<rect x="70" y="746" width="1860" height="40" rx="0" fill="#f8fafc" stroke="none" stroke-width="1"/>
+<line x1="70" y1="786" x2="1930" y2="786" stroke="#e2e8f0" stroke-width="1"/>
+<text x="95" y="767.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#64748b">12</text>
+<text x="134" y="767.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="600" fill="#334155">users.id</text>
+<text x="354" y="767.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="600" fill="#0f172a">reviews.seller_id</text>
+<text x="624" y="767.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="400" fill="#1d4ed8">seller_id</text>
+<rect x="819.5" y="755.0" width="51.0" height="22" rx="11" fill="#dbeafe" stroke="none" stroke-width="1"/><text x="845.0" y="767.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#1d4ed8">1 : N</text>
+<rect x="942.1" y="755.0" width="70.8" height="22" rx="11" fill="#f1f5f9" stroke="none" stroke-width="1"/><text x="977.5" y="767.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#334155">RESTRICT</text>
+<text x="1049" y="767.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#334155">Satu admin pengelola dapat menerima banyak ulasan.</text>
+<rect x="70" y="786" width="1860" height="40" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<line x1="70" y1="826" x2="1930" y2="826" stroke="#e2e8f0" stroke-width="1"/>
+<text x="95" y="807.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#64748b">13</text>
+<text x="134" y="807.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="600" fill="#334155">products.id</text>
+<text x="354" y="807.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="600" fill="#0f172a">reviews.product_id</text>
+<text x="624" y="807.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="400" fill="#1d4ed8">product_id</text>
+<rect x="819.5" y="795.0" width="51.0" height="22" rx="11" fill="#dbeafe" stroke="none" stroke-width="1"/><text x="845.0" y="807.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#1d4ed8">1 : N</text>
+<rect x="945.4" y="795.0" width="64.19999999999999" height="22" rx="11" fill="#fee2e2" stroke="none" stroke-width="1"/><text x="977.5" y="807.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c">CASCADE</text>
+<text x="1049" y="807.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#334155">Satu produk dapat memiliki banyak ulasan.</text>
+<text x="70" y="886" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#0f172a">2. Primary Key, Unique, dan Index</text>
+<rect x="70" y="906" width="1860" height="40" rx="6" fill="#1e293b" stroke="none" stroke-width="1"/>
+<text x="84" y="927.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Tabel</text>
+<text x="444" y="927.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Primary Key</text>
+<text x="644" y="927.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Unique</text>
+<text x="1164" y="927.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Index</text>
+<rect x="70" y="946" width="1860" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<line x1="70" y1="982" x2="1930" y2="982" stroke="#e2e8f0" stroke-width="1"/>
+<text x="84" y="965.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="600" fill="#334155">users</text>
+<text x="444" y="965.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="400" fill="#334155">id</text>
+<text x="644" y="965.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="400" fill="#334155">username, email</text>
+<text x="1164" y="965.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.8" font-weight="400" fill="#334155">-</text>
+<rect x="70" y="982" width="1860" height="36" rx="0" fill="#f8fafc" stroke="none" stroke-width="1"/>
+<line x1="70" y1="1018" x2="1930" y2="1018" stroke="#e2e8f0" stroke-width="1"/>
+<text x="84" y="1001.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="600" fill="#334155">categories</text>
+<text x="444" y="1001.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="400" fill="#334155">id</text>
+<text x="644" y="1001.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="400" fill="#334155">slug</text>
+<text x="1164" y="1001.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.8" font-weight="400" fill="#334155">-</text>
+<rect x="70" y="1018" width="1860" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<line x1="70" y1="1054" x2="1930" y2="1054" stroke="#e2e8f0" stroke-width="1"/>
+<text x="84" y="1037.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="600" fill="#334155">products</text>
+<text x="444" y="1037.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="400" fill="#334155">id</text>
+<text x="644" y="1037.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="400" fill="#334155">slug</text>
+<text x="1164" y="1037.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="400" fill="#334155">(status, created_at)</text>
+<rect x="70" y="1054" width="1860" height="36" rx="0" fill="#f8fafc" stroke="none" stroke-width="1"/>
+<line x1="70" y1="1090" x2="1930" y2="1090" stroke="#e2e8f0" stroke-width="1"/>
+<text x="84" y="1073.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="600" fill="#334155">orders</text>
+<text x="444" y="1073.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="400" fill="#334155">id</text>
+<text x="644" y="1073.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="400" fill="#334155">order_number</text>
+<text x="1164" y="1073.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="400" fill="#334155">(status, created_at)</text>
+<rect x="70" y="1090" width="1860" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<line x1="70" y1="1126" x2="1930" y2="1126" stroke="#e2e8f0" stroke-width="1"/>
+<text x="84" y="1109.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="600" fill="#334155">payments</text>
+<text x="444" y="1109.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="400" fill="#334155">id</text>
+<text x="644" y="1109.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="400" fill="#334155">-</text>
+<text x="1164" y="1109.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="400" fill="#334155">(status, created_at)</text>
+<rect x="70" y="1126" width="1860" height="36" rx="0" fill="#f8fafc" stroke="none" stroke-width="1"/>
+<line x1="70" y1="1162" x2="1930" y2="1162" stroke="#e2e8f0" stroke-width="1"/>
+<text x="84" y="1145.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="600" fill="#334155">order_status_histories</text>
+<text x="444" y="1145.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="400" fill="#334155">id</text>
+<text x="644" y="1145.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="400" fill="#334155">-</text>
+<text x="1164" y="1145.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="400" fill="#334155">(order_id, created_at)</text>
+<rect x="70" y="1162" width="1860" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<line x1="70" y1="1198" x2="1930" y2="1198" stroke="#e2e8f0" stroke-width="1"/>
+<text x="84" y="1181.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="600" fill="#334155">reviews</text>
+<text x="444" y="1181.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="400" fill="#334155">id</text>
+<text x="644" y="1181.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="400" fill="#334155">order_id</text>
+<text x="1164" y="1181.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.8" font-weight="400" fill="#334155">(product_id, is_visible)</text>
+<text x="70" y="1228" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#64748b">Catatan: kolom seller_id merujuk ke users.id (admin/superadmin pengelola produk/pesanan/ulasan).</text>
+<text x="1930" y="1228" text-anchor="end" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#64748b">Halaman 1 dari 3</text>
+</svg>

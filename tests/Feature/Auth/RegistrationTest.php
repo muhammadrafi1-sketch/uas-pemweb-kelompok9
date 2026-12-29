@@ -25,13 +25,37 @@ class RegistrationTest extends TestCase
             'email' => 'test@example.com',
             'phone' => '081234567890',
             'address' => 'Jl. Contoh No. 1, Bandung',
-            'role' => 'buyer',
             'password' => 'password',
             'password_confirmation' => 'password',
         ]);
 
         $this->assertAuthenticated();
         $response->assertRedirect(route('dashboard', absolute: false));
+        $this->assertDatabaseHas('users', [
+            'username' => 'testuser',
+            'role' => User::ROLE_BUYER,
+        ]);
+    }
+
+    public function test_registration_always_assigns_the_buyer_role(): void
+    {
+        $response = $this->post('/register', [
+            'name' => 'Calon Admin',
+            'username' => 'calonadmin',
+            'email' => 'calonadmin@example.com',
+            'phone' => '081234567890',
+            'address' => 'Jl. Contoh No. 1, Bandung',
+            'role' => User::ROLE_SUPERADMIN,
+            'password' => 'password',
+            'password_confirmation' => 'password',
+        ]);
+
+        $response->assertRedirect(route('dashboard', absolute: false));
+        $this->assertAuthenticated();
+        $this->assertDatabaseHas('users', [
+            'username' => 'calonadmin',
+            'role' => User::ROLE_BUYER,
+        ]);
     }
 
     public function test_username_must_be_unique_when_registering(): void
@@ -44,7 +68,6 @@ class RegistrationTest extends TestCase
             'email' => 'test@example.com',
             'phone' => '081234567890',
             'address' => 'Jl. Contoh No. 1, Bandung',
-            'role' => 'buyer',
             'password' => 'password',
             'password_confirmation' => 'password',
         ]);
@@ -71,7 +94,6 @@ class RegistrationTest extends TestCase
             'email' => $email,
             'phone' => '081234567890',
             'address' => 'Bandung',
-            'role' => 'buyer',
             'password' => 'password',
             'password_confirmation' => 'password',
         ]);
@@ -101,7 +123,6 @@ class RegistrationTest extends TestCase
                 'email' => $email,
                 'phone' => '081234567890',
                 'address' => 'Bandung',
-                'role' => 'buyer',
                 'password' => 'password',
                 'password_confirmation' => 'password',
             ]);

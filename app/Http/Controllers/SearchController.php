@@ -37,7 +37,6 @@ class SearchController extends Controller
                             ->orWhereHas('product', fn ($productQuery) => $productQuery->where('name', 'like', "%{$search}%"));
                     })
                     ->when($request->user()->isBuyer(), fn ($query) => $query->where('buyer_id', $request->user()->id))
-                    ->when($request->user()->isSeller(), fn ($query) => $query->where('seller_id', $request->user()->id))
                     ->latest('ordered_at')
                     ->paginate(8, ['*'], 'orders_page')
                     ->withQueryString();

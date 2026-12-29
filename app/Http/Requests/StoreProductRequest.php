@@ -29,7 +29,6 @@ class StoreProductRequest extends FormRequest
             'battery_health' => ['required', 'integer', 'between:1,100'],
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'status' => ['required', Rule::in([Product::STATUS_AVAILABLE, Product::STATUS_ARCHIVED])],
-            'seller_id' => ['nullable', 'integer', Rule::exists('users', 'id')->where('role', 'seller')],
         ];
     }
 

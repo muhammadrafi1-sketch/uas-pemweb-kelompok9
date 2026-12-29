@@ -111,10 +111,10 @@ class ReviewFlowTest extends TestCase
         $this->get($productUrl)->assertOk()->assertDontSee($review->comment);
     }
 
-    public function test_seller_can_not_moderate_reviews(): void
+    public function test_buyer_can_not_moderate_reviews(): void
     {
         $review = Review::factory()->create();
-        $this->actingAs($review->seller);
+        $this->actingAs(User::factory()->buyer()->create());
 
         $this->patch(route('reviews.toggle-visibility', $review))->assertForbidden();
         $this->delete(route('reviews.destroy', $review))->assertForbidden();

@@ -53,13 +53,6 @@ class UserFactory extends Factory
         ]);
     }
 
-    public function seller(): static
-    {
-        return $this->state(fn (array $attributes) => [
-            'role' => User::ROLE_SELLER,
-        ]);
-    }
-
     public function buyer(): static
     {
         return $this->state(fn (array $attributes) => [
