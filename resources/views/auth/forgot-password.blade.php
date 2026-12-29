@@ -1,15 +1,14 @@
 <x-guest-layout title="Lupa Password">
     <div>
-        <p class="eyebrow">Bantuan akun</p>
-        <h1 class="mt-4 font-display text-[40px] leading-none tracking-[-0.015em] text-ink">Lupa password?</h1>
-        <p class="mt-3 text-sm leading-6 text-ink-soft">
+        <h1 class="text-[26px] font-semibold tracking-tightest text-ink sm:text-[28px]">Lupa password?</h1>
+        <p class="mt-2 text-sm leading-6 text-ink-soft">
             Masukkan email akun Anda. Kami akan mengirimkan tautan untuk membuat password baru.
         </p>
     </div>
 
-    <x-auth-session-status class="mt-5" :status="session('status')" />
+    <x-auth-session-status class="mt-4" :status="session('status')" />
 
-    <form method="POST" action="{{ route('password.email') }}" class="mt-7 space-y-5">
+    <form method="POST" action="{{ route('password.email') }}" class="mt-6 space-y-4">
         @csrf
 
         <div>

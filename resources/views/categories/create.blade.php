@@ -1,12 +1,12 @@
 <x-app-layout title="Tambah Kategori">
-    <div class="container-page py-10 sm:py-14">
+    <div class="container-page py-8 sm:py-10">
         <div class="mx-auto max-w-2xl">
-            <div class="border-b border-line pb-8">
-                <p class="eyebrow">Admin</p>
-                <h1 class="page-title mt-4">Tambah kategori.</h1>
+            <div>
+                <h1 class="page-title">Tambah Kategori</h1>
+                <p class="mt-2 text-sm leading-6 text-ink-soft">Buat pengelompokan baru untuk produk iPhone bekas.</p>
             </div>
 
-            <form method="POST" action="{{ route('categories.store') }}" class="card-pad mt-8 space-y-5 sm:p-8">
+            <form method="POST" action="{{ route('categories.store') }}" class="card-pad mt-6 space-y-5 sm:p-7">
                 @csrf
 
                 <div>

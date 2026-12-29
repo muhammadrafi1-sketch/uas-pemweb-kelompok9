@@ -1,11 +1,10 @@
 <x-guest-layout title="Reset Password">
     <div>
-        <p class="eyebrow">Keamanan akun</p>
-        <h1 class="mt-4 font-display text-[40px] leading-none tracking-[-0.015em] text-ink">Buat password baru.</h1>
-        <p class="mt-3 text-sm leading-6 text-ink-soft">Masukkan email dan password baru untuk akun Anda.</p>
+        <h1 class="text-[26px] font-semibold tracking-tightest text-ink sm:text-[28px]">Buat password baru</h1>
+        <p class="mt-2 text-sm leading-6 text-ink-soft">Masukkan email dan password baru untuk akun Anda.</p>
     </div>
 
-    <form method="POST" action="{{ route('password.store') }}" class="mt-7 space-y-5">
+    <form method="POST" action="{{ route('password.store') }}" class="mt-6 space-y-4">
         @csrf
 
         <input type="hidden" name="token" value="{{ $request->route('token') }}">

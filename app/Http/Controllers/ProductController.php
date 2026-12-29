@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreProductRequest;
 use App\Models\Category;
 use App\Models\Product;
+use App\Models\Review;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -42,7 +43,13 @@ class ProductController extends Controller
 
         $categories = Category::where('is_active', true)->orderBy('name')->get();
 
-        return view('products.index', compact('products', 'categories', 'filters'));
+        $stats = [
+            'available' => Product::available()->count(),
+            'series' => $categories->count(),
+            'reviews' => Review::where('is_visible', true)->count(),
+        ];
+
+        return view('products.index', compact('products', 'categories', 'filters', 'stats'));
     }
 
     public function show(Product $product): View

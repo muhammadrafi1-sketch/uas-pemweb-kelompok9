@@ -1,12 +1,11 @@
 <x-app-layout title="Moderasi Ulasan">
-    <div class="container-page py-10 sm:py-14">
-        <div class="border-b border-line pb-8">
-            <p class="eyebrow">Admin</p>
-            <h1 class="page-title mt-4">Moderasi ulasan.</h1>
-            <p class="mt-4 max-w-lg text-[15px] leading-7 text-ink-soft">Sembunyikan atau hapus ulasan yang tidak sesuai.</p>
+    <div class="container-page py-8 sm:py-10">
+        <div>
+            <h1 class="page-title">Moderasi Ulasan</h1>
+            <p class="mt-2 max-w-xl text-sm leading-6 text-ink-soft">Sembunyikan atau hapus ulasan yang tidak sesuai.</p>
         </div>
 
-        <form method="GET" action="{{ route('reviews.index') }}" class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <form method="GET" action="{{ route('reviews.index') }}" class="card mt-6 flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
             <label for="q" class="sr-only">Cari ulasan</label>
             <input id="q" name="q" value="{{ $filters['q'] ?? '' }}" placeholder="Cari produk, pembeli, atau komentar..." class="input input-sm sm:max-w-sm">
             <label for="visibility" class="sr-only">Visibilitas</label>
@@ -21,7 +20,7 @@
             </div>
         </form>
 
-        <div class="table-shell mt-8">
+        <div class="table-shell mt-6">
             <div class="overflow-x-auto">
                 <table class="table-base">
                     <thead class="table-head">
@@ -36,13 +35,13 @@
                     </thead>
                     <tbody class="divide-y divide-line">
                         @forelse ($reviews as $review)
-                            <tr x-data="{ deleteOpen: false }" class="transition hover:bg-surface-alt/40">
+                            <tr x-data="{ deleteOpen: false }" class="transition hover:bg-surface-alt/60">
                                 <td class="td">
-                                    <p class="font-medium text-ink">{{ $review->product->name }}</p>
+                                    <p class="font-semibold text-ink">{{ $review->product->name }}</p>
                                     <p class="mt-0.5 text-xs text-ink-faint">{{ $review->order->order_number }}</p>
                                 </td>
                                 <td class="td text-ink-soft">{{ $review->reviewer->name }}</td>
-                                <td class="td whitespace-nowrap text-[13px] text-gold">{{ $review->rating }}/5 ★</td>
+                                <td class="td whitespace-nowrap text-[13px] font-medium text-gold">{{ $review->rating }}/5 ★</td>
                                 <td class="td max-w-xs text-ink-soft">
                                     <p class="line-clamp-2 text-[13.5px] leading-6">{{ $review->comment }}</p>
                                 </td>
@@ -57,12 +56,12 @@
                                         @method('patch')
                                         <button type="submit" class="link text-[13px]">{{ $review->is_visible ? 'Sembunyikan' : 'Tampilkan' }}</button>
                                     </form>
-                                    <button type="button" @click="deleteOpen = true" class="ml-3.5 text-[13px] font-medium text-danger underline-offset-4 transition hover:underline">Hapus</button>
+                                    <button type="button" @click="deleteOpen = true" class="ml-3.5 text-[13px] font-semibold text-danger hover:underline">Hapus</button>
 
                                     <div x-show="deleteOpen" x-cloak class="dialog-overlay" @keydown.escape.window="deleteOpen = false">
                                         <div @click.outside="deleteOpen = false" class="dialog-panel">
-                                            <h2 class="font-display text-2xl leading-none text-ink">Hapus ulasan?</h2>
-                                            <p class="mt-3 text-sm leading-6 text-ink-soft">Ulasan dari {{ $review->reviewer->name }} akan dihapus permanen.</p>
+                                            <h2 class="text-lg font-bold text-ink">Hapus ulasan?</h2>
+                                            <p class="mt-2 text-sm leading-6 text-ink-soft">Ulasan dari {{ $review->reviewer->name }} akan dihapus permanen.</p>
                                             <div class="mt-6 flex justify-end gap-3">
                                                 <button type="button" @click="deleteOpen = false" class="btn-secondary btn-sm">Batal</button>
                                                 <form method="POST" action="{{ route('reviews.destroy', $review) }}">
@@ -83,6 +82,6 @@
             </div>
         </div>
 
-        <div class="mt-10">{{ $reviews->links() }}</div>
+        <div class="mt-8">{{ $reviews->links() }}</div>
     </div>
 </x-app-layout>

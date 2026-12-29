@@ -1,13 +1,12 @@
 <x-app-layout title="Tambah Produk">
-    <div class="container-page py-10 sm:py-14">
+    <div class="container-page py-8 sm:py-10">
         <div class="mx-auto max-w-3xl">
-            <div class="border-b border-line pb-8">
-                <p class="eyebrow">Katalog</p>
-                <h1 class="page-title mt-4">Tambah produk.</h1>
-                <p class="mt-4 text-[15px] leading-7 text-ink-soft">Lengkapi detail unit iPhone bekas yang akan dijual.</p>
+            <div>
+                <h1 class="page-title">Tambah Produk</h1>
+                <p class="mt-2 text-sm leading-6 text-ink-soft">Lengkapi detail unit iPhone bekas yang akan dijual.</p>
             </div>
 
-            <form method="POST" action="{{ route('products.store') }}" enctype="multipart/form-data" class="card-pad mt-8 space-y-6 sm:p-8">
+            <form method="POST" action="{{ route('products.store') }}" enctype="multipart/form-data" class="card-pad mt-6 space-y-6 sm:p-7">
                 @csrf
 
                 <div class="grid gap-5 sm:grid-cols-2">
@@ -79,7 +78,7 @@
 
                     <div class="sm:col-span-2">
                         <x-input-label for="image" value="Foto produk" />
-                        <input id="image" type="file" name="image" accept="image/*" class="mt-1 block w-full text-sm text-ink-soft file:mr-3 file:rounded-md file:border-0 file:bg-surface-alt file:px-3.5 file:py-2 file:text-[13px] file:font-medium file:text-ink hover:file:bg-line/60">
+                        <input id="image" type="file" name="image" accept="image/*" class="file-input mt-1">
                         <p class="mt-2 text-xs text-ink-faint">JPG, PNG, atau WEBP maksimal 2 MB.</p>
                         <x-input-error :messages="$errors->get('image')" class="mt-2" />
                     </div>

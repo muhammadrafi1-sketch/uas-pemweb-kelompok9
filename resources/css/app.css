@@ -3,39 +3,43 @@
 @tailwind utilities;
 
 :root {
-    --c-paper: 246 242 234;
-    --c-surface: 252 250 246;
-    --c-surface-alt: 239 234 224;
-    --c-ink: 28 26 22;
-    --c-ink-soft: 99 93 83;
-    --c-ink-faint: 141 133 121;
-    --c-line: 222 215 202;
-    --c-line-strong: 199 190 175;
-    --c-accent: 36 75 59;
-    --c-accent-hover: 26 58 45;
-    --c-accent-soft: 228 236 230;
-    --c-accent-contrast: 251 249 244;
-    --c-gold: 164 114 45;
-    --c-danger: 164 64 54;
-    --c-danger-soft: 248 233 229;
+    --c-paper: 255 255 255;
+    --c-surface: 255 255 255;
+    --c-surface-alt: 245 245 247;
+    --c-ink: 23 23 26;
+    --c-ink-soft: 82 82 91;
+    --c-ink-faint: 129 129 139;
+    --c-line: 232 232 236;
+    --c-line-strong: 210 210 215;
+    --c-accent: 0 113 227;
+    --c-accent-hover: 0 91 184;
+    --c-accent-soft: 240 247 255;
+    --c-accent-contrast: 255 255 255;
+    --c-success: 21 122 66;
+    --c-success-soft: 240 250 244;
+    --c-gold: 161 98 7;
+    --c-danger: 185 28 28;
+    --c-danger-soft: 253 242 242;
 }
 
 .dark {
-    --c-paper: 20 20 18;
-    --c-surface: 27 26 23;
-    --c-surface-alt: 35 33 29;
-    --c-ink: 241 236 226;
-    --c-ink-soft: 174 166 151;
-    --c-ink-faint: 125 118 106;
-    --c-line: 48 45 39;
-    --c-line-strong: 71 66 57;
-    --c-accent: 155 192 171;
-    --c-accent-hover: 182 211 194;
-    --c-accent-soft: 30 48 40;
-    --c-accent-contrast: 18 31 25;
-    --c-gold: 209 165 94;
-    --c-danger: 224 132 120;
-    --c-danger-soft: 58 32 29;
+    --c-paper: 10 10 12;
+    --c-surface: 18 18 21;
+    --c-surface-alt: 28 28 32;
+    --c-ink: 244 244 246;
+    --c-ink-soft: 163 163 172;
+    --c-ink-faint: 120 120 130;
+    --c-line: 39 39 44;
+    --c-line-strong: 63 63 70;
+    --c-accent: 90 165 255;
+    --c-accent-hover: 130 188 255;
+    --c-accent-soft: 16 34 54;
+    --c-accent-contrast: 10 10 12;
+    --c-success: 74 222 128;
+    --c-success-soft: 14 40 27;
+    --c-gold: 234 179 8;
+    --c-danger: 248 113 113;
+    --c-danger-soft: 45 20 22;
 }
 
 [x-cloak] {
@@ -45,17 +49,20 @@
 @layer base {
     html {
         scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
     }
 
     body {
         @apply bg-paper font-sans text-ink antialiased;
-        font-feature-settings: 'ss01' 1, 'cv11' 1;
+        font-feature-settings: 'cv11', 'ss01';
+        font-variant-numeric: tabular-nums lining-nums;
     }
 
     h1,
     h2,
     h3,
     h4 {
+        letter-spacing: -0.022em;
         text-wrap: balance;
     }
 
@@ -64,43 +71,31 @@
     }
 
     ::selection {
-        background: rgb(var(--c-accent));
-        color: rgb(var(--c-accent-contrast));
+        background: rgb(var(--c-ink));
+        color: rgb(var(--c-paper));
     }
 
     :focus-visible {
-        outline-color: rgb(var(--c-accent));
+        outline: 2px solid rgb(var(--c-ink));
+        outline-offset: 2px;
     }
 }
 
 @layer components {
     .container-page {
-        @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-10;
-    }
-
-    .eyebrow {
-        @apply inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-accent;
-    }
-
-    .eyebrow::before {
-        content: '';
-        @apply h-px w-6 bg-accent/60;
-    }
-
-    .eyebrow-plain {
-        @apply text-[11px] font-semibold uppercase tracking-[0.2em] text-ink-faint;
-    }
-
-    .display-title {
-        @apply font-display font-normal leading-[0.98] tracking-[-0.015em] text-ink;
+        @apply mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8;
     }
 
     .page-title {
-        @apply font-display text-4xl font-normal leading-[1.02] tracking-[-0.015em] text-ink sm:text-5xl;
+        @apply text-[26px] font-semibold leading-[1.15] tracking-tightest text-ink sm:text-[32px];
     }
 
     .section-title {
-        @apply font-display text-3xl font-normal leading-[1.05] tracking-[-0.01em] text-ink sm:text-4xl;
+        @apply text-[18px] font-semibold leading-tight tracking-tight text-ink sm:text-[21px];
+    }
+
+    .eyebrow {
+        @apply text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-faint;
     }
 
     .card {
@@ -111,61 +106,70 @@
         @apply rounded-xl border border-line bg-surface p-5 sm:p-6;
     }
 
-    .btn {
-        @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-2.5 text-[13.5px] font-semibold leading-5 tracking-[0.01em] transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:cursor-not-allowed disabled:opacity-50;
+    .btn,
+    .btn-primary,
+    .btn-secondary,
+    .btn-quiet,
+    .btn-danger,
+    .btn-outline-danger {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-[13.5px] font-medium leading-5 transition-colors duration-150 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:opacity-50;
     }
 
     .btn-primary {
-        @apply inline-flex items-center justify-center gap-2 rounded-md bg-accent px-5 py-2.5 text-[13.5px] font-semibold leading-5 tracking-[0.01em] text-accent-contrast transition duration-200 hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:cursor-not-allowed disabled:opacity-50;
+        @apply bg-ink text-paper hover:bg-ink/85;
     }
 
     .btn-secondary {
-        @apply inline-flex items-center justify-center gap-2 rounded-md border border-line-strong bg-transparent px-5 py-2.5 text-[13.5px] font-semibold leading-5 tracking-[0.01em] text-ink transition duration-200 hover:border-ink hover:bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:cursor-not-allowed disabled:opacity-50;
+        @apply border border-line-strong bg-surface text-ink hover:border-ink/30 hover:bg-surface-alt;
     }
 
     .btn-quiet {
-        @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-[13.5px] font-semibold leading-5 tracking-[0.01em] text-ink-soft transition duration-200 hover:bg-surface-alt hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent;
+        @apply px-3 text-ink-soft hover:bg-surface-alt hover:text-ink;
     }
 
     .btn-danger {
-        @apply inline-flex items-center justify-center gap-2 rounded-md bg-danger px-5 py-2.5 text-[13.5px] font-semibold leading-5 text-paper transition duration-200 hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-danger focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
+        @apply bg-danger text-white hover:bg-danger/90;
     }
 
     .btn-outline-danger {
-        @apply inline-flex items-center justify-center gap-2 rounded-md border border-danger/40 bg-transparent px-5 py-2.5 text-[13.5px] font-semibold leading-5 text-danger transition duration-200 hover:border-danger hover:bg-danger-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-danger focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
+        @apply border border-line-strong bg-surface text-danger hover:border-danger/40 hover:bg-danger-soft;
     }
 
     .btn-sm {
-        @apply px-3.5 py-2 text-xs;
+        @apply px-3 py-2 text-[13px];
     }
 
     .icon-btn {
-        @apply inline-flex h-9 w-9 items-center justify-center rounded-md text-ink-soft transition hover:bg-surface-alt hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent;
+        @apply inline-flex h-9 w-9 items-center justify-center rounded-lg text-ink-soft transition-colors hover:bg-surface-alt hover:text-ink focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink;
     }
 
     .nav-link {
-        @apply relative py-1 text-[13.5px] font-medium tracking-[0.005em] text-ink-soft transition-colors hover:text-ink;
+        @apply relative inline-flex items-center py-1.5 text-[13.5px] font-medium text-ink-soft transition-colors hover:text-ink;
     }
 
     .nav-link-active {
-        @apply text-ink;
+        @apply text-ink hover:text-ink;
     }
 
     .nav-link-active::after {
         content: '';
-        @apply absolute -bottom-1 left-0 h-px w-full bg-ink;
+        @apply absolute -bottom-0.5 left-0 h-px w-full bg-ink;
     }
 
     .field-label {
-        @apply mb-1.5 block text-[13px] font-medium text-ink-soft;
+        @apply mb-1.5 block text-[12.5px] font-medium text-ink-soft;
     }
 
     .input {
-        @apply block w-full rounded-md border border-line-strong bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-faint shadow-none transition focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25;
+        @apply block w-full rounded-lg border border-line-strong bg-surface px-3.5 py-2.5 text-[13.5px] text-ink placeholder:text-ink-faint shadow-none transition-colors focus:border-ink/40 focus:outline-none focus:ring-2 focus:ring-ink/10;
     }
 
     .input-sm {
         @apply py-2 text-[13px];
+    }
+
+    .file-input {
+        @apply block w-full text-[13px] text-ink-soft file:mr-3 file:rounded-md file:border-0 file:bg-surface-alt file:px-3 file:py-1.5 file:text-[13px] file:font-medium file:text-ink hover:file:bg-line;
     }
 
     .table-shell {
@@ -173,35 +177,35 @@
     }
 
     .table-base {
-        @apply min-w-full divide-y divide-line text-sm;
+        @apply min-w-full divide-y divide-line text-[13px];
     }
 
     .table-head {
-        @apply bg-surface-alt/60 text-left text-[10.5px] font-semibold uppercase tracking-[0.16em] text-ink-faint;
+        @apply bg-surface-alt text-left text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-faint;
     }
 
     .th {
-        @apply whitespace-nowrap px-5 py-3.5;
+        @apply whitespace-nowrap px-5 py-3;
     }
 
     .td {
-        @apply px-5 py-4 align-middle;
+        @apply px-5 py-3.5 align-middle;
     }
 
     .badge {
-        @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[11px] font-semibold leading-5 tracking-[0.02em];
+        @apply inline-flex items-center gap-1 whitespace-nowrap rounded-md border px-2 py-0.5 text-[11px] font-medium leading-5;
     }
 
     .badge-success {
-        @apply border-accent/20 bg-accent-soft text-accent;
+        @apply border-success/20 bg-success-soft text-success;
     }
 
     .badge-warn {
-        @apply border-gold/30 bg-gold/10 text-gold;
+        @apply border-gold/25 bg-gold/10 text-gold;
     }
 
     .badge-info {
-        @apply border-line-strong bg-surface-alt text-ink-soft;
+        @apply border-ink/15 bg-surface-alt text-ink-soft;
     }
 
     .badge-danger {
@@ -209,7 +213,7 @@
     }
 
     .badge-neutral {
-        @apply border-line bg-transparent text-ink-faint;
+        @apply border-line bg-surface-alt text-ink-soft;
     }
 
     .link {
@@ -217,11 +221,11 @@
     }
 
     .link-quiet {
-        @apply text-ink-soft underline-offset-4 transition hover:text-ink hover:underline;
+        @apply text-[13px] font-medium text-ink-soft underline-offset-4 transition hover:text-ink hover:underline;
     }
 
     .dialog-overlay {
-        @apply fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-[2px];
+        @apply fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4 backdrop-blur-sm;
     }
 
     .dialog-panel {
@@ -229,11 +233,24 @@
     }
 
     .empty-state {
-        @apply rounded-xl border border-dashed border-line-strong bg-surface/50 px-6 py-14 text-center;
+        @apply rounded-xl border border-dashed border-line-strong bg-surface px-6 py-14 text-center;
     }
 
-    .prose-copy {
-        @apply text-[15px] leading-7 text-ink-soft;
+    .spec-row {
+        @apply flex items-center justify-between gap-4 border-b border-line py-3 text-[13.5px] last:border-0;
+    }
+
+    .spec-key {
+        @apply text-ink-faint;
+    }
+
+    .spec-value {
+        @apply text-right font-medium text-ink;
+    }
+
+    .tile-image {
+        @apply rounded-xl border border-line;
+        background-color: #ffffff;
     }
 }
 

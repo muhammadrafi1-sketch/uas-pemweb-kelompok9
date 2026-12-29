@@ -1,11 +1,10 @@
 <x-guest-layout title="Daftar">
     <div>
-        <p class="eyebrow">Pembeli baru</p>
-        <h1 class="mt-4 font-display text-[40px] leading-none tracking-[-0.015em] text-ink">Buat akun baru.</h1>
-        <p class="mt-3 text-sm leading-6 text-ink-soft">Daftar sebagai pembeli untuk mulai mengajukan pesanan iPhone bekas.</p>
+        <h1 class="text-[26px] font-semibold tracking-tightest text-ink sm:text-[28px]">Buat akun baru</h1>
+        <p class="mt-2 text-sm leading-6 text-ink-soft">Daftar sebagai pembeli untuk mulai mengajukan pesanan iPhone bekas.</p>
     </div>
 
-    <form method="POST" action="{{ route('register') }}" class="mt-7 space-y-5">
+    <form method="POST" action="{{ route('register') }}" class="mt-6 space-y-4">
         @csrf
 
         <div>
@@ -14,7 +13,7 @@
             <x-input-error :messages="$errors->get('name')" class="mt-2" />
         </div>
 
-        <div class="grid gap-5 sm:grid-cols-2">
+        <div class="grid gap-4 sm:grid-cols-2">
             <div>
                 <x-input-label for="username" value="Username" />
                 <x-text-input id="username" class="mt-1" type="text" name="username" :value="old('username')" required autocomplete="username" />
@@ -39,7 +38,7 @@
             <x-input-error :messages="$errors->get('address')" class="mt-2" />
         </div>
 
-        <div class="grid gap-5 sm:grid-cols-2">
+        <div class="grid gap-4 sm:grid-cols-2">
             <div>
                 <x-input-label for="password" value="Password" />
                 <x-text-input id="password" class="mt-1" type="password" name="password" required autocomplete="new-password" />

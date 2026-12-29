@@ -1,14 +1,13 @@
 <x-app-layout title="Riwayat Pesanan">
-    <div class="container-page py-10 sm:py-14">
-        <div class="border-b border-line pb-8">
-            <p class="eyebrow">Transaksi</p>
-            <h1 class="page-title mt-4">Riwayat pesanan.</h1>
-            <p class="mt-4 max-w-lg text-[15px] leading-7 text-ink-soft">
+    <div class="container-page py-8 sm:py-10">
+        <div>
+            <h1 class="page-title">Riwayat Pesanan</h1>
+            <p class="mt-2 max-w-xl text-sm leading-6 text-ink-soft">
                 Filter berdasarkan tanggal dan status untuk melihat histori transaksi.
             </p>
         </div>
 
-        <form method="GET" action="{{ route('orders.index') }}" class="mt-8 grid gap-4 md:grid-cols-12 md:items-end">
+        <form method="GET" action="{{ route('orders.index') }}" class="card mt-6 grid gap-4 p-4 sm:p-5 md:grid-cols-12 md:items-end">
             <div class="md:col-span-3">
                 <label for="q" class="field-label">Cari</label>
                 <input id="q" name="q" value="{{ $filters['q'] ?? '' }}" placeholder="Nomor pesanan atau produk" class="input input-sm">
@@ -32,11 +31,11 @@
             </div>
             <div class="flex items-center gap-2 md:col-span-2 md:justify-end">
                 <button type="submit" class="btn-primary btn-sm">Terapkan</button>
-                <a href="{{ route('orders.index') }}" class="btn-quiet btn-sm px-2.5">Reset</a>
+                <a href="{{ route('orders.index') }}" class="btn-quiet btn-sm">Reset</a>
             </div>
         </form>
 
-        <div class="table-shell mt-8">
+        <div class="table-shell mt-6">
             <div class="overflow-x-auto">
                 <table class="table-base">
                     <thead class="table-head">
@@ -53,7 +52,7 @@
                     </thead>
                     <tbody class="divide-y divide-line">
                         @forelse ($orders as $order)
-                            <tr class="transition hover:bg-surface-alt/40">
+                            <tr class="transition hover:bg-surface-alt/60">
                                 <td class="td whitespace-nowrap text-[13px] font-semibold text-ink">{{ $order->order_number }}</td>
                                 <td class="td text-ink">{{ $order->product->name }}</td>
                                 <td class="td text-ink-soft">{{ $order->buyer->name }}</td>
@@ -73,6 +72,6 @@
             </div>
         </div>
 
-        <div class="mt-10">{{ $orders->links() }}</div>
+        <div class="mt-8">{{ $orders->links() }}</div>
     </div>
 </x-app-layout>

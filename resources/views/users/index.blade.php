@@ -1,12 +1,11 @@
 <x-app-layout title="Kelola Pengguna">
-    <div class="container-page py-10 sm:py-14">
-        <div class="border-b border-line pb-8">
-            <p class="eyebrow">Superadmin</p>
-            <h1 class="page-title mt-4">Kelola pengguna.</h1>
-            <p class="mt-4 max-w-lg text-[15px] leading-7 text-ink-soft">Atur role dan status aktif setiap akun.</p>
+    <div class="container-page py-8 sm:py-10">
+        <div>
+            <h1 class="page-title">Kelola Pengguna</h1>
+            <p class="mt-2 max-w-xl text-sm leading-6 text-ink-soft">Atur role dan status aktif setiap akun.</p>
         </div>
 
-        <form method="GET" action="{{ route('users.index') }}" class="mt-8 grid gap-4 md:grid-cols-12 md:items-end">
+        <form method="GET" action="{{ route('users.index') }}" class="card mt-6 grid gap-4 p-4 sm:p-5 md:grid-cols-12 md:items-end">
             <div class="md:col-span-4">
                 <label for="q" class="field-label">Cari pengguna</label>
                 <input id="q" name="q" value="{{ $filters['q'] ?? '' }}" placeholder="Nama, username, atau email..." class="input input-sm">
@@ -30,11 +29,11 @@
             </div>
             <div class="flex items-center gap-2 md:col-span-3 md:justify-end">
                 <button type="submit" class="btn-primary btn-sm">Filter</button>
-                <a href="{{ route('users.index') }}" class="btn-quiet btn-sm px-2.5">Reset</a>
+                <a href="{{ route('users.index') }}" class="btn-quiet btn-sm">Reset</a>
             </div>
         </form>
 
-        <div class="table-shell mt-8">
+        <div class="table-shell mt-6">
             <div class="overflow-x-auto">
                 <table class="table-base">
                     <thead class="table-head">
@@ -48,9 +47,9 @@
                     </thead>
                     <tbody class="divide-y divide-line">
                         @forelse ($users as $user)
-                            <tr x-data="{ editOpen: false }" class="transition hover:bg-surface-alt/40">
+                            <tr x-data="{ editOpen: false }" class="transition hover:bg-surface-alt/60">
                                 <td class="td">
-                                    <p class="font-medium text-ink">{{ $user->name }}</p>
+                                    <p class="font-semibold text-ink">{{ $user->name }}</p>
                                     <p class="mt-0.5 text-xs text-ink-faint">{{ '@'.$user->username }} &middot; {{ $user->email }}</p>
                                 </td>
                                 <td class="td">
@@ -74,8 +73,8 @@
 
                                     <div x-show="editOpen" x-cloak class="dialog-overlay" @keydown.escape.window="editOpen = false">
                                         <div @click.outside="editOpen = false" class="dialog-panel">
-                                            <h2 class="font-display text-2xl leading-none text-ink">Atur pengguna</h2>
-                                            <p class="mt-2 text-sm text-ink-faint">{{ $user->name }}</p>
+                                            <h2 class="text-lg font-bold text-ink">Atur pengguna</h2>
+                                            <p class="mt-1 text-sm text-ink-faint">{{ $user->name }}</p>
 
                                             <form method="POST" action="{{ route('users.update', $user) }}" class="mt-5 space-y-4">
                                                 @csrf
@@ -112,6 +111,6 @@
             </div>
         </div>
 
-        <div class="mt-10">{{ $users->links() }}</div>
+        <div class="mt-8">{{ $users->links() }}</div>
     </div>
 </x-app-layout>

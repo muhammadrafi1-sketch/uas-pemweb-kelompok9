@@ -1,10 +1,10 @@
 <section>
     <header>
-        <h2 class="font-display text-[28px] leading-none text-ink">Ubah password</h2>
-        <p class="mt-2.5 text-sm leading-6 text-ink-soft">Gunakan password yang kuat dan tidak dipakai di layanan lain.</p>
+        <h2 class="text-lg font-bold text-ink">Ubah password</h2>
+        <p class="mt-1 text-sm leading-6 text-ink-soft">Gunakan password yang kuat dan tidak dipakai di layanan lain.</p>
     </header>
 
-    <form method="post" action="{{ route('password.update') }}" class="mt-7 space-y-5">
+    <form method="post" action="{{ route('password.update') }}" class="mt-6 space-y-5">
         @csrf
         @method('put')
 
@@ -28,11 +28,11 @@
             </div>
         </div>
 
-        <div class="flex items-center gap-4 border-t border-line pt-6">
+        <div class="flex items-center gap-4 border-t border-line pt-5">
             <button type="submit" class="btn-primary">Simpan Password</button>
 
             @if (session('status') === 'password-updated')
-                <p x-data="{ show: true }" x-show="show" x-transition x-init="setTimeout(() => show = false, 2000)" class="text-[13px] font-medium text-accent">Tersimpan.</p>
+                <p x-data="{ show: true }" x-show="show" x-transition x-init="setTimeout(() => show = false, 2000)" class="text-[13px] font-semibold text-success">Tersimpan.</p>
             @endif
         </div>
     </form>

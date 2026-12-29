@@ -1,7 +1,7 @@
 <section x-data="{ open: @js($errors->userDeletion->isNotEmpty()) }" class="space-y-5">
     <header>
-        <h2 class="font-display text-[28px] leading-none text-danger">Hapus akun</h2>
-        <p class="mt-2.5 max-w-xl text-sm leading-6 text-ink-soft">
+        <h2 class="text-lg font-bold text-danger">Hapus akun</h2>
+        <p class="mt-1 max-w-xl text-sm leading-6 text-ink-soft">
             Setelah akun dihapus, seluruh data dan sumber daya terkait akan dihapus permanen. Akun yang masih memiliki riwayat transaksi tidak dapat dihapus.
         </p>
     </header>
@@ -12,8 +12,8 @@
 
     <div x-show="open" x-cloak class="dialog-overlay" @keydown.escape.window="open = false">
         <div @click.outside="open = false" class="dialog-panel">
-            <h2 class="font-display text-2xl leading-none text-ink">Yakin ingin menghapus akun?</h2>
-            <p class="mt-3 text-sm leading-6 text-ink-soft">
+            <h2 class="text-lg font-bold text-ink">Yakin ingin menghapus akun?</h2>
+            <p class="mt-2 text-sm leading-6 text-ink-soft">
                 Masukkan password Anda untuk mengonfirmasi. Tindakan ini tidak dapat dibatalkan.
             </p>
 

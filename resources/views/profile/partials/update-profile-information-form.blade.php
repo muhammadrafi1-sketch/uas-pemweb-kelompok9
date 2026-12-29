@@ -1,10 +1,10 @@
 <section>
     <header>
-        <h2 class="font-display text-[28px] leading-none text-ink">Informasi profil</h2>
-        <p class="mt-2.5 text-sm leading-6 text-ink-soft">Perbarui data akun dan foto profil.</p>
+        <h2 class="text-lg font-bold text-ink">Informasi profil</h2>
+        <p class="mt-1 text-sm leading-6 text-ink-soft">Perbarui data akun dan foto profil.</p>
     </header>
 
-    <form method="post" action="{{ route('profile.update') }}" enctype="multipart/form-data" class="mt-7 space-y-6">
+    <form method="post" action="{{ route('profile.update') }}" enctype="multipart/form-data" class="mt-6 space-y-5">
         @csrf
         @method('patch')
 
@@ -12,11 +12,11 @@
             @if ($user->photo_path)
                 <img src="{{ Storage::url($user->photo_path) }}" alt="{{ $user->name }}" class="h-16 w-16 shrink-0 rounded-full border border-line object-cover">
             @else
-                <span class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-line bg-accent-soft text-lg font-semibold text-accent">{{ strtoupper(substr($user->name, 0, 1)) }}</span>
+                <span class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-accent-soft text-lg font-bold text-accent">{{ strtoupper(substr($user->name, 0, 1)) }}</span>
             @endif
             <div class="min-w-0 flex-1">
                 <x-input-label for="photo" value="Foto profil" />
-                <input id="photo" type="file" name="photo" accept="image/*" class="mt-1 block w-full text-sm text-ink-soft file:mr-3 file:rounded-md file:border-0 file:bg-surface-alt file:px-3.5 file:py-2 file:text-[13px] file:font-medium file:text-ink hover:file:bg-line/60">
+                <input id="photo" type="file" name="photo" accept="image/*" class="file-input mt-1">
                 <x-input-error :messages="$errors->get('photo')" class="mt-2" />
             </div>
         </div>
@@ -49,11 +49,11 @@
             </div>
         </div>
 
-        <div class="flex items-center gap-4 border-t border-line pt-6">
+        <div class="flex items-center gap-4 border-t border-line pt-5">
             <button type="submit" class="btn-primary">Simpan</button>
 
             @if (session('status') === 'profile-updated')
-                <p x-data="{ show: true }" x-show="show" x-transition x-init="setTimeout(() => show = false, 2000)" class="text-[13px] font-medium text-accent">Tersimpan.</p>
+                <p x-data="{ show: true }" x-show="show" x-transition x-init="setTimeout(() => show = false, 2000)" class="text-[13px] font-semibold text-success">Tersimpan.</p>
             @endif
         </div>
     </form>

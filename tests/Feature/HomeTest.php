@@ -24,7 +24,7 @@ class HomeTest extends TestCase
 
     public function test_home_page_renders_without_any_data(): void
     {
-        $this->get('/')->assertOk()->assertSee('Belum ada produk tersedia.');
+        $this->get('/')->assertOk()->assertSee('Belum ada unit tersedia.');
     }
 
     public function test_product_catalog_shows_available_products(): void

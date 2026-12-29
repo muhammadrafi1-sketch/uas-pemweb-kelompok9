@@ -1,13 +1,12 @@
 <x-app-layout :title="'Edit '.$product->name">
-    <div class="container-page py-10 sm:py-14">
+    <div class="container-page py-8 sm:py-10">
         <div class="mx-auto max-w-3xl">
-            <div class="border-b border-line pb-8">
-                <p class="eyebrow">Katalog</p>
-                <h1 class="page-title mt-4">Edit produk.</h1>
-                <p class="mt-4 text-[15px] leading-7 text-ink-soft">{{ $product->name }} &middot; {{ $product->statusLabel() }}</p>
+            <div>
+                <h1 class="page-title">Edit Produk</h1>
+                <p class="mt-2 text-sm leading-6 text-ink-soft">{{ $product->name }} &middot; {{ $product->statusLabel() }}</p>
             </div>
 
-            <form method="POST" action="{{ route('products.update', $product) }}" enctype="multipart/form-data" class="card-pad mt-8 space-y-6 sm:p-8">
+            <form method="POST" action="{{ route('products.update', $product) }}" enctype="multipart/form-data" class="card-pad mt-6 space-y-6 sm:p-7">
                 @csrf
                 @method('put')
 
@@ -71,7 +70,7 @@
                             </select>
                         @else
                             <input type="hidden" name="status" value="{{ $product->status }}">
-                            <div class="mt-1 rounded-md border border-gold/30 bg-gold/10 px-3.5 py-2.5 text-[13px] leading-5 text-gold">
+                            <div class="mt-1 rounded-lg border border-gold/25 bg-gold/10 px-3.5 py-2.5 text-[13px] leading-5 text-gold">
                                 Status {{ $product->statusLabel() }} dikunci karena sudah terhubung dengan pesanan.
                             </div>
                         @endif
@@ -87,9 +86,9 @@
                     <div class="sm:col-span-2">
                         <x-input-label for="image" value="Foto produk" />
                         @if ($product->image_path)
-                            <img src="{{ Storage::url($product->image_path) }}" alt="{{ $product->name }}" class="mb-3 h-28 w-28 rounded-lg border border-line object-cover">
+                            <img src="{{ Storage::url($product->image_path) }}" alt="{{ $product->name }}" class="mb-3 h-28 w-28 rounded-xl border border-line object-cover">
                         @endif
-                        <input id="image" type="file" name="image" accept="image/*" class="block w-full text-sm text-ink-soft file:mr-3 file:rounded-md file:border-0 file:bg-surface-alt file:px-3.5 file:py-2 file:text-[13px] file:font-medium file:text-ink hover:file:bg-line/60">
+                        <input id="image" type="file" name="image" accept="image/*" class="file-input">
                         <p class="mt-2 text-xs text-ink-faint">Biarkan kosong jika tidak ingin mengganti foto.</p>
                         <x-input-error :messages="$errors->get('image')" class="mt-2" />
                     </div>

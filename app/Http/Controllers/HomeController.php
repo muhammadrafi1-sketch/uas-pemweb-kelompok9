@@ -15,9 +15,11 @@ class HomeController extends Controller
         $featuredProducts = Product::query()
             ->with(['category', 'seller'])
             ->available()
-            ->latest()
+            ->orderByDesc('id')
+            ->get()
+            ->unique('category_id')
             ->take(8)
-            ->get();
+            ->values();
 
         $categories = Category::query()
             ->where('is_active', true)
