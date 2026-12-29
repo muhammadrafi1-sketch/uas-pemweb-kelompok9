@@ -70,6 +70,33 @@ class ProductManagementTest extends TestCase
             ->assertSessionHasErrors(['name', 'category_id', 'description', 'price', 'condition_grade', 'storage', 'color', 'battery_health', 'status']);
     }
 
+    public function test_product_name_longer_than_191_characters_is_rejected(): void
+    {
+        $admin = User::factory()->admin()->create();
+
+        $this->actingAs($admin)
+            ->from(route('products.create'))
+            ->post(route('products.store'), $this->validPayload(['name' => str_repeat('a', 192)]))
+            ->assertRedirect(route('products.create'))
+            ->assertSessionHasErrors(['name' => 'Nama produk maksimal 191 karakter.']);
+
+        $this->assertDatabaseCount('products', 0);
+    }
+
+    public function test_product_name_at_the_limit_is_saved_with_a_slug_that_fits(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $name = str_repeat('a', 191);
+
+        $this->actingAs($admin)
+            ->post(route('products.store'), $this->validPayload(['name' => $name]))
+            ->assertRedirect(route('products.manage'))
+            ->assertSessionHas('success');
+
+        $product = Product::query()->where('name', $name)->firstOrFail();
+        $this->assertLessThanOrEqual(191, strlen($product->slug));
+    }
+
     public function test_admin_can_update_a_product(): void
     {
         $product = Product::factory()->create(['price' => 5000000]);

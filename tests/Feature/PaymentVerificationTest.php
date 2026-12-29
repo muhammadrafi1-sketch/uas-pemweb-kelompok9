@@ -6,9 +6,11 @@ use App\Models\Order;
 use App\Models\Payment;
 use App\Models\Product;
 use App\Models\User;
+use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Mockery;
 use Tests\TestCase;
 
 class PaymentVerificationTest extends TestCase
@@ -53,6 +55,30 @@ class PaymentVerificationTest extends TestCase
             ->assertSessionHasErrors('proof');
 
         $this->assertDatabaseCount('payments', 0);
+    }
+
+    public function test_payment_is_not_recorded_when_the_proof_cannot_be_saved(): void
+    {
+        $order = Order::factory()->create();
+        $disk = Mockery::mock(FilesystemAdapter::class);
+        $disk->shouldReceive('putFile')
+            ->once()
+            ->with('payment-proofs', Mockery::type(UploadedFile::class))
+            ->andReturn(false);
+        Storage::set('public', $disk);
+
+        $response = $this->actingAs($order->buyer)
+            ->from(route('orders.show', $order))
+            ->post(route('payments.store', $order), [
+                'payment_method' => 'bank_transfer',
+                'proof' => UploadedFile::fake()->image('bukti.jpg'),
+            ]);
+
+        $this->assertDatabaseCount('payments', 0);
+        $this->assertDatabaseCount('order_status_histories', 0);
+        $this->assertSame(Order::STATUS_PENDING_PAYMENT, $order->fresh()->status);
+        $response->assertRedirect(route('orders.show', $order))
+            ->assertSessionHas('error', 'Bukti pembayaran gagal disimpan. Silakan coba lagi.');
     }
 
     public function test_buyer_can_not_pay_for_another_buyers_order(): void
@@ -125,6 +151,27 @@ class PaymentVerificationTest extends TestCase
             ->assertSessionHasErrors('rejection_reason');
 
         $this->assertSame(Payment::STATUS_PENDING, $payment->fresh()->status);
+    }
+
+    public function test_buyer_can_submit_a_new_payment_after_rejection(): void
+    {
+        $order = Order::factory()->create();
+        $rejectedPayment = Payment::factory()->for($order)->rejected()->create();
+
+        $this->actingAs($order->buyer)
+            ->from(route('orders.show', $order))
+            ->post(route('payments.store', $order), ['payment_method' => 'cod'])
+            ->assertRedirect(route('orders.show', $order))
+            ->assertSessionHas('success');
+
+        $this->assertSame(Payment::STATUS_REJECTED, $rejectedPayment->fresh()->status);
+        $this->assertSame(Order::STATUS_WAITING_VERIFICATION, $order->fresh()->status);
+        $this->assertDatabaseHas('payments', [
+            'order_id' => $order->id,
+            'payment_method' => 'cod',
+            'amount' => $order->total_price,
+            'status' => Payment::STATUS_PENDING,
+        ]);
     }
 
     public function test_non_admin_can_not_verify_payments(): void

@@ -62,6 +62,10 @@ class PaymentController extends Controller
         try {
             if ($request->hasFile('proof')) {
                 $proofPath = Storage::disk('public')->putFile('payment-proofs', $request->file('proof'));
+
+                if ($proofPath === false) {
+                    return back()->with('error', 'Bukti pembayaran gagal disimpan. Silakan coba lagi.');
+                }
             }
 
             DB::transaction(function () use ($request, $order, $proofPath): void {

@@ -1,4 +1,4 @@
-# iSecond - Marketplace iPhone Bekas
+# DigiCell - Marketplace iPhone Bekas
 
 Aplikasi web untuk jual beli iPhone bekas. Dibuat menggunakan Laravel 13, MySQL, Tailwind CSS, Alpine.js, dan Vite sebagai proyek UAS Pemrograman Web Kelompok 9.
 
@@ -35,7 +35,7 @@ Semua akun menggunakan password `password`.
 
 ## Dokumentasi Database
 
-Semua dokumen database dikumpulkan di folder [`docs/database/`](docs/database/).
+Semua dokumen database dikumpulkan di folder [`docs/database/`](docs/database/), dan ringkasan tabel/relasi juga tersedia di [struktur database](database/README.md).
 
 - [ERD (Entity Relationship Diagram)](docs/database/ERD.md)
 - [TRD (Tabel Relasi Database dan Kamus Data)](docs/database/TRD.md)
@@ -44,13 +44,15 @@ Semua dokumen database dikumpulkan di folder [`docs/database/`](docs/database/).
 
 ## Instalasi
 
-Pastikan PHP >= 8.3, Composer, Node.js, dan MySQL sudah terpasang.
+Pastikan PHP >= 8.3 (dengan ekstensi `pdo_mysql`, `pdo_sqlite`, `gd`, `mbstring`, `fileinfo`, `openssl`), Composer, Node.js, dan MySQL sudah terpasang.
 
 ```bash
 composer install
 cp .env.example .env
 php artisan key:generate
 ```
+
+Di PowerShell, gunakan `Copy-Item .env.example .env` untuk menyalin file konfigurasi.
 
 Buat database `iphonestore_kelompok9` di MySQL, sesuaikan konfigurasi database pada `.env`, lalu jalankan:
 
@@ -62,10 +64,12 @@ npm run build
 php artisan serve
 ```
 
-Aplikasi dapat dibuka di `http://127.0.0.1:8000`.
+Aplikasi dapat dibuka di `http://127.0.0.1:8000` (atau `http://localhost:8000` sesuai `APP_URL`). Perintah `storage:link` diperlukan agar file unggahan seperti foto produk bisa ditampilkan.
 
 ## Testing
 
 ```bash
 php artisan test
 ```
+
+`phpunit.xml` mengatur database tes ke SQLite di memori (`:memory:`). Feature tests membuat datanya sendiri lewat factory, sehingga seeder demo tidak diperlukan.
