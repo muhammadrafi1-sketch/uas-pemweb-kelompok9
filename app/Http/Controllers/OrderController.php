@@ -228,7 +228,7 @@ class OrderController extends Controller
     {
         $user = request()->user();
 
-        if ($user->isAdmin()) {
+        if ($user->isAdmin() || $user->isModerator()) {
             return;
         }
 

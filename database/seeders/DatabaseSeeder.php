@@ -22,12 +22,12 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         DB::transaction(function (): void {
-            $superadmin = $this->createUser('Super Admin', 'superadmin', 'superadmin@digicell.test', User::ROLE_SUPERADMIN);
-            $admin = $this->createUser('Admin DigiCell', 'admin', 'admin@digicell.test', User::ROLE_ADMIN);
-            $adminTwo = $this->createUser('Admin Gudang', 'admin2', 'admin2@digicell.test', User::ROLE_ADMIN);
-            $buyer = $this->createUser('Budi Santoso', 'buyer', 'buyer@digicell.test', User::ROLE_BUYER);
+            $superadmin = $this->createUser('Super Admin', 'superadmin', 'superadmin@icell.com', User::ROLE_SUPERADMIN);
+            $admin = $this->createUser('Admin iCell', 'admin', 'admin@icell.com', User::ROLE_ADMIN);
+            $this->createUser('Moderator iCell', 'moderator', 'moderator@icell.com', User::ROLE_MODERATOR);
+            $buyer = $this->createUser('Budi Santoso', 'buyer', 'buyer@icell.com', User::ROLE_BUYER);
 
-            $admins = collect([$superadmin, $admin, $adminTwo]);
+            $admins = collect([$superadmin, $admin]);
             $buyers = collect([$buyer])
                 ->concat(User::factory()->count(14)->buyer()->create());
             $categories = $this->createCategories();
@@ -176,7 +176,8 @@ class DatabaseSeeder extends Seeder
         );
 
         foreach ($statuses as $index => $status) {
-            $product = $products[$index];            $buyer = $buyers[$index % $buyers->count()];
+            $product = $products[$index];
+            $buyer = $buyers[$index % $buyers->count()];
             $orderedAt = now()->subDays(75 - $index * 3);
             $shippingCost = $index % 3 === 0 ? 0 : 20000;
             $totalPrice = (float) $product->price + $shippingCost;

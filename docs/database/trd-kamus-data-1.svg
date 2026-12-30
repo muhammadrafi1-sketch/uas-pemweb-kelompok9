@@ -65,7 +65,7 @@
 <text x="525.0" y="374.0" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="600" fill="#475569">Tidak</text>
 <text x="572" y="374.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#475569">-</text>
 <text x="902" y="374.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.3" font-weight="400" fill="#334155">buyer</text>
-<text x="1052" y="374.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#334155">Role: superadmin, admin, buyer</text>
+<text x="1052" y="374.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#334155">Role: superadmin, admin, moderator, buyer</text>
 <rect x="71" y="388" width="1858" height="30" rx="0" fill="#f8fafc" stroke="none" stroke-width="1"/>
 <line x1="71" y1="418" x2="1929" y2="418" stroke="#eef2f7" stroke-width="1"/>
 <text x="82" y="404.0" text-anchor="start" dominant-baseline="middle" font-family="Consolas, 'Courier New', monospace" font-size="11.6" font-weight="600" fill="#0f172a">phone</text>
@@ -424,6 +424,6 @@
 <text x="572" y="1934.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#475569">-</text>
 <text x="902" y="1934.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-weight="400" fill="#334155">NULL</text>
 <text x="1052" y="1934.0" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#334155">Waktu diperbarui</text>
-<text x="70" y="1988" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#64748b">Kamus data tabel utama iSecond.</text>
+<text x="70" y="1988" text-anchor="start" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#64748b">Kamus data tabel utama iCell.</text>
 <text x="1930" y="1988" text-anchor="end" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#64748b">Halaman 2 dari 3</text>
 </svg>

@@ -52,7 +52,7 @@
                     </thead>
                     <tbody class="divide-y divide-line">
                         @forelse ($payments as $payment)
-                            <tr x-data="{ verifyOpen: false, rejectOpen: false }" class="transition hover:bg-surface-alt/60">
+                            <tr x-data="{ verifyOpen: false, rejectOpen: false, deleteOpen: false }" class="transition hover:bg-surface-alt/60">
                                 <td class="td">
                                     <a href="{{ route('orders.show', $payment->order) }}" class="link text-[13px]">{{ $payment->order->order_number }}</a>
                                     <p class="mt-1 text-xs text-ink-faint">{{ $payment->order->product->name }}</p>
@@ -109,6 +109,26 @@
                                         </div>
                                     @else
                                         <span class="text-xs text-ink-faint">{{ $payment->verifier?->name ?? '-' }}</span>
+                                        @can('delete-payments')
+                                            @if ($payment->status === \App\Models\Payment::STATUS_REJECTED)
+                                                <button type="button" @click="deleteOpen = true" class="ml-3.5 text-[13px] font-semibold text-danger hover:underline">Hapus</button>
+
+                                                <div x-show="deleteOpen" x-cloak class="dialog-overlay" @keydown.escape.window="deleteOpen = false">
+                                                    <div @click.outside="deleteOpen = false" class="dialog-panel">
+                                                        <h2 class="text-lg font-bold text-ink">Hapus pembayaran?</h2>
+                                                        <p class="mt-2 text-sm leading-6 text-ink-soft">Catatan pembayaran yang ditolak untuk pesanan {{ $payment->order->order_number }} akan dihapus permanen.</p>
+                                                        <div class="mt-6 flex justify-end gap-3">
+                                                            <button type="button" @click="deleteOpen = false" class="btn-secondary btn-sm">Batal</button>
+                                                            <form method="POST" action="{{ route('payments.destroy', $payment) }}">
+                                                                @csrf
+                                                                @method('delete')
+                                                                <button type="submit" class="btn-danger btn-sm">Hapus</button>
+                                                            </form>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            @endif
+                                        @endcan
                                     @endif
                                 </td>
                             </tr>

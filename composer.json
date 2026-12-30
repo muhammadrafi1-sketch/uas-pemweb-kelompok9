@@ -1,9 +1,9 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "kelompok9/isecond",
+    "name": "kelompok9/icell",
     "type": "project",
     "description": "Aplikasi marketplace jual beli iPhone bekas.",
-    "keywords": ["laravel", "marketplace", "iphone", "isecond"],
+    "keywords": ["laravel", "marketplace", "iphone", "icell"],
     "license": "MIT",
     "require": {
         "php": "^8.3",

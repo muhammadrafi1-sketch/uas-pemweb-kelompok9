@@ -29,6 +29,12 @@
                 @if ($currentUser->isAdmin())
                     <a href="{{ route('payments.index') }}" class="btn-secondary">Verifikasi Pembayaran</a>
                 @endif
+                @if ($currentUser->isModerator())
+                    <a href="{{ route('reviews.index') }}" class="btn-primary">Moderasi Ulasan</a>
+                @endif
+                @if ($currentUser->isSuperadmin())
+                    <a href="{{ route('users.index') }}" class="btn-secondary">Kelola Pengguna</a>
+                @endif
             </div>
         </div>
 
@@ -90,7 +96,7 @@
             <section>
                 <div class="mb-4 flex items-baseline justify-between gap-4">
                     <h2 class="text-lg font-bold text-ink">Ulasan Terbaru</h2>
-                    @if ($currentUser->isAdmin())
+                    @if ($currentUser->canModerateReviews())
                         <a href="{{ route('reviews.index') }}" class="link-quiet text-[13px]">Kelola &rarr;</a>
                     @endif
                 </div>

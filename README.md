@@ -1,41 +1,50 @@
-# DigiCell - Marketplace iPhone Bekas
+# iCell - Marketplace iPhone Bekas
 
-Aplikasi web untuk jual beli iPhone bekas. Dibuat menggunakan Laravel 13, MySQL, Tailwind CSS, Alpine.js, dan Vite sebagai proyek UAS Pemrograman Web Kelompok 9.
+iCell adalah aplikasi web jual beli iPhone bekas untuk tugas UAS Pemrograman Web Kelompok 9. Aplikasi dibangun dengan Laravel 13, MySQL, Blade, Tailwind CSS, Alpine.js, dan Vite.
 
 ## Fitur
 
-- Landing page dengan ringkasan katalog dan navigasi utama
-- Katalog produk dengan pencarian, filter kategori/kondisi, dan pagination
-- Pencarian global (produk, pesanan, pengguna)
-- Manajemen produk, kategori, pengguna, pembayaran, dan ulasan
-- Alur transaksi: pengajuan pesanan, upload bukti pembayaran, verifikasi admin, pembatalan, dan riwayat status
-- Riwayat transaksi dengan filter tanggal dan status
-- Ulasan produk dari pembeli
-- QR Code pada halaman detail transaksi
-- Dark mode dan tampilan responsif
-- Upload foto produk dan foto profil
+- Login dan registrasi pengguna dengan validasi username dan email unik.
+- Landing page yang menampilkan ringkasan katalog dan navigasi utama.
+- Katalog produk dengan pencarian, filter kategori/kondisi, dan pagination.
+- Pencarian global untuk produk dan pesanan.
+- CRUD pengguna, kategori, produk, pembayaran, dan ulasan.
+- Alur transaksi: pengajuan pesanan, upload bukti pembayaran, verifikasi admin, pembatalan, dan riwayat status.
+- Riwayat transaksi dengan filter tanggal dan status.
+- Ulasan pembeli untuk pesanan yang sudah selesai.
+- Modal konfirmasi untuk aksi penting.
+- Tampilan responsif dan dark mode.
 
 ## Role Pengguna
 
 | Role | Hak akses |
 | --- | --- |
-| Superadmin | Kelola pengguna, produk, kategori, pembayaran, pesanan, ulasan |
-| Admin | Kelola produk, kategori, pembayaran, pesanan, ulasan |
-| Pembeli | Lihat katalog, membuat pesanan, upload bukti bayar, beri ulasan |
+| Superadmin | Semua akses admin, kelola pengguna dan kategori, serta hapus permanen produk, ulasan, dan pembayaran yang ditolak |
+| Admin | Kelola produk, proses pesanan, verifikasi pembayaran, dan moderasi ulasan |
+| Moderator | Moderasi ulasan dan melihat data pesanan tanpa mengubah status |
+| Pembeli | Lihat katalog, membuat pesanan, upload bukti pembayaran, dan memberi ulasan |
+
+## Fitur Tambahan
+
+1. **QR Code** - halaman detail pesanan menampilkan QR transaksi menggunakan package `simplesoftwareio/simple-qrcode` (`resources/views/orders/show.blade.php`).
+2. **Dark Mode** - menggunakan class `dark:` Tailwind CSS dan menyimpan pilihan tema di `localStorage` (`resources/views/components/theme-toggle.blade.php`, `resources/views/layouts/app.blade.php`).
+3. **File Upload dengan Storage Facade** - foto profil, gambar produk, dan bukti pembayaran disimpan melalui `Storage::disk('public')->putFile(...)` (`ProfileController`, `ProductController`, `PaymentController`).
+4. **Form Request Validation** - validasi registrasi, login, produk, pesanan, pembayaran, ulasan, dan profil dipisahkan ke class Form Request di `app/Http/Requests/`.
 
 ## Akun Demo
 
 Semua akun menggunakan password `password`.
 
-| Role | Username |
-| --- | --- |
-| Superadmin | `superadmin` |
-| Admin | `admin`, `admin2` |
-| Pembeli | `buyer` |
+| Role | Username | Email |
+| --- | --- | --- |
+| Superadmin | `superadmin` | `superadmin@icell.com` |
+| Admin | `admin` | `admin@icell.com` |
+| Moderator | `moderator` | `moderator@icell.com` |
+| Pembeli | `buyer` | `buyer@icell.com` |
 
 ## Dokumentasi Database
 
-Semua dokumen database dikumpulkan di folder [`docs/database/`](docs/database/), dan ringkasan tabel/relasi juga tersedia di [struktur database](database/README.md).
+Dokumen database tersedia di folder [`docs/database/`](docs/database/), sedangkan ringkasan tabel dan relasi ada di [struktur database](database/README.md).
 
 - [ERD (Entity Relationship Diagram)](docs/database/ERD.md)
 - [TRD (Tabel Relasi Database dan Kamus Data)](docs/database/TRD.md)
@@ -72,4 +81,4 @@ Aplikasi dapat dibuka di `http://127.0.0.1:8000` (atau `http://localhost:8000` s
 php artisan test
 ```
 
-`phpunit.xml` mengatur database tes ke SQLite di memori (`:memory:`). Feature tests membuat datanya sendiri lewat factory, sehingga seeder demo tidak diperlukan.
+`phpunit.xml` mengatur database tes ke SQLite di memori (`:memory:`). Feature test membuat datanya sendiri melalui factory, sehingga seeder demo tidak diperlukan.

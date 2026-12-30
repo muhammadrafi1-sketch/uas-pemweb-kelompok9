@@ -69,7 +69,7 @@
             <aside class="lg:col-span-3">
                 <div class="lg:sticky lg:top-24">
                     <div class="rounded-xl border border-line bg-surface p-5">
-                        <p class="eyebrow">Kenapa DigiCell</p>
+                        <p class="eyebrow">Kenapa iCell</p>
                         <h2 class="mt-2 text-[15px] font-semibold leading-snug tracking-tight text-ink">
                             Informasi unit ditulis apa adanya
                         </h2>

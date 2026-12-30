@@ -88,7 +88,7 @@ class ReviewController extends Controller
 
     public function destroy(Review $review): RedirectResponse
     {
-        Gate::authorize('manage-reviews');
+        Gate::authorize('delete-reviews');
 
         try {
             $review->delete();

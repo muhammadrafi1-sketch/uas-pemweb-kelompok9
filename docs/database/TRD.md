@@ -1,6 +1,6 @@
-# TRD (Tabel Relasi Database) - iSecond
+# TRD (Tabel Relasi Database) - iCell
 
-Dokumen ini berisi daftar relasi antar tabel dan kamus data database `iphonestore_kelompok9` (MySQL) yang digunakan aplikasi iSecond.
+Dokumen ini berisi daftar relasi antar tabel dan kamus data database `iphonestore_kelompok9` (MySQL) yang digunakan aplikasi iCell.
 
 ## Versi Gambar (PNG)
 
@@ -59,7 +59,7 @@ TRD tersedia dalam bentuk gambar agar mudah dimasukkan ke laporan:
 | `email` | VARCHAR(191) | Tidak | UNIQUE | - | Email pengguna |
 | `email_verified_at` | TIMESTAMP | Ya | - | NULL | Waktu verifikasi email |
 | `password` | VARCHAR(255) | Tidak | - | - | Password ter-hash |
-| `role` | VARCHAR(255) | Tidak | - | `buyer` | Role: `superadmin`, `admin`, `buyer` |
+| `role` | VARCHAR(255) | Tidak | - | `buyer` | Role: `superadmin`, `admin`, `moderator`, `buyer` |
 | `phone` | VARCHAR(20) | Ya | - | NULL | Nomor telepon |
 | `address` | TEXT | Ya | - | NULL | Alamat |
 | `photo_path` | VARCHAR(255) | Ya | - | NULL | Path foto profil |
@@ -167,7 +167,7 @@ TRD tersedia dalam bentuk gambar agar mudah dimasukkan ke laporan:
 
 | Tabel | Kolom | Nilai yang Diizinkan |
 | --- | --- | --- |
-| `users` | `role` | `superadmin`, `admin`, `buyer` |
+| `users` | `role` | `superadmin`, `admin`, `moderator`, `buyer` |
 | `products` | `condition_grade` | `like_new`, `good`, `fair` |
 | `products` | `status` | `available`, `reserved`, `sold`, `archived` |
 | `orders` | `status` | `pending_payment`, `waiting_verification`, `paid`, `processing`, `shipped`, `completed`, `cancelled` |

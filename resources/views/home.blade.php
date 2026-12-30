@@ -1,19 +1,23 @@
 <x-app-layout title="iPhone Bekas Berkualitas">
     @php($heroProduct = $featuredProducts->first())
 
-    <section class="border-b border-line">
-        <div class="container-page">
-            <div class="grid items-center gap-10 py-10 lg:grid-cols-12 lg:gap-14 lg:py-16">
-                <div class="lg:col-span-6">
-                    <p class="text-[11.5px] font-medium uppercase tracking-[0.16em] text-ink-faint">
-                        Toko iPhone bekas
-                    </p>
+    <section class="relative overflow-hidden border-b border-line/70">
+        <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+            <div class="absolute inset-0 bg-gradient-to-br from-accent-soft via-paper to-surface-alt"></div>
+            <div class="absolute -left-28 -top-28 h-[26rem] w-[26rem] rounded-full bg-accent/10 blur-3xl"></div>
+            <div class="absolute -bottom-40 -right-24 h-[30rem] w-[30rem] rounded-full bg-ink/[0.06] blur-3xl"></div>
+        </div>
 
-                    <h1 class="mt-4 text-[34px] font-semibold leading-[1.1] tracking-tightest text-ink sm:text-[44px]">
+        <div class="container-page py-6 sm:py-8 lg:py-10">
+            <div class="grid overflow-hidden rounded-3xl border border-line bg-surface shadow-float lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+                <div class="flex flex-col justify-center px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12">
+                    <p class="eyebrow">Toko iPhone bekas</p>
+
+                    <h1 class="mt-3 text-[32px] font-semibold leading-[1.08] tracking-tightest text-ink sm:text-[42px]">
                         iPhone bekas siap pakai, kondisi apa adanya.
                     </h1>
 
-                    <p class="mt-4 max-w-md text-[14.5px] leading-7 text-ink-soft">
+                    <p class="mt-4 max-w-md text-[14px] leading-7 text-ink-soft">
                         Setiap unit dicek fungsi dan baterainya sebelum dijual. Pilih model yang cocok, ajukan pesanan, lalu pantau verifikasi pembayaran sampai unit diterima.
                     </p>
 
@@ -26,7 +30,7 @@
                         <button type="submit" class="btn-primary shrink-0 rounded-full px-5">Cari</button>
                     </form>
 
-                    <dl class="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-line pt-6">
+                    <dl class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-line pt-6">
                         <div>
                             <dd class="text-[19px] font-semibold tracking-tight text-ink">{{ $stats['products'] }}</dd>
                             <dt class="mt-0.5 text-[11.5px] text-ink-faint">Unit tersedia</dt>
@@ -44,32 +48,42 @@
                     </dl>
                 </div>
 
-                <div class="lg:col-span-6">
-                    @if ($heroProduct)
-                        <div class="overflow-hidden rounded-2xl border border-line tile-image">
-                            <div class="aspect-[4/3] w-full p-7 sm:p-10">
-                                <x-product-visual :product="$heroProduct" />
-                            </div>
+                <aside class="relative flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#e8f2ff] via-[#f5f9ff] to-white p-5 sm:p-6 lg:p-6 xl:p-7">
+                    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+                        <div class="absolute -right-20 -top-24 h-72 w-72 rounded-full bg-[#0071e3]/10 blur-3xl"></div>
+                        <div class="absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-[#f5a623]/10 blur-3xl"></div>
+                    </div>
 
-                            <div class="flex items-center justify-between gap-4 border-t border-line bg-surface px-5 py-4">
-                                <div class="min-w-0">
-                                    <p class="truncate text-[13.5px] font-medium text-ink">{{ $heroProduct->name }}</p>
-                                    <p class="mt-0.5 truncate text-[11.5px] text-ink-faint">
-                                        {{ $heroProduct->color }} &middot; Baterai {{ $heroProduct->battery_health }}% &middot; {{ $heroProduct->conditionLabel() }}
-                                    </p>
-                                </div>
-                                <div class="shrink-0 text-right">
-                                    <p class="text-[15px] font-semibold tracking-tight text-ink">Rp {{ number_format((float) $heroProduct->price, 0, ',', '.') }}</p>
-                                    <a href="{{ route('products.show', $heroProduct) }}" class="mt-0.5 inline-block text-[11.5px] font-medium text-accent hover:underline">Lihat unit</a>
-                                </div>
+                    <div class="relative flex items-center justify-between">
+                        <span class="inline-flex items-center gap-2 rounded-full border border-slate-900/10 bg-white/70 px-3 py-1.5 text-[10.5px] font-medium uppercase tracking-[0.14em] text-slate-600 backdrop-blur">
+                            <span class="h-1.5 w-1.5 rounded-full bg-[#0071e3]"></span>
+                            Koleksi iPhone bekas
+                        </span>
+                    </div>
+
+                    <div class="relative flex flex-1 items-center justify-center py-3">
+                        <img src="{{ asset('images/auth-hero.png') }}" alt="Ilustrasi iPhone bekas iCell" class="w-full max-w-[520px] select-none mix-blend-multiply" draggable="false">
+                    </div>
+
+                    @if ($heroProduct)
+                        <a href="{{ route('products.show', $heroProduct) }}" class="group relative flex items-center justify-between gap-4 rounded-2xl border border-slate-900/10 bg-white/80 px-4 py-3 shadow-card backdrop-blur transition hover:border-slate-900/20">
+                            <div class="min-w-0">
+                                <p class="truncate text-[13px] font-semibold text-slate-900">{{ $heroProduct->name }}</p>
+                                <p class="mt-0.5 truncate text-[11px] text-slate-500">
+                                    {{ $heroProduct->color }} &middot; Baterai {{ $heroProduct->battery_health }}% &middot; {{ $heroProduct->conditionLabel() }}
+                                </p>
                             </div>
-                        </div>
+                            <div class="shrink-0 text-right">
+                                <p class="text-[14px] font-semibold tracking-tight text-slate-900">Rp {{ number_format((float) $heroProduct->price, 0, ',', '.') }}</p>
+                                <span class="mt-0.5 inline-block text-[11px] font-medium text-accent group-hover:underline">Lihat unit &rarr;</span>
+                            </div>
+                        </a>
                     @else
-                        <div class="flex aspect-[4/3] items-center justify-center rounded-2xl border border-dashed border-line-strong bg-surface-alt text-[13px] text-ink-faint">
+                        <p class="relative rounded-2xl border border-slate-900/10 bg-white/80 px-4 py-3 text-[12px] text-slate-500">
                             Katalog sedang disiapkan.
-                        </div>
+                        </p>
                     @endif
-                </div>
+                </aside>
             </div>
         </div>
     </section>
@@ -80,9 +94,9 @@
             <a href="{{ route('products.index') }}" class="link-quiet shrink-0">Semua unit &rarr;</a>
         </div>
 
-        <div class="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
             @foreach ($categories as $category)
-                <a href="{{ route('products.index', ['category' => $category->id]) }}" class="group flex items-baseline justify-between gap-3 rounded-lg border border-line px-4 py-3 transition-colors hover:border-ink/20 hover:bg-surface-alt">
+                <a href="{{ route('products.index', ['category' => $category->id]) }}" class="group flex items-baseline justify-between gap-3 rounded-xl border border-line bg-surface px-4 py-3 transition hover:border-ink/20 hover:shadow-card">
                     <span class="text-[13.5px] font-medium text-ink">{{ $category->name }}</span>
                     <span class="shrink-0 text-[11.5px] text-ink-faint">{{ $category->products_count > 0 ? $category->products_count.' unit' : 'Habis' }}</span>
                 </a>
@@ -116,20 +130,20 @@
     </section>
 
     <section class="container-page py-10 sm:py-14">
-        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
-            <div class="lg:border-r lg:border-line lg:pr-6">
+        <div class="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="rounded-xl border border-line bg-surface p-5">
                 <h3 class="text-[13.5px] font-semibold text-ink">Kondisi terukur</h3>
                 <p class="mt-2 text-[12.5px] leading-6 text-ink-soft">Grade unit dan kesehatan baterai dicantumkan di setiap produk.</p>
             </div>
-            <div class="lg:border-r lg:border-line lg:px-6">
+            <div class="rounded-xl border border-line bg-surface p-5">
                 <h3 class="text-[13.5px] font-semibold text-ink">Fungsi dicek</h3>
                 <p class="mt-2 text-[12.5px] leading-6 text-ink-soft">Kamera, speaker, tombol, dan sinyal diperiksa sebelum dikirim.</p>
             </div>
-            <div class="lg:border-r lg:border-line lg:px-6">
+            <div class="rounded-xl border border-line bg-surface p-5">
                 <h3 class="text-[13.5px] font-semibold text-ink">Bayar aman</h3>
                 <p class="mt-2 text-[12.5px] leading-6 text-ink-soft">Transfer bank, e-wallet, atau COD. Pembayaran diverifikasi admin.</p>
             </div>
-            <div class="lg:pl-6">
+            <div class="rounded-xl border border-line bg-surface p-5">
                 <h3 class="text-[13.5px] font-semibold text-ink">Pesanan terlacak</h3>
                 <p class="mt-2 text-[12.5px] leading-6 text-ink-soft">Setiap perubahan status tercatat pada riwayat pesanan.</p>
             </div>
@@ -167,21 +181,27 @@
     @endif
 
     <section class="container-page py-10 sm:py-14">
-        <div class="rounded-2xl bg-ink px-6 py-10 text-paper sm:px-10 sm:py-12">
-            <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+        <div class="relative overflow-hidden rounded-3xl border border-line bg-gradient-to-br from-[#e8f2ff] via-[#f5f9ff] to-white px-6 py-10 sm:px-10 sm:py-12">
+            <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+                <div class="absolute -right-20 -top-24 h-72 w-72 rounded-full bg-[#0071e3]/10 blur-3xl"></div>
+                <div class="absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-[#f5a623]/10 blur-3xl"></div>
+            </div>
+
+            <div class="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
                 <div class="max-w-xl">
-                    <h2 class="text-[24px] font-semibold leading-tight tracking-tight text-paper sm:text-[28px]">
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">Bandingkan unit</p>
+                    <h2 class="mt-2 text-[24px] font-semibold leading-tight tracking-tight text-slate-900 sm:text-[28px]">
                         Belum yakin pilih model yang mana?
                     </h2>
-                    <p class="mt-2.5 text-[13.5px] leading-6 text-paper/70">
+                    <p class="mt-2.5 text-[13.5px] leading-6 text-slate-600">
                         Bandingkan seluruh unit yang tersedia, lengkap dengan kapasitas, warna, dan kondisi baterainya.
                     </p>
                 </div>
 
                 <div class="flex flex-wrap gap-2.5">
-                    <a href="{{ route('products.index') }}" class="btn bg-paper text-ink hover:bg-paper/90">Lihat semua unit</a>
+                    <a href="{{ route('products.index') }}" class="btn-primary">Lihat semua unit</a>
                     @guest
-                        <a href="{{ route('register') }}" class="btn border border-paper/25 text-paper hover:bg-paper/10">Daftar pembeli</a>
+                        <a href="{{ route('register') }}" class="btn-secondary">Daftar pembeli</a>
                     @endguest
                 </div>
             </div>

@@ -2,7 +2,7 @@
     <div class="container-page py-8 sm:py-10">
         <div>
             <h1 class="page-title">Moderasi Ulasan</h1>
-            <p class="mt-2 max-w-xl text-sm leading-6 text-ink-soft">Sembunyikan atau hapus ulasan yang tidak sesuai.</p>
+            <p class="mt-2 max-w-xl text-sm leading-6 text-ink-soft">Sembunyikan ulasan yang tidak sesuai. Penghapusan permanen hanya dapat dilakukan superadmin.</p>
         </div>
 
         <form method="GET" action="{{ route('reviews.index') }}" class="card mt-6 flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
@@ -56,22 +56,24 @@
                                         @method('patch')
                                         <button type="submit" class="link text-[13px]">{{ $review->is_visible ? 'Sembunyikan' : 'Tampilkan' }}</button>
                                     </form>
-                                    <button type="button" @click="deleteOpen = true" class="ml-3.5 text-[13px] font-semibold text-danger hover:underline">Hapus</button>
+                                    @can('delete-reviews')
+                                        <button type="button" @click="deleteOpen = true" class="ml-3.5 text-[13px] font-semibold text-danger hover:underline">Hapus</button>
 
-                                    <div x-show="deleteOpen" x-cloak class="dialog-overlay" @keydown.escape.window="deleteOpen = false">
-                                        <div @click.outside="deleteOpen = false" class="dialog-panel">
-                                            <h2 class="text-lg font-bold text-ink">Hapus ulasan?</h2>
-                                            <p class="mt-2 text-sm leading-6 text-ink-soft">Ulasan dari {{ $review->reviewer->name }} akan dihapus permanen.</p>
-                                            <div class="mt-6 flex justify-end gap-3">
-                                                <button type="button" @click="deleteOpen = false" class="btn-secondary btn-sm">Batal</button>
-                                                <form method="POST" action="{{ route('reviews.destroy', $review) }}">
-                                                    @csrf
-                                                    @method('delete')
-                                                    <button type="submit" class="btn-danger btn-sm">Hapus</button>
-                                                </form>
+                                        <div x-show="deleteOpen" x-cloak class="dialog-overlay" @keydown.escape.window="deleteOpen = false">
+                                            <div @click.outside="deleteOpen = false" class="dialog-panel">
+                                                <h2 class="text-lg font-bold text-ink">Hapus ulasan?</h2>
+                                                <p class="mt-2 text-sm leading-6 text-ink-soft">Ulasan dari {{ $review->reviewer->name }} akan dihapus permanen.</p>
+                                                <div class="mt-6 flex justify-end gap-3">
+                                                    <button type="button" @click="deleteOpen = false" class="btn-secondary btn-sm">Batal</button>
+                                                    <form method="POST" action="{{ route('reviews.destroy', $review) }}">
+                                                        @csrf
+                                                        @method('delete')
+                                                        <button type="submit" class="btn-danger btn-sm">Hapus</button>
+                                                    </form>
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
+                                    @endcan
                                 </td>
                             </tr>
                         @empty

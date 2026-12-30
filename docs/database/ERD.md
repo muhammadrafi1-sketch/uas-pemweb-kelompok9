@@ -1,6 +1,6 @@
-# ERD (Entity Relationship Diagram) - iSecond
+# ERD (Entity Relationship Diagram) - iCell
 
-![ERD iSecond](erd.png)
+![ERD iCell](erd.png)
 
 File gambar: [`erd.png`](erd.png) (siap dimasukkan ke laporan) dan [`erd.svg`](erd.svg) (vektor).
 
@@ -8,7 +8,7 @@ File gambar: [`erd.png`](erd.png) (siap dimasukkan ke laporan) dan [`erd.svg`](e
 
 | Tabel | Fungsi |
 | --- | --- |
-| `users` | Menyimpan akun pengguna dengan role `superadmin`, `admin`, dan `buyer` (pembeli). |
+| `users` | Menyimpan akun pengguna dengan role `superadmin`, `admin`, `moderator`, dan `buyer` (pembeli). |
 | `categories` | Kategori produk iPhone bekas. |
 | `products` | Data produk yang dikelola admin/superadmin. |
 | `orders` | Transaksi pemesanan produk oleh pembeli. |

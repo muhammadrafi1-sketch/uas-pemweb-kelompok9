@@ -78,22 +78,24 @@
                                 <td class="td whitespace-nowrap text-right">
                                     <a href="{{ route('products.show', $product) }}" class="text-[13px] font-medium text-ink-soft transition hover:text-ink">Lihat</a>
                                     <a href="{{ route('products.edit', $product) }}" class="link ml-3.5 text-[13px]">Edit</a>
-                                    <button type="button" @click="deleteOpen = true" class="ml-3.5 text-[13px] font-semibold text-danger hover:underline">Hapus</button>
+                                    @can('delete-products')
+                                        <button type="button" @click="deleteOpen = true" class="ml-3.5 text-[13px] font-semibold text-danger hover:underline">Hapus</button>
 
-                                    <div x-show="deleteOpen" x-cloak class="dialog-overlay" @keydown.escape.window="deleteOpen = false">
-                                        <div @click.outside="deleteOpen = false" class="dialog-panel">
-                                            <h2 class="text-lg font-bold text-ink">Hapus produk?</h2>
-                                            <p class="mt-2 text-sm leading-6 text-ink-soft">Produk "{{ $product->name }}" akan dihapus permanen jika belum memiliki pesanan.</p>
-                                            <div class="mt-6 flex justify-end gap-3">
-                                                <button type="button" @click="deleteOpen = false" class="btn-secondary btn-sm">Batal</button>
-                                                <form method="POST" action="{{ route('products.destroy', $product) }}">
-                                                    @csrf
-                                                    @method('delete')
-                                                    <button type="submit" class="btn-danger btn-sm">Hapus</button>
-                                                </form>
+                                        <div x-show="deleteOpen" x-cloak class="dialog-overlay" @keydown.escape.window="deleteOpen = false">
+                                            <div @click.outside="deleteOpen = false" class="dialog-panel">
+                                                <h2 class="text-lg font-bold text-ink">Hapus produk?</h2>
+                                                <p class="mt-2 text-sm leading-6 text-ink-soft">Produk "{{ $product->name }}" akan dihapus permanen jika belum memiliki pesanan.</p>
+                                                <div class="mt-6 flex justify-end gap-3">
+                                                    <button type="button" @click="deleteOpen = false" class="btn-secondary btn-sm">Batal</button>
+                                                    <form method="POST" action="{{ route('products.destroy', $product) }}">
+                                                        @csrf
+                                                        @method('delete')
+                                                        <button type="submit" class="btn-danger btn-sm">Hapus</button>
+                                                    </form>
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
+                                    @endcan
                                 </td>
                             </tr>
                         @empty

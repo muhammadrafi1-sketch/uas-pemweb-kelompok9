@@ -5,16 +5,24 @@
         'products.manage', 'products.create', 'products.edit',
         'categories.*', 'payments.*', 'reviews.*', 'users.*'
     );
-    $canManage = $user && ($user->canManageProducts() || $user->isAdmin() || $user->isSuperadmin());
+    $canManage = $user && ($user->canManageProducts() || $user->canModerateReviews() || $user->isSuperadmin());
     $initial = $user ? strtoupper(substr($user->name, 0, 1)) : '';
 @endphp
 
 <header x-data="{ open: false }" class="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur-md">
     <nav class="container-page" aria-label="Navigasi utama">
         <div class="flex h-16 items-center gap-6">
-            <a href="{{ route('home') }}" class="flex shrink-0 items-baseline gap-2" aria-label="DigiCell - Beranda">
-                <span class="text-[17px] font-semibold tracking-tight text-ink">DigiCell</span>
-                <span class="hidden text-[10.5px] font-medium uppercase tracking-[0.14em] text-ink-faint sm:block">iPhone Store</span>
+            <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-2.5" aria-label="iCell - Beranda">
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-ink text-paper shadow-card">
+                    <svg class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                        <rect x="7" y="2.75" width="10" height="18.5" rx="2.5" />
+                        <path stroke-linecap="round" d="M10.5 5.5h3M11 18.25h2" />
+                    </svg>
+                </span>
+                <span class="flex flex-col leading-none">
+                    <span class="text-[15px] font-semibold tracking-tight text-ink">iCell</span>
+                    <span class="mt-1 hidden text-[9.5px] font-medium uppercase tracking-[0.18em] text-ink-faint sm:block">iPhone Store</span>
+                </span>
             </a>
 
             <div class="hidden items-center gap-5 lg:flex">
@@ -35,16 +43,18 @@
                             </button>
 
                             <div x-show="manage" x-cloak x-transition.opacity.duration.150ms class="absolute left-0 top-full z-50 mt-3 w-56 rounded-xl border border-line bg-surface p-1.5 shadow-float">
-                                <p class="px-2.5 pb-1 pt-2 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-ink-faint">Panel admin</p>
+                                <p class="px-2.5 pb-1 pt-2 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-ink-faint">{{ $user->isModerator() ? 'Panel moderator' : 'Panel admin' }}</p>
                                 @if ($user->canManageProducts())
                                     <a href="{{ route('products.manage') }}" class="block rounded-md px-2.5 py-2 text-[13px] font-medium text-ink-soft transition-colors hover:bg-surface-alt hover:text-ink">Kelola Produk</a>
                                 @endif
                                 @if ($user->isAdmin())
-                                    <a href="{{ route('categories.index') }}" class="block rounded-md px-2.5 py-2 text-[13px] font-medium text-ink-soft transition-colors hover:bg-surface-alt hover:text-ink">Kategori</a>
                                     <a href="{{ route('payments.index') }}" class="block rounded-md px-2.5 py-2 text-[13px] font-medium text-ink-soft transition-colors hover:bg-surface-alt hover:text-ink">Pembayaran</a>
+                                @endif
+                                @if ($user->canModerateReviews())
                                     <a href="{{ route('reviews.index') }}" class="block rounded-md px-2.5 py-2 text-[13px] font-medium text-ink-soft transition-colors hover:bg-surface-alt hover:text-ink">Ulasan</a>
                                 @endif
                                 @if ($user->isSuperadmin())
+                                    <a href="{{ route('categories.index') }}" class="block rounded-md px-2.5 py-2 text-[13px] font-medium text-ink-soft transition-colors hover:bg-surface-alt hover:text-ink">Kategori</a>
                                     <a href="{{ route('users.index') }}" class="block rounded-md px-2.5 py-2 text-[13px] font-medium text-ink-soft transition-colors hover:bg-surface-alt hover:text-ink">Pengguna</a>
                                 @endif
                             </div>
@@ -150,17 +160,19 @@
             @auth
                 @if ($canManage)
                     <div class="border-t border-line pt-4">
-                        <p class="px-2.5 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-ink-faint">Panel admin</p>
+                        <p class="px-2.5 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-ink-faint">{{ $user->isModerator() ? 'Panel moderator' : 'Panel admin' }}</p>
                         <div class="mt-2 grid gap-0.5">
                             @if ($user->canManageProducts())
                                 <a href="{{ route('products.manage') }}" class="rounded-md px-2.5 py-2.5 text-[13.5px] font-medium text-ink-soft transition-colors hover:bg-surface-alt hover:text-ink">Kelola Produk</a>
                             @endif
                             @if ($user->isAdmin())
-                                <a href="{{ route('categories.index') }}" class="rounded-md px-2.5 py-2.5 text-[13.5px] font-medium text-ink-soft transition-colors hover:bg-surface-alt hover:text-ink">Kategori</a>
                                 <a href="{{ route('payments.index') }}" class="rounded-md px-2.5 py-2.5 text-[13.5px] font-medium text-ink-soft transition-colors hover:bg-surface-alt hover:text-ink">Pembayaran</a>
+                            @endif
+                            @if ($user->canModerateReviews())
                                 <a href="{{ route('reviews.index') }}" class="rounded-md px-2.5 py-2.5 text-[13.5px] font-medium text-ink-soft transition-colors hover:bg-surface-alt hover:text-ink">Ulasan</a>
                             @endif
                             @if ($user->isSuperadmin())
+                                <a href="{{ route('categories.index') }}" class="rounded-md px-2.5 py-2.5 text-[13.5px] font-medium text-ink-soft transition-colors hover:bg-surface-alt hover:text-ink">Kategori</a>
                                 <a href="{{ route('users.index') }}" class="rounded-md px-2.5 py-2.5 text-[13.5px] font-medium text-ink-soft transition-colors hover:bg-surface-alt hover:text-ink">Pengguna</a>
                             @endif
                         </div>

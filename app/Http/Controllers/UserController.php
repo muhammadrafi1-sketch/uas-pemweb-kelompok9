@@ -41,6 +41,8 @@ class UserController extends Controller
 
     public function update(UpdateUserRequest $request, User $user): RedirectResponse
     {
+        Gate::authorize('manage-users');
+
         if ($user->is($request->user()) && ! $request->boolean('is_active')) {
             return back()->with('error', 'Anda tidak dapat menonaktifkan akun sendiri.');
         }

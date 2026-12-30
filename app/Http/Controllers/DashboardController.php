@@ -17,11 +17,23 @@ class DashboardController extends Controller
         $user = $request->user();
 
         $stats = match (true) {
-            $user->isAdmin() => [
+            $user->isSuperadmin() => [
                 'Pengguna' => User::count(),
                 'Produk Tersedia' => Product::available()->count(),
                 'Total Pesanan' => Order::count(),
+                'Pendapatan' => Payment::where('status', Payment::STATUS_VERIFIED)->sum('amount'),
+            ],
+            $user->isAdmin() => [
+                'Produk Tersedia' => Product::available()->count(),
+                'Total Pesanan' => Order::count(),
                 'Pembayaran Menunggu' => Payment::where('status', Payment::STATUS_PENDING)->count(),
+                'Ulasan Tersembunyi' => Review::where('is_visible', false)->count(),
+            ],
+            $user->isModerator() => [
+                'Total Ulasan' => Review::count(),
+                'Ulasan Tampil' => Review::where('is_visible', true)->count(),
+                'Ulasan Tersembunyi' => Review::where('is_visible', false)->count(),
+                'Pesanan Selesai' => Order::where('status', Order::STATUS_COMPLETED)->count(),
             ],
             default => [
                 'Pesanan Saya' => Order::where('buyer_id', $user->id)->count(),
@@ -42,7 +54,7 @@ class DashboardController extends Controller
 
         $latestReviews = Review::query()
             ->with(['reviewer', 'product', 'seller'])
-            ->when(! $user->isAdmin(), fn ($query) => $query->where('is_visible', true))
+            ->when($user->isBuyer(), fn ($query) => $query->where('is_visible', true))
             ->latest()
             ->take(5)
             ->get();

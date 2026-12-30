@@ -182,7 +182,7 @@ class ProductController extends Controller
 
     public function destroy(Product $product): RedirectResponse
     {
-        Gate::authorize('manage-products');
+        Gate::authorize('delete-products');
 
         try {
             DB::transaction(function () use ($product): void {

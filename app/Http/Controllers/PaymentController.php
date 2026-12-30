@@ -154,4 +154,29 @@ class PaymentController extends Controller
             return back()->with('error', 'Pembayaran gagal diproses.');
         }
     }
+
+    public function destroy(Payment $payment): RedirectResponse
+    {
+        Gate::authorize('delete-payments');
+
+        if ($payment->status !== Payment::STATUS_REJECTED) {
+            return back()->with('error', 'Hanya pembayaran yang ditolak yang dapat dihapus.');
+        }
+
+        $proofPath = $payment->proof_path;
+
+        try {
+            $payment->delete();
+
+            if ($proofPath) {
+                Storage::disk('public')->delete($proofPath);
+            }
+
+            return back()->with('success', 'Pembayaran berhasil dihapus.');
+        } catch (Throwable $exception) {
+            report($exception);
+
+            return back()->with('error', 'Pembayaran gagal dihapus.');
+        }
+    }
 }

@@ -2,9 +2,17 @@
     <div class="container-page py-12">
         <div class="grid gap-10 md:grid-cols-12">
             <div class="md:col-span-5">
-                <a href="{{ route('home') }}" class="inline-flex items-baseline gap-2" aria-label="DigiCell - Beranda">
-                    <span class="text-[16px] font-semibold tracking-tight text-ink">DigiCell</span>
-                    <span class="text-[10.5px] font-medium uppercase tracking-[0.14em] text-ink-faint">iPhone Store</span>
+                <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5" aria-label="iCell - Beranda">
+                    <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-ink text-paper shadow-card">
+                        <svg class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                            <rect x="7" y="2.75" width="10" height="18.5" rx="2.5" />
+                            <path stroke-linecap="round" d="M10.5 5.5h3M11 18.25h2" />
+                        </svg>
+                    </span>
+                    <span class="flex flex-col leading-none">
+                        <span class="text-[15px] font-semibold tracking-tight text-ink">iCell</span>
+                        <span class="mt-1 text-[9.5px] font-medium uppercase tracking-[0.18em] text-ink-faint">iPhone Store</span>
+                    </span>
                 </a>
                 <p class="mt-3 max-w-xs text-[13px] leading-6 text-ink-soft">
                     Penjualan iPhone bekas dengan kondisi yang diukur apa adanya, pembayaran diverifikasi admin, dan riwayat pesanan yang jelas.
@@ -42,7 +50,7 @@
         </div>
 
         <div class="mt-10 flex flex-col justify-between gap-2 border-t border-line pt-6 text-[11.5px] text-ink-faint sm:flex-row">
-            <p>&copy; {{ now()->year }} DigiCell. Proyek UAS Pemrograman Web Kelompok 9.</p>
+            <p>&copy; {{ now()->year }} iCell. Semua hak dilindungi.</p>
             <p>Harga belum termasuk ongkos kirim.</p>
         </div>
     </div>
