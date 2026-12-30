@@ -30,4 +30,4 @@ Harga, ongkir, total pesanan, dan nominal pembayaran memakai `decimal(12,2)`. Al
 - Kalau akun verifikator atau pengubah status dihapus, kolom `verified_by` dan `changed_by` diisi `NULL` (selama akun itu tidak masih dipakai relasi lain).
 - Pembayaran berstatus `rejected` bisa dihapus permanen oleh superadmin, termasuk file bukti pembayarannya.
 
-Selain tabel utama, ada tabel bawaan Laravel: `password_reset_tokens`, `sessions`, `cache`, `cache_locks`, `jobs`, `job_batches`, dan `failed_jobs`.
+Selain 7 tabel utama, ada satu tabel sistem Laravel yaitu `migrations` untuk mencatat migrasi yang sudah dijalankan. Session, cache, dan queue tidak memakai tabel database karena driver-nya sudah diatur ke `file`, `file`, dan `sync`.

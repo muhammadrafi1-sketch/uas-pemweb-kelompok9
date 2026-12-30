@@ -153,4 +153,4 @@ erDiagram
 
 ## Tabel Sistem Laravel
 
-Selain 7 tabel utama di atas, database juga punya tabel bawaan Laravel untuk autentikasi, session, cache, dan queue: `password_reset_tokens`, `sessions`, `cache`, `cache_locks`, `jobs`, `job_batches`, `failed_jobs`. Tabel-tabel ini tidak termasuk relasi bisnis aplikasi.
+Selain 7 tabel utama di atas, database hanya punya satu tabel sistem Laravel yaitu `migrations` (catatan migrasi). Session, cache, dan queue memakai driver file/sync sehingga tidak butuh tabel tambahan.

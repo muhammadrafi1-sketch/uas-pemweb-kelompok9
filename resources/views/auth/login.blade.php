@@ -19,9 +19,6 @@
         <div>
             <div class="flex items-center justify-between gap-3">
                 <x-input-label for="password" value="Password" />
-                @if (Route::has('password.request'))
-                    <a class="mb-1.5 text-[12.5px] font-medium text-accent hover:underline" href="{{ route('password.request') }}">Lupa password?</a>
-                @endif
             </div>
             <div class="relative">
                 <x-text-input id="password" class="pr-11" type="password" x-bind:type="showPassword ? 'text' : 'password'" name="password" required autocomplete="current-password" />

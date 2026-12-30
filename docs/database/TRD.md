@@ -12,7 +12,7 @@ Kalau perlu dimasukkan ke laporan, TRD juga tersedia dalam bentuk PNG:
 
 ## 1. Ringkasan Database
 
-DBMS yang dipakai MySQL/MariaDB dengan nama database `iphonestore_kelompok9`. Ada 7 tabel utama (`users`, `categories`, `products`, `orders`, `payments`, `order_status_histories`, `reviews`) dan 7 tabel bawaan Laravel (`password_reset_tokens`, `sessions`, `cache`, `cache_locks`, `jobs`, `job_batches`, `failed_jobs`).
+DBMS yang dipakai MySQL/MariaDB dengan nama database `iphonestore_kelompok9`. Ada 7 tabel utama (`users`, `categories`, `products`, `orders`, `payments`, `order_status_histories`, `reviews`) ditambah satu tabel sistem Laravel yaitu `migrations`.
 
 ## 2. Tabel Relasi Database
 
@@ -176,10 +176,4 @@ DBMS yang dipakai MySQL/MariaDB dengan nama database `iphonestore_kelompok9`. Ad
 
 | Tabel | Fungsi |
 | --- | --- |
-| `password_reset_tokens` | Menyimpan token reset password. |
-| `sessions` | Menyimpan session pengguna. |
-| `cache` | Menyimpan data cache aplikasi. |
-| `cache_locks` | Menyimpan lock cache. |
-| `jobs` | Antrean job Laravel. |
-| `job_batches` | Data batch job. |
-| `failed_jobs` | Job yang gagal dijalankan. |
+| `migrations` | Mencatat migrasi yang sudah dijalankan. |
