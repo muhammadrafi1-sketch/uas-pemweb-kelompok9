@@ -2,39 +2,35 @@
 
 ![ERD iCell](erd.png)
 
-File gambar: [`erd.png`](erd.png) (siap dimasukkan ke laporan) dan [`erd.svg`](erd.svg) (vektor).
+Gambar di atas tersedia dalam [PNG](erd.png) untuk laporan dan [SVG](erd.svg) kalau butuh versi vektor.
 
-## Entitas Utama
+## Tabel dan fungsinya
 
-| Tabel | Fungsi |
-| --- | --- |
-| `users` | Menyimpan akun pengguna dengan role `superadmin`, `admin`, `moderator`, dan `buyer` (pembeli). |
-| `categories` | Kategori produk iPhone bekas. |
-| `products` | Data produk yang dikelola admin/superadmin. |
-| `orders` | Transaksi pemesanan produk oleh pembeli. |
-| `payments` | Bukti pembayaran dan hasil verifikasi admin. |
-| `order_status_histories` | Riwayat perubahan status pesanan. |
-| `reviews` | Ulasan pembeli untuk produk/pesanan yang sudah selesai. |
+- `users`: akun pengguna dengan role `superadmin`, `admin`, `moderator`, atau `buyer`.
+- `categories`: kategori produk iPhone bekas.
+- `products`: data produk yang dikelola admin/superadmin.
+- `orders`: data pemesanan produk oleh pembeli.
+- `payments`: bukti pembayaran dan hasil verifikasinya.
+- `order_status_histories`: riwayat perubahan status pesanan.
+- `reviews`: ulasan pembeli untuk pesanan/produk yang sudah selesai.
 
-> Catatan: kolom `seller_id` pada `products`, `orders`, dan `reviews` tetap menjadi nama kolom di database dan merujuk ke `users.id`, yaitu akun admin/superadmin yang mengelola produk atau transaksi.
+Catatan: nama kolom `seller_id` di `products`, `orders`, dan `reviews` tetap dipakai, walaupun isinya merujuk ke `users.id`, yaitu akun admin/superadmin yang mengelola produk atau transaksi.
 
-## Relasi
+## Relasi antar tabel
 
-| No | Relasi | Kardinalitas | Foreign Key |
-| --- | --- | --- | --- |
-| 1 | `categories` ke `products` | 1 : N | `products.category_id` |
-| 2 | `users` ke `products` | 1 : N | `products.seller_id` |
-| 3 | `users` ke `orders` (pembeli) | 1 : N | `orders.buyer_id` |
-| 4 | `users` ke `orders` (admin pengelola) | 1 : N | `orders.seller_id` |
-| 5 | `products` ke `orders` | 1 : N | `orders.product_id` |
-| 6 | `orders` ke `payments` | 1 : N | `payments.order_id` |
-| 7 | `users` ke `payments` | 1 : N (opsional) | `payments.verified_by` |
-| 8 | `orders` ke `order_status_histories` | 1 : N | `order_status_histories.order_id` |
-| 9 | `users` ke `order_status_histories` | 1 : N (opsional) | `order_status_histories.changed_by` |
-| 10 | `orders` ke `reviews` | 1 : 1 | `reviews.order_id` (UNIQUE) |
-| 11 | `users` ke `reviews` (penulis ulasan) | 1 : N | `reviews.reviewer_id` |
-| 12 | `users` ke `reviews` (admin pengelola) | 1 : N | `reviews.seller_id` |
-| 13 | `products` ke `reviews` | 1 : N | `reviews.product_id` |
+- `categories` ke `products`: 1 : N lewat `products.category_id`.
+- `users` ke `products`: 1 : N lewat `products.seller_id`.
+- `users` ke `orders` (pembeli): 1 : N lewat `orders.buyer_id`.
+- `users` ke `orders` (admin pengelola): 1 : N lewat `orders.seller_id`.
+- `products` ke `orders`: 1 : N lewat `orders.product_id`.
+- `orders` ke `payments`: 1 : N lewat `payments.order_id`.
+- `users` ke `payments`: 1 : N opsional lewat `payments.verified_by`.
+- `orders` ke `order_status_histories`: 1 : N lewat `order_status_histories.order_id`.
+- `users` ke `order_status_histories`: 1 : N opsional lewat `order_status_histories.changed_by`.
+- `orders` ke `reviews`: 1 : 1 lewat `reviews.order_id` (UNIQUE).
+- `users` ke `reviews` (penulis ulasan): 1 : N lewat `reviews.reviewer_id`.
+- `users` ke `reviews` (admin pengelola): 1 : N lewat `reviews.seller_id`.
+- `products` ke `reviews`: 1 : N lewat `reviews.product_id`.
 
 ## Mermaid ERD
 
@@ -157,4 +153,4 @@ erDiagram
 
 ## Tabel Sistem Laravel
 
-Selain 7 tabel utama di atas, database juga memiliki tabel bawaan Laravel untuk autentikasi, session, cache, dan queue: `password_reset_tokens`, `sessions`, `cache`, `cache_locks`, `jobs`, `job_batches`, `failed_jobs`. Tabel tersebut tidak termasuk relasi bisnis aplikasi.
+Selain 7 tabel utama di atas, database juga punya tabel bawaan Laravel untuk autentikasi, session, cache, dan queue: `password_reset_tokens`, `sessions`, `cache`, `cache_locks`, `jobs`, `job_batches`, `failed_jobs`. Tabel-tabel ini tidak termasuk relasi bisnis aplikasi.
