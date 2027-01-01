@@ -190,11 +190,11 @@
 
             <aside class="space-y-6 lg:sticky lg:top-24 lg:col-span-4">
                 <div class="card-pad text-center">
-                    <h2 class="text-base font-bold text-ink">QR Transaksi</h2>
+                    <h2 class="text-base font-bold text-ink">QR Detail Pesanan</h2>
                     <div class="mx-auto mt-4 w-fit rounded-xl border border-line bg-white p-3">
                         {!! \SimpleSoftwareIO\QrCode\Facades\QrCode::size(168)->margin(1)->generate(route('orders.show', $order)) !!}
                     </div>
-                    <p class="mt-3 text-xs leading-5 text-ink-faint">Pindai untuk membuka detail pesanan.</p>
+                    <p class="mt-3 text-xs leading-5 text-ink-faint">Pindai untuk membuka detail pesanan ini. QR ini bukan untuk pembayaran.</p>
                 </div>
 
                 <div class="card-pad">

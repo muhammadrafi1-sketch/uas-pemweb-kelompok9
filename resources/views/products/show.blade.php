@@ -88,7 +88,7 @@
                 @endauth
 
                 <ul class="mt-5 space-y-2 border-t border-line pt-5 text-[12.5px] leading-6 text-ink-soft">
-                    @foreach (['Pembayaran diverifikasi admin sebelum unit dikirim.', 'Status pesanan dapat dipantau dari dashboard.', 'QR transaksi tersedia pada detail pesanan.'] as $note)
+                    @foreach (['Pembayaran diverifikasi admin sebelum unit dikirim.', 'Status pesanan dapat dipantau dari dashboard.', 'Kode QR tersedia di halaman detail pesanan.'] as $note)
                         <li class="flex items-start gap-2">
                             <svg class="mt-1 h-3.5 w-3.5 shrink-0 text-ink-faint" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5" /></svg>
                             {{ $note }}
